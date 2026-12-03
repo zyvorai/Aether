@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Podman and Docker ran `<name>:latest` instead of the image just built, so a spec with a remote registry or a `build.tag` could start a different image. `run` now uses `<registry>/<name>:<tag>`; `update`, `diff` and `drift` use the same reference.
+- Every failed command printed a second, empty `Error:` line, and `--quiet` hid the real message.
+- `aether template --list` required a template name.
+- `--json`, `--quiet`, `--verbose` and `--yes` are accepted after the subcommand as well as before it.
+- `helm-export` with persistence mounted a claim that the chart did not create.
+- The files in `templates/` used an old schema and none of them validated. They are rewritten as `aether/v1` specs and checked by a test.
+- Documented commands that did not parse (`aether health <name>`, `aether list --output`, `cost --format`).
+
 ## [0.5.0] - 2026-12-03
 
 ### Fixed: dashboard

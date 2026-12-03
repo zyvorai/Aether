@@ -210,9 +210,11 @@ impl DriftDetector {
         state: &WorkloadState,
         drifts: &mut Vec<DriftItem>,
     ) {
-        let expected_image = format!("{}/{}:latest", spec.build.registry, spec.metadata.name);
+        let expected_image = spec.container_image_ref();
 
-        if !state.instance.image.is_empty() && state.instance.image != expected_image {
+        if !state.instance.image.is_empty()
+            && !crate::spec::same_local_image(&state.instance.image, &expected_image)
+        {
             drifts.push(DriftItem {
                 field: "image".to_string(),
                 expected: expected_image,

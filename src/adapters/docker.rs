@@ -75,12 +75,7 @@ impl Runtime for DockerRuntime {
 
         exec_docker(cmd, "build").await?;
 
-        Ok(Image {
-            name: spec.metadata.name.clone(),
-            tag: "latest".to_string(),
-            digest: None,
-            runtime: RuntimeKind::Docker,
-        })
+        Ok(spec.local_image(RuntimeKind::Docker))
     }
 
     async fn run(&self, image: &Image, spec: &Workload) -> crate::Result<Instance> {

@@ -319,7 +319,7 @@ aether logs <WORKLOAD>
 ### 3. Verify health
 
 ```bash
-aether health <WORKLOAD> --summary
+aether health show <WORKLOAD> --summary
 ```
 
 - [ ] Uptime percentage is acceptable
@@ -548,7 +548,7 @@ check failures.
 
 ```bash
 # Check the health history
-aether health <WORKLOAD> --last 20
+aether health show <WORKLOAD> --last 20
 
 # Reset the circuit breaker
 aether orchestrate reset-circuit <WORKLOAD>
@@ -577,7 +577,7 @@ aether migrate my-app kube --strategy blue-green
 
 # 4. Verify
 aether status my-app
-aether health my-app --summary
+aether health show my-app --summary
 aether drift my-app
 
 # 5. (If needed) Rollback

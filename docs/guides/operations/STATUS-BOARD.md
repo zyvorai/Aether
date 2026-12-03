@@ -46,7 +46,7 @@ One chronological view of a workload: applied revisions and other operations, he
 ```bash
 aether timeline web                                # last 24 hours, newest first
 aether timeline web --since 7d --only health,incidents
-aether timeline web -o json
+aether -o json timeline web
 ```
 
 | Filter | Entries |

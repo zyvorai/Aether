@@ -317,7 +317,7 @@ aether recommend
 # Shows AI-scored runtime recommendations for workload.yaml
 
 # 6. Test JSON output mode
-aether list --output json
+aether --output json list
 # Expected: JSON array (empty if no workloads deployed)
 ```
 

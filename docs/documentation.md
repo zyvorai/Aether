@@ -207,7 +207,7 @@ Baseline latency ranges from `benchmarks/aether-bench.sh` — numbers vary by ha
 | `aether tui` | Interactive TUI dashboard |
 | `aether serve [--host <h>] [--port <p>]` | Start API server and web dashboard |
 | `aether metrics` | Export Prometheus metrics |
-| `aether health <name> [--summary]` | View workload health history and uptime |
+| `aether health show <name> [--summary]` | View workload health history and uptime |
 | `aether events [--last <n>] [--severity <s>]` | View and filter events |
 | `aether audit [--last <n>] [--workload <w>]` | View audit trail |
 | `aether sla check <workload> --uptime <u>` | Check SLA compliance |

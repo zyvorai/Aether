@@ -242,7 +242,7 @@ async fn analyze_costs(workload: &Workload) -> anyhow::Result<()> {
 For integration with other tools, parse the output as JSON:
 
 ```bash
-aether -s workload.yaml cost --format json > cost.json
+aether -s workload.yaml --output json cost > cost.json
 ```
 
 Note: Use `aether --output json cost` for structured `CostComparison` JSON output.

@@ -218,13 +218,13 @@ aether logs hello-web --follow
 aether list
 
 # JSON for scripting
-aether list --output json
+aether --output json list
 
 # YAML format
-aether list --output yaml
+aether --output yaml list
 
 # Wide table with extra columns
-aether list --output wide
+aether --output wide list
 ```
 
 ---

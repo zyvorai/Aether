@@ -23,15 +23,15 @@ pub(crate) struct Cli {
     pub(crate) spec: PathBuf,
 
     /// Enable verbose logging
-    #[arg(short, long)]
+    #[arg(short, long, global = true)]
     pub(crate) verbose: bool,
 
     /// Suppress all output except errors (machine-friendly)
-    #[arg(short, long)]
+    #[arg(short, long, global = true)]
     pub(crate) quiet: bool,
 
     /// Output results as JSON (machine-readable)
-    #[arg(long, conflicts_with = "quiet")]
+    #[arg(long, global = true, conflicts_with = "quiet")]
     pub(crate) json: bool,
 
     /// Output format: table (default), json, yaml, wide
@@ -39,7 +39,7 @@ pub(crate) struct Cli {
     pub(crate) output: OutputFormat,
 
     /// Skip confirmation prompts (for automation/CI)
-    #[arg(short, long)]
+    #[arg(short, long, global = true)]
     pub(crate) yes: bool,
 
     /// Show what would happen without executing (for mutating commands)
@@ -374,7 +374,8 @@ pub(crate) enum Commands {
     /// Generate workload from template
     Template {
         /// Template name (web-app, rest-api, database, cache, worker, cron-job, ml-training, microservice)
-        name: String,
+        #[arg(required_unless_present = "list")]
+        name: Option<String>,
 
         /// Workload name
         #[arg(long)]
@@ -1675,5 +1676,26 @@ mod tests {
             panic!("not preview");
         };
         assert_eq!(action.rollback, Some(0));
+    }
+}
+
+#[cfg(test)]
+mod flag_tests {
+    use super::*;
+    use clap::CommandFactory;
+
+    #[test]
+    fn command_definition_is_consistent() {
+        Cli::command().debug_assert();
+    }
+
+    #[test]
+    fn output_flags_are_accepted_after_the_subcommand() {
+        let cli = Cli::try_parse_from(["aether", "list", "--json"]).unwrap();
+        assert!(cli.json);
+        let cli = Cli::try_parse_from(["aether", "delete", "web", "--yes"]).unwrap();
+        assert!(cli.yes);
+        assert!(Cli::try_parse_from(["aether", "template", "--list"]).is_ok());
+        assert!(Cli::try_parse_from(["aether", "template"]).is_err());
     }
 }

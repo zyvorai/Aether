@@ -1,133 +1,69 @@
-# Redis Cache Template
-# High-performance in-memory cache with persistence
+# Redis cache
+# A single Redis instance with persistent storage.
+#
+# The image is built from your Dockerfile and tagged <registry>/<name>:<tag>.
+# Check what each runtime honours with: aether -s <file> portability
+
+apiVersion: aether/v1
+kind: Workload
 
 metadata:
   name: redis-cache
   owner: platform-team
   project: production
-  description: "Production Redis cache with persistence and monitoring"
   labels:
     app: redis
     tier: cache
-    environment: production
 
-image:
-  registry: docker.io
-  repository: redis
-  tag: "7-alpine"
-  pullPolicy: IfNotPresent
+build:
+  context: .
+  dockerfile: Dockerfile
+  registry: ghcr.io/myorg
+  tag: "7"
 
 requirements:
   cpu: "2"
-  memory: "8Gi"
-  storage: "100Gi"
-  gpu: null
+  memory: 8Gi
+  storage: 100Gi
 
 runtime:
-  preferred: Kube
-  allowed:
-    - Kube
-    - Container
-  disallowed: []
-
-scaling:
-  enabled: false
-  minReplicas: 1
-  maxReplicas: 1
+  preferred: kube
+  allow: [kube, container]
 
 network:
   service: true
   serviceType: ClusterIP
   ports:
-    - name: redis
-      port: 6379
-      targetPort: 6379
-      protocol: TCP
-    - name: metrics
-      port: 9121
-      targetPort: 9121
-      protocol: TCP
+    - containerPort: 6379
+      servicePort: 6379
 
 persistence:
   enabled: true
-  storageClass: fast-ssd
+  size: 100Gi
   accessMode: ReadWriteOnce
-  mountPath: /data
-  subPath: redis-data
+  storageClass: fast-ssd
 
 health:
   liveness:
-    enabled: true
     exec:
-      command:
-        - redis-cli
-        - ping
-    initialDelay: 30
-    period: 10
-    timeout: 5
-    failureThreshold: 3
-
+      command: [redis-cli, ping]
+    initialDelaySeconds: 30
+    periodSeconds: 10
   readiness:
-    enabled: true
     exec:
-      command:
-        - redis-cli
-        - ping
-    initialDelay: 10
-    period: 5
-    timeout: 3
-    failureThreshold: 3
+      command: [redis-cli, ping]
+    initialDelaySeconds: 10
+    periodSeconds: 5
 
-env:
-  - name: REDIS_PASSWORD
-    valueFrom:
-      secretRef:
-        name: redis-credentials
-        key: password
-  - name: REDIS_MAXMEMORY
-    value: "7gb"
-  - name: REDIS_MAXMEMORY_POLICY
-    value: "allkeys-lru"
-
-configMaps:
-  - name: redis-config
-    mountPath: /usr/local/etc/redis
-    items:
-      - key: redis.conf
-        path: redis.conf
-
-secrets:
-  - name: redis-credentials
-    mountPath: /etc/secrets
-    items:
-      - key: password
-        path: password
-
-resources:
-  limits:
-    cpu: "4"
-    memory: "16Gi"
-  requests:
-    cpu: "2"
-    memory: "8Gi"
-
-security:
-  runAsNonRoot: true
-  runAsUser: 999
-  fsGroup: 999
-  allowPrivilegeEscalation: false
-  capabilities:
-    drop:
-      - ALL
-  readOnlyRootFilesystem: false
-
-monitoring:
-  enabled: true
-  path: /metrics
-  port: 9121
-  interval: 30s
-
-annotations:
-  prometheus.io/scrape: "true"
-  prometheus.io/port: "9121"
-  backup.velero.io/backup-volumes: "redis-data"
+config:
+  configMaps:
+    - name: redis-config
+      data:
+        REDIS_MAXMEMORY: "7gb"
+        REDIS_MAXMEMORY_POLICY: "allkeys-lru"
+  envFrom:
+    - sourceType: ConfigMap
+      name: redis-config
+    # Create this Secret in the cluster first; keep its values out of the spec.
+    - sourceType: Secret
+      name: redis-credentials
