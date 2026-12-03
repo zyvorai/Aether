@@ -5,7 +5,7 @@
   "identifier": "dev.zyvor.aether",
   "build": {
     "beforeDevCommand": "",
-    "beforeBuildCommand": "cd ../../../web/dashboard && npm run build",
+    "beforeBuildCommand": "cd ../../web/dashboard && npm run build",
     "frontendDist": "../../../web/dashboard/dist"
   },
   "app": {
