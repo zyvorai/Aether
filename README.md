@@ -83,9 +83,15 @@ Every field: [Workload schema](docs/reference/SCHEMA.md).
 
 ## Quick start
 
-You need an Order first (see above), a Linux or macOS host, a current stable Rust toolchain, Node.js with npm for the dashboard, and the runtimes you want to target.
+**Prerequisites**
 
-**1. Build from source.** No release binaries are published at the time of writing.
+- An Order or trial (see above).
+- A Linux or macOS host with `git` and a C compiler (`build-essential` and `pkg-config` on Ubuntu or Debian).
+- Rust: the current stable toolchain from [rustup](https://rustup.rs). CI builds with stable; the container image uses Rust 1.100.
+- Node.js 24 with npm, to build the dashboard. This is what CI uses; the locked dashboard dependencies need 22.22 or newer, so the `nodejs` package in Ubuntu 24.04 is too old.
+- The runtimes you want to target. Podman is enough for the steps below.
+
+**1. Build from source.** There are no published releases, binaries or Linux packages yet, and the `aether` packages on crates.io and the AUR are unrelated projects.
 
 ```bash
 git clone https://github.com/zyvorai/Aether.git && cd Aether
@@ -105,9 +111,10 @@ aether portability
 aether decide --explain
 ```
 
-**3. Deploy and look.** This needs Podman, and a `Dockerfile` in this directory for an app that listens on port 8080.
+**3. Deploy and look.** This needs Podman, and a `Dockerfile` in this directory for an app that listens on port 8080. If you have none, this one serves the nginx welcome page on that port:
 
 ```bash
+echo 'FROM docker.io/nginxinc/nginx-unprivileged:alpine' > Dockerfile
 aether run --runtime podman
 aether list
 aether status hello-world
@@ -122,7 +129,16 @@ aether serve                 # dashboard and API on http://127.0.0.1:5090 (Ctrl+
 
 ```bash
 aether migrate hello-world kube --strategy blue-green
-aether delete hello-world
+aether delete hello-world          # asks you to confirm
+```
+
+In a script or CI job, put `--yes` before the subcommand: `aether --yes delete hello-world`. With `--quiet` or `--json` and no `--yes`, the delete is cancelled.
+
+**5. Uninstall.** Delete your workloads first, so that nothing is left running, then remove the binary and, if you no longer want the recorded state, the data directory:
+
+```bash
+sudo rm /usr/local/bin/aether
+rm -rf ~/.aether             # workload state, history, audit trail and stored secrets
 ```
 
 Longer walk-throughs: [Installation](docs/getting-started/01-Installation.md) · [Quick Start](docs/getting-started/02-Quick-Start.md) · [CLI reference](docs/guides/cli/CLI-Reference.md)
