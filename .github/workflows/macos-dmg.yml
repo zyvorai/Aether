@@ -1,10 +1,12 @@
 name: macOS DMG
 
+# Tag builds come through release.yml, after CI has passed.
 on:
   workflow_dispatch:
-  push:
-    tags:
-      - 'v*'
+  workflow_call:
+
+permissions:
+  contents: read
 
 jobs:
   build-notarize-dmg:
@@ -35,6 +37,8 @@ jobs:
         run: cargo install tauri-cli --version "^2" --locked
 
       - name: Build Tauri DMG
+        env:
+          AETHER_REQUIRE_DASHBOARD: "1"
         working-directory: apps/aether-macos/src-tauri
         run: cargo tauri build --bundles dmg
 

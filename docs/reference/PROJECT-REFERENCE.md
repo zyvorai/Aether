@@ -84,19 +84,19 @@ it needs an Order under the
 
 ```bash
 # Pull
-docker pull ghcr.io/zyvorai/aether:0.4.0
+docker pull ghcr.io/zyvorai/aether:0.5.0
 
 # CLI via container (mount state + kubeconfig)
 docker run --rm -it \
   -v "$HOME/.aether:/root/.aether" \
   -v "$HOME/.kube:/root/.kube:ro" \
   -v "$(pwd):/work" -w /work \
-  ghcr.io/zyvorai/aether:0.4.0 --help
+  ghcr.io/zyvorai/aether:0.5.0 --help
 
 # API and dashboard on :5090
 docker run --rm -p 5090:5090 \
   -v "$HOME/.aether:/root/.aether" \
-  ghcr.io/zyvorai/aether:0.4.0 serve --host 0.0.0.0 --port 5090
+  ghcr.io/zyvorai/aether:0.5.0 serve --host 0.0.0.0 --port 5090
 ```
 
 The dashboard has a demo login enabled by default. Set `AETHER_DEMO_AUTH=0`, or

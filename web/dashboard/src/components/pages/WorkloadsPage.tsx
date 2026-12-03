@@ -4,7 +4,7 @@
 import AuroraPage from '../layout/AuroraPage';
 import { useState, useEffect, useRef, type MouseEvent } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
-import { Play, Square, Trash2, FileText, ClipboardCheck, Inbox, Plus, Rocket, FileCode2, Layers, Terminal, Info, Star, Download, LayoutGrid, List, ChevronDown } from 'lucide-react';
+import { Play, Square, Trash2, FileText, ClipboardCheck, Inbox, Plus, Rocket, FileCode2, Layers, Terminal, Info, Star, Download, LayoutGrid, List, ChevronDown, FilePen } from 'lucide-react';
 import { apiFetch, apiFetchSettled, apiPost, apiDelete, apiPut } from '../../utils/api';
 import { useQueryParam } from '../../utils/urlState';
 import { viewToPath } from '../../utils/dashboardRoutes';
@@ -230,6 +230,15 @@ function WorkloadsPage({ initialSelectedName, onClearInitialSelection, refreshKe
     }
     onClearInitialSelection?.();
   }, [initialSelectedName, workloads, onClearInitialSelection, setWorkloadParam]);
+
+  // The address is updated after the panel state, so closing right after stepping can still
+  // be followed by the step's address arriving. When the workload leaves the address, close.
+  const addressedWorkload = useRef(workloadParam);
+  useEffect(() => {
+    const previous = addressedWorkload.current;
+    addressedWorkload.current = workloadParam;
+    if (previous && !workloadParam) setSelectedWorkload(null);
+  }, [workloadParam]);
 
   useEffect(() => {
     if (!workloadParam || workloads.length === 0) return;
@@ -695,7 +704,7 @@ function WorkloadsPage({ initialSelectedName, onClearInitialSelection, refreshKe
     {
       key: 'actions',
       header: 'Actions',
-      width: 148,
+      width: 176,
       render: (w) => {
         const discovered = !isAetherManaged(w);
         const showLogs = !discovered || hasClusterLogs(w.kind);
@@ -723,6 +732,7 @@ function WorkloadsPage({ initialSelectedName, onClearInitialSelection, refreshKe
                   <>
                     <button type="button" onClick={() => handleAction(w.name, 'start')} disabled={actionLoading === `${w.name}-start`} className="icon-btn" title="Start" aria-label="Start"><Play size={14} /></button>
                     <button type="button" onClick={() => setConfirmAction({ type: 'stop', name: w.name })} disabled={actionLoading === `${w.name}-stop`} className="icon-btn" title="Stop" aria-label="Stop"><Square size={14} /></button>
+                    <button type="button" onClick={() => setUpdateModal(w.name)} className="icon-btn" title="Update spec" aria-label="Update spec"><FilePen size={14} /></button>
                     <button type="button" onClick={() => setConfirmAction({ type: 'delete', name: w.name })} disabled={actionLoading === `${w.name}-delete`} className="icon-btn" data-tone-action="danger" title="Delete" aria-label="Delete"><Trash2 size={14} /></button>
                   </>
                 ) : null}
@@ -1121,6 +1131,7 @@ function WorkloadsPage({ initialSelectedName, onClearInitialSelection, refreshKe
             canMutate={canMutate}
             onClose={closeWorkloadDetail}
             onMigrate={isAetherManaged(selectedWorkload) ? (name) => setMigrateModal(name) : undefined}
+            onUpdate={isAetherManaged(selectedWorkload) ? (name) => setUpdateModal(name) : undefined}
             onAction={() => load()}
           />
         </Drawer>

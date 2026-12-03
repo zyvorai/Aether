@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
+import { followContextLink } from './helpers/nav';
 import { ensureAuthenticated } from './helpers/auth';
 
 test.describe('Phases 1731–1780 features', () => {
@@ -119,7 +120,8 @@ test.describe('Phases 1731–1780 features', () => {
       }),
     );
     await page.goto('/workloads?workload=web');
-    await page.getByTestId('workload-link-platform').click();
-    await expect(page).toHaveURL(/\/platform\?workload=web/, { timeout: 10_000 });
+    await page.getByTestId('workload-link-health').click();
+    await followContextLink(page, 'health', 'health-platform-link');
+    await expect(page).toHaveURL(/\/platform\/runtime\?workload=web/, { timeout: 10_000 });
   });
 });

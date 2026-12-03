@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
+import { followContextLink } from './helpers/nav';
+import { mockPopulatedOverview } from './helpers/overview';
 import { ensureAuthenticated } from './helpers/auth';
 
 test.describe('Phases 881–930 features', () => {
@@ -49,8 +51,9 @@ test.describe('Phases 881–930 features', () => {
       route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true, data: [] }) }),
     );
     await page.goto('/workloads?workload=web');
-    await page.getByTestId('workload-link-metrics').click();
-    await expect(page).toHaveURL(/\/metrics\?q=web/, { timeout: 10_000 });
+    await page.getByTestId('workload-link-health').click();
+    await followContextLink(page, 'health', 'health-metrics-link');
+    await expect(page).toHaveURL(/\/metrics\/prometheus\?workload=web/, { timeout: 10_000 });
   });
 
 
@@ -233,8 +236,10 @@ test.describe('Phases 881–930 features', () => {
   });
 
   test('phase 898: overview intent violations quick link', async ({ page }) => {
+    await mockPopulatedOverview(page);
     await page.goto('/');
-    await page.getByTestId('overview-intent-violations-quick-link').click();
+    await page.getByRole('region', { name: 'Recent events' }).getByRole('button', { name: 'View all' }).click();
+    await page.locator('select', { has: page.locator('option[value="intent-violation"]') }).selectOption('intent-violation');
     await expect(page).toHaveURL(/category=intent-violation/, { timeout: 10_000 });
   });
 });

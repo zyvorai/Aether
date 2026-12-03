@@ -11,7 +11,7 @@ test.describe('Cluster browser UI', () => {
   });
 
   test('clusters page shows stat cards when kubeconfig present', async ({ page }) => {
-    await page.goto('/clusters');
+    await page.goto('/clusters/browse');
     const reachable = page.getByText('Reachable').first();
     const empty = page.getByText('No Kubernetes contexts').first();
     await expect(reachable.or(empty)).toBeVisible({ timeout: 15_000 });

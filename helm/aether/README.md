@@ -30,7 +30,7 @@ replicaCount: 1
 
 image:
   repository: ghcr.io/zyvorai/aether
-  tag: "0.1.0"
+  tag: "0.5.0"
   pullPolicy: IfNotPresent
 
 resources:

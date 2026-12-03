@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
+import { openFromSidebar } from './helpers/nav';
+import { mockPopulatedOverview } from './helpers/overview';
 import { ensureAuthenticated } from './helpers/auth';
 
 test.describe('Phases 581–680 features', () => {
@@ -129,8 +131,9 @@ test.describe('Phases 581–680 features', () => {
   });
 
   test('phase 591: overview openapi quick link', async ({ page }) => {
+    await mockPopulatedOverview(page);
     await page.goto('/');
-    await page.getByRole('button', { name: 'OpenAPI explorer' }).click();
+    await openFromSidebar(page, 'API Explorer');
     await expect(page).toHaveURL(/\/openapi/, { timeout: 10_000 });
   });
 
@@ -199,8 +202,9 @@ test.describe('Phases 581–680 features', () => {
   });
 
   test('phase 596: overview sla quick link', async ({ page }) => {
+    await mockPopulatedOverview(page);
     await page.goto('/');
-    await page.getByRole('button', { name: 'SLA compliance' }).click();
+    await openFromSidebar(page, 'SLA Compliance');
     await expect(page).toHaveURL(/\/sla/, { timeout: 10_000 });
   });
 
@@ -215,8 +219,8 @@ test.describe('Phases 581–680 features', () => {
     await page.route('**/api/server', (route) =>
       route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true, data: { integrations: {} } }) }),
     );
-    await page.goto('/fleet');
-    await page.getByRole('button', { name: 'Healthy' }).click();
+    await page.goto('/fleet/overview');
+    await page.getByTestId('fleet-healthy-stat').click();
     await expect(page).toHaveURL(/\/health-monitor/, { timeout: 10_000 });
   });
 

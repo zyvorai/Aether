@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
+import { followContextLink, openFromSidebar } from './helpers/nav';
+import { mockPopulatedOverview } from './helpers/overview';
 import { ensureAuthenticated } from './helpers/auth';
 
 const workloadRow = {
@@ -116,14 +118,16 @@ test.describe('Phases 931–980 features', () => {
   test('phase 934: workload detail secrets link scoped', async ({ page }) => {
     await mockWorkloadDetail(page);
     await page.goto('/workloads?workload=web');
-    await page.getByTestId('workload-link-secrets').click();
-    await expect(page).toHaveURL(/\/secrets\?q=web/, { timeout: 10_000 });
+    await page.getByTestId('workload-link-health').click();
+    await followContextLink(page, 'health', 'health-context-secrets-link');
+    await expect(page).toHaveURL(/\/secrets\?workload=web/, { timeout: 10_000 });
   });
 
   test('phase 935: workload detail drift link opens drift page', async ({ page }) => {
     await mockWorkloadDetail(page);
     await page.goto('/workloads?workload=web');
-    await page.getByTestId('workload-link-drift').click();
+    await page.getByTestId('workload-link-health').click();
+    await followContextLink(page, 'health', 'health-drift-link');
     await expect(page).toHaveURL(/\/drift\?workload=web/, { timeout: 10_000 });
   });
 
@@ -188,8 +192,8 @@ test.describe('Phases 931–980 features', () => {
   test('phase 943: clusters network tab URL sync', async ({ page }) => {
     await mockClusterBrowser(page);
     await page.goto('/clusters');
-    await page.getByTestId('clusters-page-tabs').getByRole('button', { name: 'Network' }).click();
-    await expect(page).toHaveURL(/tab=network/, { timeout: 10_000 });
+    await page.getByTestId('section-tabs').getByRole('link', { name: 'Network', exact: true }).click();
+    await expect(page).toHaveURL(/\/clusters\/network/, { timeout: 10_000 });
   });
 
   test('phase 944: fleet drift link', async ({ page }) => {
@@ -212,27 +216,33 @@ test.describe('Phases 931–980 features', () => {
   });
 
   test('phase 945: overview audit trail quick link testid', async ({ page }) => {
+    await mockPopulatedOverview(page);
     await page.goto('/');
-    await page.getByTestId('overview-audit-quick-link').click();
+    await openFromSidebar(page, 'Audit Trail');
     await expect(page).toHaveURL(/\/audit/, { timeout: 10_000 });
   });
 
   test('phase 946: overview scheduler quick link testid', async ({ page }) => {
+    await mockPopulatedOverview(page);
     await page.goto('/');
-    await page.getByTestId('overview-scheduler-quick-link').click();
+    await openFromSidebar(page, 'Scheduler');
     await expect(page).toHaveURL(/\/scheduler/, { timeout: 10_000 });
   });
 
   test('phase 947: workload detail backups link scoped', async ({ page }) => {
     await mockWorkloadDetail(page);
     await page.goto('/workloads?workload=web');
-    await page.getByTestId('workload-link-backups').click();
-    await expect(page).toHaveURL(/\/backups\?q=web/, { timeout: 10_000 });
+    await page.getByTestId('workload-link-health').click();
+    await followContextLink(page, 'health', 'health-platform-link');
+    await page.getByTestId('platform-backups-link').click();
+    await expect(page).toHaveURL(/\/backups\?workload=web/, { timeout: 10_000 });
   });
 
   test('phase 948: overview discovered workloads quick link', async ({ page }) => {
+    await mockPopulatedOverview(page);
     await page.goto('/');
-    await page.getByTestId('overview-discovered-quick-link').click();
+    await page.getByTestId('overview-kpi-workloads').click();
+    await page.getByTestId('workloads-discovered-stat').click();
     await expect(page).toHaveURL(/source=cluster/, { timeout: 10_000 });
   });
 });

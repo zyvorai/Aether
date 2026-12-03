@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
+import { openFromSidebar } from './helpers/nav';
+import { mockPopulatedOverview } from './helpers/overview';
 import { ensureAuthenticated } from './helpers/auth';
 
 test.describe('Phases 37–50 features', () => {
@@ -184,9 +186,11 @@ test.describe('Phases 37–50 features', () => {
   });
 
   test('phase 43: overview quick links include drift and fleet', async ({ page }) => {
+    await mockPopulatedOverview(page);
     await page.goto('/');
-    await expect(page.getByRole('button', { name: 'Drift detection' })).toBeVisible({ timeout: 10_000 });
-    await page.getByRole('button', { name: 'Fleet overview' }).click();
+    await openFromSidebar(page, 'Drift Detection');
+    await expect(page).toHaveURL(/\/drift/, { timeout: 10_000 });
+    await openFromSidebar(page, 'Fleet Overview');
     await expect(page).toHaveURL(/\/fleet/, { timeout: 10_000 });
   });
 
@@ -210,7 +214,7 @@ test.describe('Phases 37–50 features', () => {
     );
 
     await page.goto('/backups');
-    await page.getByRole('button', { name: 'Restore' }).first().click();
+    await page.getByRole('button', { name: 'Restore', exact: true }).first().click();
     await expect(page.getByTestId('backup-restore-modal')).toBeVisible({ timeout: 10_000 });
   });
 });

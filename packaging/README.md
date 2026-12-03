@@ -14,36 +14,36 @@ This directory contains packaging specifications for distributing Aether across 
 
 ```bash
 # Download DEB package
-wget https://github.com/zyvorai/Aether/releases/download/v0.1.0/aether_0.1.0-1_amd64.deb
+wget https://github.com/zyvorai/Aether/releases/download/v0.5.0/aether_0.5.0-1_amd64.deb
 
 # Install
-sudo dpkg -i aether_0.1.0-1_amd64.deb
+sudo dpkg -i aether_0.5.0-1_amd64.deb
 
 # Or use apt
-sudo apt install ./aether_0.1.0-1_amd64.deb
+sudo apt install ./aether_0.5.0-1_amd64.deb
 ```
 
 ### Fedora/RHEL/CentOS
 
 ```bash
 # Download RPM package
-wget https://github.com/zyvorai/Aether/releases/download/v0.1.0/aether-0.1.0-1.x86_64.rpm
+wget https://github.com/zyvorai/Aether/releases/download/v0.5.0/aether-0.5.0-1.fc44.x86_64.rpm
 
 # Install
-sudo rpm -ivh aether-0.1.0-1.x86_64.rpm
+sudo rpm -ivh aether-0.5.0-1.fc44.x86_64.rpm
 
 # Or use dnf/yum
-sudo dnf install aether-0.1.0-1.x86_64.rpm
+sudo dnf install aether-0.5.0-1.fc44.x86_64.rpm
 ```
 
 ### openSUSE
 
 ```bash
 # Download RPM package
-wget https://github.com/zyvorai/Aether/releases/download/v0.1.0/aether-0.1.0-1.x86_64.rpm
+wget https://github.com/zyvorai/Aether/releases/download/v0.5.0/aether-0.5.0-1.fc44.x86_64.rpm
 
 # Install
-sudo zypper install aether-0.1.0-1.x86_64.rpm
+sudo zypper install aether-0.5.0-1.fc44.x86_64.rpm
 ```
 
 ## Building Packages
@@ -66,11 +66,12 @@ sudo dnf install rpm-build rpmdevtools cargo rust
 ### Build DEB Package
 
 ```bash
-# From repository root
+# From repository root; build the dashboard first, it is embedded in the binary
+(cd web/dashboard && npm ci && npm run build)
 dpkg-buildpackage -us -uc -b
 
 # Package will be created in parent directory
-ls ../aether_0.1.0-1_amd64.deb
+ls ../aether_0.5.0-1_amd64.deb
 ```
 
 ### Build RPM Package
@@ -79,14 +80,16 @@ ls ../aether_0.1.0-1_amd64.deb
 # Setup RPM build tree
 rpmdev-setuptree
 
-# Copy source
-tar czf ~/rpmbuild/SOURCES/aether-0.1.0.tar.gz .
+# Build the dashboard, then copy the source under the directory name the spec expects
+(cd web/dashboard && npm ci && npm run build)
+tar --exclude=./target --exclude=./.git --exclude=node_modules \
+  --transform 's,^\./,aether-0.5.0/,' -czf ~/rpmbuild/SOURCES/aether-0.5.0.tar.gz .
 
 # Build package
 rpmbuild -bb rpm/aether.spec
 
 # Package will be in
-ls ~/rpmbuild/RPMS/x86_64/aether-0.1.0-1.*.x86_64.rpm
+ls ~/rpmbuild/RPMS/x86_64/aether-0.5.0-1.*.x86_64.rpm
 ```
 
 ## Package Contents
@@ -167,14 +170,14 @@ sudo dnf install aether
 
 #### DEB
 ```bash
-dpkg -c aether_0.1.0-1_amd64.deb  # List contents
-dpkg -I aether_0.1.0-1_amd64.deb  # Show info
+dpkg -c aether_0.5.0-1_amd64.deb  # List contents
+dpkg -I aether_0.5.0-1_amd64.deb  # Show info
 ```
 
 #### RPM
 ```bash
-rpm -qpl aether-0.1.0-1.x86_64.rpm  # List contents
-rpm -qpi aether-0.1.0-1.x86_64.rpm  # Show info
+rpm -qpl aether-0.5.0-1.fc44.x86_64.rpm  # List contents
+rpm -qpi aether-0.5.0-1.fc44.x86_64.rpm  # Show info
 ```
 
 ### Verify Installation

@@ -1,5 +1,8 @@
+# Rust binaries here carry no separate debug sources; without this rpmbuild fails on an empty list.
+%global debug_package %{nil}
+
 Name:           aether
-Version:        0.1.0
+Version:        0.5.0
 Release:        1%{?dist}
 Summary:        Universal runtime control plane
 
@@ -55,8 +58,8 @@ mkdir -p %{buildroot}%{_datadir}/fish/vendor_completions.d
 # Install documentation
 install -D -m 0644 README.md %{buildroot}%{_docdir}/aether/README.md
 install -D -m 0644 CHANGELOG.md %{buildroot}%{_docdir}/aether/CHANGELOG.md
-install -D -m 0644 docs/METRICS.md %{buildroot}%{_docdir}/aether/METRICS.md
-install -D -m 0644 docs/SCHEMA.md %{buildroot}%{_docdir}/aether/SCHEMA.md
+install -D -m 0644 docs/guides/operations/METRICS.md %{buildroot}%{_docdir}/aether/METRICS.md
+install -D -m 0644 docs/reference/SCHEMA.md %{buildroot}%{_docdir}/aether/SCHEMA.md
 
 # Install examples
 install -D -m 0644 examples/workload-full-featured.yaml \
@@ -76,6 +79,9 @@ cargo test --all
 %{_datadir}/fish/vendor_completions.d/aether.fish
 
 %changelog
+* Thu Dec 03 2026 ZyvorAI Labs Private Limited <ssahani@gmail.com> - 0.5.0-1
+- Release 0.5.0; see CHANGELOG.md.
+
 * Wed Feb 06 2026 ZyvorAI Labs Private Limited <ssahani@gmail.com> - 0.1.0-1
 - Initial release
 - Core functionality with four runtimes (Podman, Kubernetes, KubeVirt, Metal3)

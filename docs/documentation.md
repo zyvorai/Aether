@@ -5,7 +5,7 @@ hero:
   lead: "Deploy once. Move workloads across Podman, Kubernetes, and KubeVirt without rewriting infrastructure."
   tone: sky
   swatches:
-    - {label: "v0.4.0", tone: sky}
+    - {label: "v0.5.0", tone: sky}
     - {label: "Zyvor Production Licence v2.0", tone: emerald}
   highlights:
     - {value: "3", label: "Runtimes unified"}

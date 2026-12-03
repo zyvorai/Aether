@@ -76,7 +76,7 @@ test.describe('AI Infrastructure OS v9 — SRE & Reliability', () => {
   });
 
   test('SRE reliability panel on observability page', async ({ page }) => {
-    await page.goto('/observability#obs-reliability');
+    await page.goto('/observability/reliability');
     await expect(page.getByTestId('sre-reliability-panel')).toBeAttached({ timeout: 15_000 });
     await expect(page.getByTestId('runbook-execute-dry-run')).toBeAttached();
     await page.getByRole('tab', { name: 'Incidents' }).click();
@@ -84,7 +84,7 @@ test.describe('AI Infrastructure OS v9 — SRE & Reliability', () => {
   });
 
   test('error budget tab', async ({ page }) => {
-    await page.goto('/observability#obs-reliability');
+    await page.goto('/observability/reliability');
     await expect(page.getByTestId('sre-reliability-panel')).toBeAttached({ timeout: 15_000 });
     await page.getByRole('tab', { name: 'Error budget' }).click();
     await expect(page.getByTestId('error-budget-panel')).toBeAttached({ timeout: 10_000 });

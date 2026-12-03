@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
+import { openFromSidebar } from './helpers/nav';
+import { mockPopulatedOverview } from './helpers/overview';
 import { ensureAuthenticated } from './helpers/auth';
 
 test.describe('Phases 101–150 features', () => {
@@ -18,10 +20,8 @@ test.describe('Phases 101–150 features', () => {
       }),
     );
     await page.goto('/ai?tab=optimize');
-    await expect(page.getByTestId('ai-tabs')).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByTestId('ai-tabs').getByRole('tab', { name: 'Optimization' })).toHaveAttribute('aria-selected', 'true', {
-      timeout: 10_000,
-    });
+    await expect(page).toHaveURL(/\/ai\/optimize\?tab=optimize/, { timeout: 15_000 });
+    await expect(page.getByTestId('section-tabs').getByRole('link', { name: 'Optimization', exact: true })).toHaveAttribute('aria-current', 'page');
   });
 
   test('phase 102: AI page workload query param', async ({ page }) => {
@@ -41,21 +41,16 @@ test.describe('Phases 101–150 features', () => {
   });
 
   test('phase 103: overview AI engine quick link', async ({ page }) => {
+    await mockPopulatedOverview(page);
     await page.goto('/');
-    await page.getByRole('button', { name: 'AI engine' }).first().click();
+    await openFromSidebar(page, 'AI Engine');
     await expect(page).toHaveURL(/\/ai/, { timeout: 10_000 });
   });
 
   test('phase 104: overview validate YAML opens modal', async ({ page }) => {
-    await page.route('**/api/workloads', (route) =>
-      route.fulfill({
-        status: 200,
-        contentType: 'application/json',
-        body: JSON.stringify({ success: true, data: [] }),
-      }),
-    );
+    await mockPopulatedOverview(page);
     await page.goto('/');
-    await page.getByRole('button', { name: 'Validate YAML' }).click();
+    await page.getByTestId('overview-quick-actions').getByRole('button', { name: 'Validate a spec' }).click();
     await expect(page).toHaveURL(/\/workloads/, { timeout: 10_000 });
     await expect(page.getByRole('heading', { name: 'Validate Workload YAML' })).toBeVisible({ timeout: 10_000 });
   });

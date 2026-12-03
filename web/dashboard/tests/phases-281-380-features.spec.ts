@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
+import { openFromSidebar } from './helpers/nav';
+import { mockPopulatedOverview } from './helpers/overview';
 import { ensureAuthenticated } from './helpers/auth';
 
 test.describe('Phases 281–380 features', () => {
@@ -51,14 +53,16 @@ test.describe('Phases 281–380 features', () => {
   });
 
   test('phase 283: overview templates quick link', async ({ page }) => {
+    await mockPopulatedOverview(page);
     await page.goto('/');
-    await page.getByRole('button', { name: 'Workload templates' }).click();
+    await openFromSidebar(page, 'Templates');
     await expect(page).toHaveURL(/\/templates/, { timeout: 10_000 });
   });
 
   test('phase 284: overview cluster browser quick link', async ({ page }) => {
+    await mockPopulatedOverview(page);
     await page.goto('/');
-    await page.getByRole('button', { name: 'Cluster browser' }).click();
+    await openFromSidebar(page, 'Cluster Browser');
     await expect(page).toHaveURL(/\/clusters/, { timeout: 10_000 });
   });
 
@@ -304,8 +308,9 @@ test.describe('Phases 281–380 features', () => {
   });
 
   test('phase 298: overview access control quick link', async ({ page }) => {
+    await mockPopulatedOverview(page);
     await page.goto('/');
-    await page.getByRole('button', { name: 'Access control' }).click();
+    await openFromSidebar(page, 'Access Control');
     await expect(page).toHaveURL(/\/rbac/, { timeout: 10_000 });
   });
 });

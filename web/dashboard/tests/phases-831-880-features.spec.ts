@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
+import { openFromSidebar } from './helpers/nav';
+import { mockPopulatedOverview, openExplore } from './helpers/overview';
 import { ensureAuthenticated } from './helpers/auth';
 
 test.describe('Phases 831–880 features', () => {
@@ -125,14 +127,17 @@ test.describe('Phases 831–880 features', () => {
   });
 
   test('phase 841: overview healthy stat filter', async ({ page }) => {
+    await mockPopulatedOverview(page);
     await page.goto('/');
+    await openExplore(page);
     await page.getByTestId('overview-healthy-stat').click();
     await expect(page).toHaveURL(/status=healthy/, { timeout: 10_000 });
   });
 
   test('phase 842: overview secrets stat', async ({ page }) => {
+    await mockPopulatedOverview(page);
     await page.goto('/');
-    await page.getByTestId('overview-secrets-stat').click();
+    await openFromSidebar(page, 'Secrets');
     await expect(page).toHaveURL(/\/secrets/, { timeout: 10_000 });
   });
 

@@ -389,6 +389,29 @@ function OverviewPage({ username = '', onNavigate, sseConnected = false, refresh
         </div>
       ) : null}
 
+      {focusedWorkload ? (
+        <WorkloadContextBanner
+          testId="overview-workload-context"
+          workload={focusedWorkload}
+          description="Dashboard context"
+        >
+          <WorkloadScopedCrossLinks
+            workload={focusedWorkload}
+            prefix="overview"
+            showDrift
+            showMetrics
+          />
+          {' · '}
+          <Link
+            to={pathWithQuery(viewToPath('intelligence'), { workload: focusedWorkload, tab: 'predictions' })}
+            className="text-primary hover:underline"
+            data-testid="overview-intelligence-link"
+          >
+            Intelligence →
+          </Link>
+        </WorkloadContextBanner>
+      ) : null}
+
       {!isEmptyPlatform || workloads.length > 0 ? (
         <>
           <AttentionPanel sources={sources} checkedAt={loadedAt} refreshing={loading} onRefresh={() => void load()} />
@@ -464,7 +487,6 @@ function OverviewPage({ username = '', onNavigate, sseConnected = false, refresh
       <OverviewExplore
         onNavigate={onNavigate}
         goFiltered={goFiltered}
-        focusedWorkload={focusedWorkload}
         capabilities={capabilities}
         ready={ready}
         sseConnected={sseConnected}
@@ -577,7 +599,6 @@ function RecentEvents({
 function OverviewExplore({
   onNavigate,
   goFiltered,
-  focusedWorkload,
   capabilities,
   ready,
   sseConnected,
@@ -592,7 +613,6 @@ function OverviewExplore({
 }: {
   onNavigate: (view: AppView) => void;
   goFiltered: (view: AppView, params?: Record<string, string>) => void;
-  focusedWorkload?: string;
   capabilities: ReturnType<typeof useServerCapabilities>['capabilities'];
   ready: ReturnType<typeof useServerCapabilities>['ready'];
   sseConnected: boolean;
@@ -638,29 +658,6 @@ function OverviewExplore({
             sseConnected={sseConnected}
             loading={platformLoading}
           />
-
-          {focusedWorkload ? (
-            <WorkloadContextBanner
-              testId="overview-workload-context"
-              workload={focusedWorkload}
-              description="Dashboard context"
-            >
-              <WorkloadScopedCrossLinks
-                workload={focusedWorkload}
-                prefix="overview"
-                showDrift
-                showMetrics
-              />
-              {' · '}
-              <Link
-                to={pathWithQuery(viewToPath('intelligence'), { workload: focusedWorkload, tab: 'predictions' })}
-                className="text-primary hover:underline"
-                data-testid="overview-intelligence-link"
-              >
-                Intelligence →
-              </Link>
-            </WorkloadContextBanner>
-          ) : null}
 
           {setupHints.length > 0 ? (
             <div className="glass-alert-info">

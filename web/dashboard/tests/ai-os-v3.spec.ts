@@ -44,9 +44,9 @@ test.describe('AI Infrastructure OS v3', () => {
     await expect(page.getByTestId('knowledge-graph-panel')).toBeVisible({ timeout: 15_000 });
   });
 
-  test('agent status dock on wide viewport', async ({ page }) => {
+  test('agent registry list on wide viewport', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/');
-    await expect(page.getByTestId('agent-status-dock')).toBeVisible({ timeout: 15_000 });
+    await page.goto('/zyra');
+    await expect(page.getByTestId('copilot-rail').getByTestId('zyra-agent-sre')).toBeVisible({ timeout: 15_000 });
   });
 });

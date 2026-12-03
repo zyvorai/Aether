@@ -36,7 +36,8 @@ test.describe('Phases 2231–2280 features', () => {
 
   test('phase 2246: settings rbac link', async ({ page }) => {
     await page.goto('/settings');
-    await followTestLink(page, 'settings-context-rbac-link', /\/rbac/);
+    await page.locator('#main-content').getByRole('link', { name: /^Access Control/ }).last().click();
+    await expect(page).toHaveURL(/\/rbac/, { timeout: 10_000 });
   });
 
   test('phase 2251: hosted billing panel', async ({ page }) => {

@@ -38,9 +38,13 @@ test.describe('Phase 5 features', () => {
       }),
     );
     await page.reload();
-    await page.getByRole('button', { name: 'Intelligence', exact: true }).click();
-    await expect(page.getByText('Setup required')).toBeVisible({ timeout: 10_000 });
-    await expect(page.getByRole('menuitem', { name: /Policy Check/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Help menu' })).toBeVisible({ timeout: 15_000 });
+    await page.keyboard.press('ControlOrMeta+k');
+    await page.getByPlaceholder('Search pages, workloads, and actions…').fill('policy');
+    const entry = page.getByRole('button', { name: /^Setup: Policy/ });
+    await expect(entry).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByRole('dialog').getByText('Setup required')).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Go to Policy$/ })).toHaveCount(0);
   });
 
   test('editor deploy validates and posts workload', async ({ page }) => {

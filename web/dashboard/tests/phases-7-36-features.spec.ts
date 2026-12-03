@@ -38,10 +38,11 @@ test.describe('Phases 7–36 features', () => {
       }),
     );
     await page.reload();
+    await expect(page.getByRole('button', { name: 'Help menu' })).toBeVisible({ timeout: 15_000 });
     await page.keyboard.press('ControlOrMeta+k');
     await page.getByPlaceholder('Search pages, workloads, and actions…').fill('configure OPA');
-    await expect(page.getByRole('button', { name: /Setup: Policy Check/i })).toBeVisible({ timeout: 10_000 });
-    await page.getByRole('button', { name: /Setup: Policy Check/i }).click();
+    await expect(page.getByRole('button', { name: /^Setup: Policy/ })).toBeVisible({ timeout: 10_000 });
+    await page.getByRole('button', { name: /^Setup: Policy/ }).click();
     await expect(page).toHaveURL(/\/platform/, { timeout: 10_000 });
   });
 
@@ -142,8 +143,9 @@ test.describe('Phases 7–36 features', () => {
     );
 
     await page.goto('/health-monitor');
-    await expect(page.getByRole('cell', { name: 'web', exact: true })).toBeVisible({ timeout: 10_000 });
-    await page.getByRole('cell', { name: 'web', exact: true }).click();
+    const card = page.getByTestId('health-card-web');
+    await expect(card).toBeVisible({ timeout: 10_000 });
+    await card.getByRole('button', { name: 'web' }).first().click();
     await expect(page.getByTestId('health-rolling-update')).toBeVisible({ timeout: 10_000 });
   });
 
@@ -272,7 +274,7 @@ test.describe('Phases 7–36 features', () => {
     );
 
     await page.goto('/scheduler');
-    await page.getByRole('link', { name: 'web' }).click();
+    await page.getByTestId('scheduler-placement-web').getByRole('button', { name: 'web' }).first().click();
     await expect(page).toHaveURL(/workload=web/, { timeout: 10_000 });
   });
 });

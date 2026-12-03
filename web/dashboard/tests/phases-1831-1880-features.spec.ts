@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
+import { followContextLink } from './helpers/nav';
 import { ensureAuthenticated } from './helpers/auth';
 
 test.describe('Phases 1831–1880 features', () => {
@@ -70,8 +71,9 @@ test.describe('Phases 1831–1880 features', () => {
   test('phase 1846: overview copilot link', async ({ page }) => {
     await page.goto('/?workload=web');
     await expect(page.getByTestId('overview-workload-context')).toContainText('web', { timeout: 10_000 });
-    await page.getByTestId('overview-copilot-link').click();
-    await expect(page).toHaveURL(/\/copilot\?workload=web/, { timeout: 10_000 });
+    await followContextLink(page, 'overview', 'overview-health-link');
+    await followContextLink(page, 'health', 'health-copilot-link');
+    await expect(page).toHaveURL(/\/zyra\?workload=web/, { timeout: 10_000 });
   });
 
   test('phase 1851: backups secrets link', async ({ page }) => {
@@ -130,7 +132,9 @@ test.describe('Phases 1831–1880 features', () => {
       }),
     );
     await page.goto('/workloads?workload=web');
-    await page.getByTestId('workload-link-compose').click();
+    await page.getByTestId('workload-link-health').click();
+    await followContextLink(page, 'health', 'health-context-policy-link');
+    await followContextLink(page, 'policy', 'policy-context-compose-link');
     await expect(page).toHaveURL(/\/compose\?workload=web/, { timeout: 10_000 });
   });
 });

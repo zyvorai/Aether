@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
+import { followContextLink } from './helpers/nav';
 import { ensureAuthenticated } from './helpers/auth';
 
 test.describe('Phases 1331–1380 features', () => {
@@ -38,8 +39,8 @@ test.describe('Phases 1331–1380 features', () => {
     );
     await page.goto('/alerts?workload=web');
     await expect(page.getByTestId('alerts-workload-context')).toContainText('web');
-    await page.getByTestId('alerts-metrics-link').click();
-    await expect(page).toHaveURL(/\/metrics\?workload=web/, { timeout: 10_000 });
+    await followContextLink(page, 'alerts', 'alerts-metrics-link');
+    await expect(page).toHaveURL(/\/metrics\/prometheus\?workload=web/, { timeout: 10_000 });
   });
 
   test('phase 1350: health workload context gitops link in detail', async ({ page }) => {
@@ -75,15 +76,14 @@ test.describe('Phases 1331–1380 features', () => {
     );
     await page.goto('/health-monitor?workload=web');
     await expect(page.getByTestId('health-workload-context')).toContainText('web');
-    await page.getByRole('row', { name: /web/ }).click();
-    await page.getByTestId('health-detail-panel').getByTestId('health-gitops-link').click();
+        await page.getByTestId('health-detail-panel').getByTestId('health-gitops-link').click();
     await expect(page).toHaveURL(/\/gitops\?workload=web/, { timeout: 10_000 });
   });
 
   test('phase 1356: copilot workload context audit link', async ({ page }) => {
     await page.goto('/copilot?workload=web');
-    await expect(page.getByTestId('copilot-workload-context')).toContainText('web');
-    await page.getByTestId('copilot-audit-link').click();
+    await expect(page.getByTestId('zyra-workload-context')).toContainText('web');
+    await page.getByTestId('zyra-audit-link').click();
     await expect(page).toHaveURL(/\/audit\?workload=web/, { timeout: 10_000 });
   });
 });

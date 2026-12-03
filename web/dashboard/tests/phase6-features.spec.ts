@@ -38,9 +38,10 @@ test.describe('Phase 6 features', () => {
       }),
     );
     await page.reload();
-    await page.getByRole('button', { name: 'Intelligence', exact: true }).click();
-    await expect(page.getByText('Setup required')).toBeVisible({ timeout: 10_000 });
-    await page.getByRole('menuitem', { name: /Policy Check/i }).click();
+    await expect(page.getByRole('button', { name: 'Help menu' })).toBeVisible({ timeout: 15_000 });
+    await page.keyboard.press('ControlOrMeta+k');
+    await page.getByPlaceholder('Search pages, workloads, and actions…').fill('policy');
+    await page.getByRole('button', { name: /^Setup: Policy/ }).click();
     await expect(page).toHaveURL(/\/platform/, { timeout: 10_000 });
   });
 

@@ -6,6 +6,8 @@ on:
   pull_request:
     branches: [ main ]
   workflow_dispatch:
+  # The release workflow runs all of this before it publishes anything.
+  workflow_call:
 
 env:
   CARGO_TERM_COLOR: always

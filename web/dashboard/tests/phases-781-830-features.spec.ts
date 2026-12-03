@@ -14,6 +14,7 @@ test.describe('Phases 781–830 features', () => {
       route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true, data: [] }) }),
     );
     await page.goto('/workloads');
+    await page.getByTestId('workloads-more-filters').locator('summary').click();
     await expect(page.getByTestId('workloads-cluster-filter')).toBeVisible({ timeout: 10_000 });
   });
 
@@ -126,7 +127,7 @@ test.describe('Phases 781–830 features', () => {
       }),
     );
     await page.goto('/compose');
-    await page.getByTestId('yaml-submit').click();
+    await page.getByTestId('compose-validate-submit').click();
     await expect(page.getByTestId('compose-deps-link')).toBeVisible({ timeout: 10_000 });
   });
 
@@ -176,14 +177,14 @@ test.describe('Phases 781–830 features', () => {
         body: JSON.stringify({ success: true, data: { workloads: [{ workload: 'web', current_runtime: 'kube', recommended_runtime: 'podman', improvement_pct: 10, confidence: 0.8, auto_eligible: true, reasons: [] }] } }),
       }),
     );
-    await page.goto('/intelligence?tab=evolution');
+    await page.goto('/intelligence?tab=evolution&workload=web');
     await page.getByTestId('intelligence-ai-link').click();
     await expect(page).toHaveURL(/\/ai/, { timeout: 10_000 });
   });
 
   test('phase 796: copilot health link', async ({ page }) => {
     await page.goto('/copilot');
-    await page.getByTestId('copilot-health-link').click();
+    await page.getByTestId('zyra-health-link').click();
     await expect(page).toHaveURL(/\/health/, { timeout: 10_000 });
   });
 
@@ -230,8 +231,8 @@ test.describe('Phases 781–830 features', () => {
         body: JSON.stringify({ success: true, data: { integrity: 'VERIFIED', verified: 0, total: 0, tampered: 0, tampered_events: [] } }),
       }),
     );
-    await page.goto('/audit');
+    await page.goto('/audit?workload=web');
     await page.getByTestId('audit-rbac-link').click();
-    await expect(page).toHaveURL(/\/rbac/, { timeout: 10_000 });
+    await expect(page).toHaveURL(/\/rbac\?workload=web/, { timeout: 10_000 });
   });
 });

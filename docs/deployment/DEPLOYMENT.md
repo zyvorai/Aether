@@ -113,13 +113,13 @@ aether --help
 
 ```bash
 # Download package
-wget https://github.com/zyvorai/Aether/releases/download/v0.1.0/aether_0.1.0-1_amd64.deb
+wget https://github.com/zyvorai/Aether/releases/download/v0.5.0/aether_0.5.0-1_amd64.deb
 
 # Install
-sudo apt install ./aether_0.1.0-1_amd64.deb
+sudo apt install ./aether_0.5.0-1_amd64.deb
 
 # Or use dpkg
-sudo dpkg -i aether_0.1.0-1_amd64.deb
+sudo dpkg -i aether_0.5.0-1_amd64.deb
 sudo apt install -f  # Fix dependencies
 ```
 
@@ -143,16 +143,16 @@ Automatically installed to:
 
 ```bash
 # Download package
-wget https://github.com/zyvorai/Aether/releases/download/v0.1.0/aether-0.1.0-1.x86_64.rpm
+wget https://github.com/zyvorai/Aether/releases/download/v0.5.0/aether-0.5.0-1.fc44.x86_64.rpm
 
 # Install with DNF (Fedora/RHEL 8+)
-sudo dnf install aether-0.1.0-1.x86_64.rpm
+sudo dnf install aether-0.5.0-1.fc44.x86_64.rpm
 
 # Or with YUM (RHEL 7)
-sudo yum install aether-0.1.0-1.x86_64.rpm
+sudo yum install aether-0.5.0-1.fc44.x86_64.rpm
 
 # Or with RPM
-sudo rpm -ivh aether-0.1.0-1.x86_64.rpm
+sudo rpm -ivh aether-0.5.0-1.fc44.x86_64.rpm
 ```
 
 #### Verify Installation
@@ -166,10 +166,10 @@ rpm -ql aether  # List installed files
 
 ```bash
 # Download package
-wget https://github.com/zyvorai/Aether/releases/download/v0.1.0/aether-0.1.0-1.x86_64.rpm
+wget https://github.com/zyvorai/Aether/releases/download/v0.5.0/aether-0.5.0-1.fc44.x86_64.rpm
 
 # Install
-sudo zypper install aether-0.1.0-1.x86_64.rpm
+sudo zypper install aether-0.5.0-1.fc44.x86_64.rpm
 ```
 
 ---

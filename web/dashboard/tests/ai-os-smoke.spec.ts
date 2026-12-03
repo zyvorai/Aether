@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
+import { mockPopulatedOverview } from './helpers/overview';
 
 test.describe('AI Infrastructure OS smoke', () => {
   test('fabric topology API', async ({ request }) => {
@@ -14,6 +15,7 @@ test.describe('AI Infrastructure OS smoke', () => {
   });
 
   test('command center is narrative home', async ({ page }) => {
+    await mockPopulatedOverview(page);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     await expect(page.getByTestId('command-center-briefing')).toBeVisible({ timeout: 15_000 });

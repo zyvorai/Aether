@@ -1,6 +1,6 @@
 [package]
 name = "aether-macos"
-version = "0.1.0"
+version = "0.5.0"
 description = "macOS native shell for Aether"
 authors = ["ZyvorAI Labs"]
 edition = "2021"

@@ -26,6 +26,7 @@ import type {
   RunbookExecuteReport,
   SreRunbookScheduleReport,
 } from '../types/api';
+import PageTabs from './PageTabs';
 import GlassSection from './GlassSection';
 
 type Tab = 'timeline' | 'budget' | 'postmortem' | 'oncall' | 'escalation' | 'mttr' | 'chaos' | 'gamedays';
@@ -171,20 +172,7 @@ export default function SreReliabilityPanel() {
         </div>
       ) : null}
 
-      <div className="mb-6 flex flex-wrap gap-2">
-        {tabs.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => setTab(t.id)}
-            className={`rounded-full border px-3 py-1 text-xs ${
-              tab === t.id ? 'border-danger/40 bg-danger/10 text-danger' : 'glass-divider text-muted'
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
+      <PageTabs tabs={tabs} active={tab} onChange={setTab} />
 
       {tab === 'timeline' ? (
         <ul className="space-y-2" data-testid="incident-timeline-panel">

@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
+import { openFromSidebar } from './helpers/nav';
+import { mockPopulatedOverview } from './helpers/overview';
 import { ensureAuthenticated } from './helpers/auth';
 
 test.describe('Phases 381–480 features', () => {
@@ -81,8 +83,9 @@ test.describe('Phases 381–480 features', () => {
   });
 
   test('phase 385: overview secrets vault quick link', async ({ page }) => {
+    await mockPopulatedOverview(page);
     await page.goto('/');
-    await page.getByRole('button', { name: 'Secrets vault' }).click();
+    await openFromSidebar(page, 'Secrets');
     await expect(page).toHaveURL(/\/secrets/, { timeout: 10_000 });
   });
 
@@ -234,8 +237,9 @@ test.describe('Phases 381–480 features', () => {
   });
 
   test('phase 396: overview deps quick link', async ({ page }) => {
+    await mockPopulatedOverview(page);
     await page.goto('/');
-    await page.getByRole('button', { name: 'Dependencies' }).click();
+    await openFromSidebar(page, 'Dependencies');
     await expect(page).toHaveURL(/\/deps/, { timeout: 10_000 });
   });
 

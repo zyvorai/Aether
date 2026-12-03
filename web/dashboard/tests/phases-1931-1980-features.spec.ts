@@ -37,7 +37,7 @@ test.describe('Phases 1931–1980 features', () => {
     await page.goto('/ai?workload=web');
     await expect(page.getByTestId('ai-workload-context')).toContainText('web', { timeout: 10_000 });
     await page.getByTestId('ai-context-copilot-link').click();
-    await expect(page).toHaveURL(/\/copilot\?workload=web/, { timeout: 10_000 });
+    await expect(page).toHaveURL(/\/zyra\?workload=web/, { timeout: 10_000 });
   });
 
   test('phase 1946: fleet policy link', async ({ page }) => {
@@ -91,7 +91,7 @@ test.describe('Phases 1931–1980 features', () => {
     await expect(page).toHaveURL(/\/secrets\?workload=web/, { timeout: 10_000 });
   });
 
-  test('phase 1971: workload detail plugins quick link', async ({ page }) => {
+  test('phase 1971: plugins page keeps a workload search from the address', async ({ page }) => {
     await page.route('**/api/workloads', (route) =>
       route.fulfill({
         status: 200,
@@ -102,8 +102,7 @@ test.describe('Phases 1931–1980 features', () => {
         }),
       }),
     );
-    await page.goto('/workloads?workload=web');
-    await page.getByTestId('workload-link-plugins').click();
-    await expect(page).toHaveURL(/\/plugins\?q=web/, { timeout: 10_000 });
+    await page.goto('/plugins?q=web');
+    await expect(page.getByTestId('plugins-workload-context')).toContainText('web', { timeout: 10_000 });
   });
 });
