@@ -3,36 +3,39 @@ hero:
   eyebrow: GETTING STARTED
   title: 🛠️ Installation Guide
   tone: emerald
-  lead: Install aether -- the Universal Runtime Control Plane -- from source, packages,
-    containers, or Helm.
+  lead: Install aether -- the Universal Runtime Control Plane -- from source, with your
+    own container image, or with Helm.
 ---
 
 ## 📖 Table of Contents
 
 - [Prerequisites](#-prerequisites)
-- [Option 1: Build from Source (Recommended)](#-option-1-build-from-source-recommended)
-- [Option 2: Package Managers](#-option-2-package-managers)
-- [Option 3: Cargo Install](#-option-3-cargo-install)
-- [Option 4: Container Image](#-option-4-container-image)
-- [Option 5: Helm Chart (Kubernetes)](#-option-5-helm-chart-kubernetes)
+- [Option 1: Build from Source](#-option-1-build-from-source)
+- [Published Downloads](#-published-downloads)
+- [Option 2: Cargo Install](#-option-2-cargo-install)
+- [Option 3: Container Image](#-option-3-container-image)
+- [Option 4: Helm Chart (Kubernetes)](#-option-4-helm-chart-kubernetes)
 - [Shell Completions](#-shell-completions)
 - [First-Time Setup Wizard](#-first-time-setup-wizard)
 - [Verify Installation](#-verify-installation)
 - [Troubleshooting](#-troubleshooting)
+- [Uninstall](#-uninstall)
 - [Next Steps](#-next-steps)
 
 ---
 
 ## 📋 Prerequisites
 
-### System Requirements
+### Build Requirements
 
-| Requirement | Minimum | Recommended |
-|-------------|---------|-------------|
-| **Rust toolchain** | 1.70+ | Latest stable (rustup) |
-| **Operating System** | Linux x86_64, aarch64 | Fedora 39+, Ubuntu 22.04+, RHEL 9+ |
-| **Disk space** | 100 MB (binary) | 500 MB (build + state) |
-| **Memory** | 256 MB | 512 MB |
+| Requirement | What you need |
+|-------------|---------------|
+| **Operating system** | Linux or macOS |
+| **Build tools** | `git` and a C compiler (`sudo apt install git build-essential pkg-config` on Debian/Ubuntu) |
+| **Rust toolchain** | Current stable, from [rustup](https://rustup.rs). CI builds with stable; the container image uses Rust 1.100 |
+| **Node.js** | 24 with npm, as used by CI. The locked dashboard dependencies need 22.22 or newer, so the Ubuntu 24.04 `nodejs` package is too old |
+
+A release build needs several gigabytes of free disk space for `target/`.
 
 ### Runtime Dependencies
 
@@ -50,8 +53,9 @@ Install the runtimes you plan to target. You only need the ones you will use:
 ### Verify Prerequisites
 
 ```bash
-# Check Rust version
-rustc --version    # Should be 1.70+
+# Check the toolchains
+rustc --version    # current stable
+node --version     # v24.x
 
 # Check available runtimes
 which podman       # Container runtime
@@ -61,14 +65,12 @@ which virtctl      # KubeVirt CLI (optional)
 
 ---
 
-## 🔨 Option 1: Build from Source (Recommended)
-
-Building from source gives you the latest features and lets you customize the build.
+## 🔨 Option 1: Build from Source
 
 ```bash
 # 1. Clone the repository
 git clone https://github.com/zyvorai/Aether.git
-cd aether
+cd Aether
 
 # 2. Build the dashboard (it is embedded in the binary), then the release binary
 (cd web/dashboard && npm ci && npm run build)
@@ -81,11 +83,8 @@ sudo install -m 0755 target/release/aether /usr/local/bin/aether
 aether --version
 ```
 
-**Expected output:**
-
-```
-aether 0.5.0
-```
+If you skip the dashboard build and npm is not available, `cargo build` still
+succeeds but embeds a placeholder page instead of the web dashboard.
 
 ### Build Options
 
@@ -97,64 +96,22 @@ cargo build
 cargo test --release
 ```
 
-### Build from a Specific Tag
+---
 
-```bash
-git checkout v0.5.0
-cargo build --release
-```
+## 📦 Published Downloads
+
+There are no published releases yet: no binaries, `.deb` or `.rpm` packages, or
+crates.io package. The `aether` packages on crates.io and in the Arch User
+Repository are unrelated projects; do not install them expecting this software.
 
 ---
 
-## 📦 Option 2: Package Managers
+## 📥 Option 2: Cargo Install
 
-### Debian / Ubuntu (.deb)
-
-```bash
-# Download the latest release
-wget https://github.com/zyvorai/Aether/releases/download/v0.5.0/aether_0.5.0-1_amd64.deb
-
-# Install
-sudo apt install ./aether_0.5.0-1_amd64.deb
-
-# Verify
-aether --version
-```
-
-### Fedora / RHEL / CentOS (.rpm)
+From a clone of the repository, after the dashboard build in Option 1:
 
 ```bash
-# Download the latest release
-wget https://github.com/zyvorai/Aether/releases/download/v0.5.0/aether-0.5.0-1.fc44.x86_64.rpm
-
-# Install
-sudo dnf install ./aether-0.5.0-1.fc44.x86_64.rpm
-
-# Verify
-aether --version
-```
-
-### Arch Linux (AUR)
-
-```bash
-# Via yay or paru
-yay -S aether
-```
-
----
-
-## 📥 Option 3: Cargo Install
-
-If you have the Rust toolchain installed, you can install directly from crates.io or from the repository:
-
-```bash
-# From the local repository
 cargo install --path .
-
-# Or install from a git URL
-cargo install --git https://github.com/zyvorai/Aether.git
-
-# Verify
 aether --version
 ```
 
@@ -163,18 +120,16 @@ aether --version
 
 ---
 
-## 🐳 Option 4: Container Image
+## 🐳 Option 3: Container Image
 
-Run aether as a container without installing anything on the host:
-
-> The `ghcr.io/zyvorai/aether` container image and Helm chart are not publicly available. To request access, write to sales@zyvor.dev. Release binaries are on the [Releases](https://github.com/zyvorai/Aether/releases) page.
+The `ghcr.io/zyvorai/aether` image is not publicly available (to request access,
+write to sales@zyvor.dev). You can build the image from a clone:
 
 ```bash
-# Pull from GitHub Container Registry
-podman pull ghcr.io/zyvorai/aether:latest
+docker build -f Dockerfile.aether -t aether:latest .
+# or: podman build -f Dockerfile.aether -t aether:latest .
 
-# Or with Docker
-docker pull ghcr.io/zyvorai/aether:latest
+docker run --rm aether:latest --version
 ```
 
 ### Create a Shell Alias
@@ -187,64 +142,39 @@ alias aether='podman run --rm -it \
   -v ~/.kube:/root/.kube:ro \
   -v /run/podman/podman.sock:/run/podman/podman.sock \
   -v "$(pwd):/work" -w /work \
-  ghcr.io/zyvorai/aether:latest'
-```
-
-### Verify
-
-```bash
-source ~/.bashrc
-aether --version
+  aether:latest'
 ```
 
 > **Note:** When running in a container, aether needs access to the host's
-> runtime sockets (e.g., Podman socket) and kubeconfig. The volume mounts above
-> handle the common cases.
+> runtime sockets and kubeconfig. The runtime image does not include the
+> `podman` command, so use a host install to deploy with Podman.
 
 ---
 
-## ⎈ Option 5: Helm Chart (Kubernetes)
+## ⎈ Option 4: Helm Chart (Kubernetes)
 
-Deploy aether as a Kubernetes service with the API server and web dashboard:
-
-```bash
-# The OCI chart is not public; use a local checkout of this repository
-helm install aether ./helm/aether
-```
-
-### Custom Values
-
-Create a `values.yaml`:
-
-```yaml
-replicaCount: 1
-
-service:
-  type: ClusterIP
-  port: 8080
-
-api:
-  host: "0.0.0.0"
-  port: 8080
-
-resources:
-  limits:
-    cpu: "500m"
-    memory: "256Mi"
-  requests:
-    cpu: "100m"
-    memory: "128Mi"
-```
+The chart is in this repository; neither the OCI chart nor the default image is
+public. Build the image (Option 3), push it to a registry your cluster can pull
+from, and point the chart at it:
 
 ```bash
-helm install aether ./helm/aether -f values.yaml
+docker tag aether:latest <your-registry>/aether:latest
+docker push <your-registry>/aether:latest
+
+helm install aether ./helm/aether \
+  --set image.repository=<your-registry>/aether \
+  --set image.tag=latest
 ```
+
+The chart creates a `ClusterIP` service on port 5090, a persistent volume claim,
+and cluster-wide RBAC; review [`helm/aether/values.yaml`](https://github.com/zyvorai/Aether/blob/main/helm/aether/values.yaml) first.
 
 ### Verify Helm Deployment
 
 ```bash
-kubectl get pods -l app=aether
-kubectl port-forward svc/aether 8080:8080
+kubectl get pods -l app.kubernetes.io/instance=aether
+kubectl port-forward svc/aether 5090:5090
+# in another terminal
 curl http://localhost:5090/health
 ```
 
@@ -325,7 +255,7 @@ You should see all available subcommands listed.
 
 ## 🧙 First-Time Setup Wizard
 
-After installing aether, run the setup wizard to configure your environment:
+After installing aether, run the setup command in an empty project directory:
 
 ```bash
 aether init
@@ -334,9 +264,9 @@ aether init
 The wizard will:
 
 1. **Detect available runtimes** -- scans for `podman`, `kubectl`, `virtctl` on your `$PATH`
-2. **Create the state directory** -- initializes `~/.aether/` with default configuration
-3. **Generate a sample workload** -- creates `workload.yaml` in the current directory
-4. **Show next steps** -- recommendations based on your detected runtimes
+2. **Create the state directory** -- `~/.aether/`
+3. **Generate a sample workload** -- creates `workload.yaml` in the current directory, if there is none
+4. **Show next steps**
 
 ### Manual Configuration
 
@@ -449,6 +379,21 @@ kubectl cluster-info
 
 # If using minikube
 minikube start
+```
+
+---
+
+## 🗑️ Uninstall
+
+Delete your workloads first (`aether list`, then `aether delete <name>`; add
+`--yes` before `delete` to skip the confirmation in scripts). Then remove the
+binary and, if you no longer want the recorded state, the data directory:
+
+```bash
+sudo rm /usr/local/bin/aether      # or: cargo uninstall aether
+rm -rf ~/.aether                   # workload state, history, audit trail and stored secrets
+
+helm uninstall aether              # if you installed the chart
 ```
 
 ---

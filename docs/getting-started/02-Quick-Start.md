@@ -3,8 +3,8 @@ hero:
   eyebrow: GETTING STARTED
   title: 🚀 Quick Start Guide
   tone: emerald
-  lead: Deploy your first workload in under 5 minutes. From YAML spec to running instance
-    with status, logs, migration, and a TUI dashboard.
+  lead: Deploy your first workload. From YAML spec to running instance with status,
+    logs, migration, and a TUI dashboard.
 ---
 
 ## 📖 Table of Contents
@@ -40,24 +40,22 @@ Before you begin, make sure you have:
 
 ## 📥 Step 1: Install aether
 
-If you haven't installed yet:
+Build from source as described in the [Installation Guide](01-Installation.md)
+(it needs current stable Rust and Node.js 24; there are no published binaries):
 
 ```bash
-# Build from source (fastest path)
 git clone https://github.com/zyvorai/Aether.git
-cd aether
+cd Aether
+(cd web/dashboard && npm ci && npm run build)
 cargo build --release
 sudo install -m 0755 target/release/aether /usr/local/bin/aether
-
-# Run the setup wizard
-aether init
 ```
 
-Verify:
+Verify, then move to a new project directory:
 
 ```bash
 aether --version
-# aether 0.5.0
+mkdir ../hello-web && cd ../hello-web
 ```
 
 ---
@@ -104,7 +102,7 @@ network:
 
 health:
   httpGet:
-    path: /health
+    path: /
     port: 8080
   initialDelaySeconds: 5
   periodSeconds: 10
@@ -118,10 +116,8 @@ scaling:
 If you don't have a `Dockerfile`, create a minimal one:
 
 ```dockerfile
-FROM docker.io/library/nginx:alpine
-COPY . /usr/share/nginx/html
-EXPOSE 8080
-CMD ["nginx", "-g", "daemon off;"]
+# Serves the nginx welcome page on port 8080
+FROM docker.io/nginxinc/nginx-unprivileged:alpine
 ```
 
 > **Tip:** You can also generate a spec from a built-in template:
@@ -138,12 +134,6 @@ Check that your YAML is structurally correct:
 
 ```bash
 aether validate
-```
-
-**Expected output:**
-
-```
-  Validation passed  hello-web
 ```
 
 Validation checks:
@@ -168,13 +158,6 @@ Build the container image from your Dockerfile:
 aether build
 ```
 
-**Expected output:**
-
-```
-  Building image  hello-web:latest
-  Build complete  localhost/hello-web:latest (podman)
-```
-
 Aether uses the runtime's native build tooling:
 - **Podman** -- `podman build`
 - **Kubernetes** -- builds locally and pushes to the configured registry
@@ -186,7 +169,7 @@ Aether uses the runtime's native build tooling:
 Deploy your workload to a runtime:
 
 ```bash
-# Auto-select the best runtime (AI-scored)
+# Auto-select the runtime (rule-based score)
 aether run
 
 # Or specify a runtime explicitly
@@ -196,19 +179,10 @@ aether run --runtime podman
 aether run --dry-run
 ```
 
-**Expected output:**
-
-```
-  Deploying  hello-web to podman
-  Runtime    podman (auto-selected, score: 92/100)
-  Instance   hello-web-a1b2c3
-  Status     running
-```
-
 ### Runtime Selection
 
 When you use `--runtime auto` (the default for `preferred: auto`), aether's
-AI scoring engine evaluates all allowed runtimes and picks the best match based
+rule-based scoring engine evaluates all allowed runtimes and picks the best match based
 on your resource requirements, runtime availability, and workload characteristics.
 
 You can see the full scoring breakdown with:
@@ -225,16 +199,6 @@ aether recommend
 
 ```bash
 aether status hello-web
-```
-
-**Expected output:**
-
-```
-  Workload  hello-web
-  Runtime   podman
-  State     running
-  Ready     true
-  Restarts  0
 ```
 
 ### Logs
@@ -263,47 +227,36 @@ aether list --output yaml
 aether list --output wide
 ```
 
-**Example table output:**
-
-```
- Name        Runtime    Image                    Status    Created
- hello-web   podman     localhost/hello-web:latest running  2026-04-11T10:30:00Z
-```
-
 ---
 
 ## 🔄 Step 7: Migrate to Another Runtime
 
-Move your workload from one runtime to another with zero downtime:
+Move your workload from one runtime to another. The target cluster must be able
+to pull the image (set `build.registry` to a registry it can reach, and
+`build.push: true`):
 
 ```bash
 # Blue-green migration (recommended for production)
 aether migrate hello-web kubernetes --strategy blue-green
 
-# Rolling migration (gradual traffic shift)
+# Rolling migration (health-gated steps)
 aether migrate hello-web kube --strategy rolling
 
 # Immediate migration (brief downtime, fastest)
 aether migrate hello-web kube --strategy immediate
 ```
 
-**Expected output (blue-green):**
-
-```
-  Migrating    hello-web: podman -> kubernetes (blue-green)
-  Phase 1/3    Deploying to target runtime (green deployment)
-  Phase 2/3    Validating green deployment... healthy
-  Phase 3/3    Switching traffic, stopping blue deployment
-  Complete     Migration successful (12.3s)
-```
-
 ### Migration Strategies Compared
 
-| Strategy | Downtime | How It Works |
-|----------|----------|-------------- |
-| **Blue-Green** | Zero | Deploys target alongside source, validates, switches traffic, then stops source |
-| **Rolling** | Zero | Deploys target, validates with retries, shifts traffic 25% -> 50% -> 75% -> 100% |
-| **Immediate** | Brief | Stops source first, then starts target. Rollback on failure if enabled |
+| Strategy | How It Works |
+|----------|--------------|
+| **Blue-Green** | Deploys the target alongside the source, validates it, then removes the source |
+| **Rolling** | Deploys the target, then advances in health-gated percentage steps |
+| **Canary** | Like rolling, with configured canary steps |
+| **Immediate** | Stops the source first, then starts the target, so there is downtime |
+
+Aether does not split live traffic between runtimes, update DNS or copy volume
+data. See the [limits matrix](../guides/migration/MIGRATION-INTERNALS.md#limits-matrix).
 
 ### Get AI Migration Advice
 
@@ -341,15 +294,15 @@ aether tui
 |-----|--------|
 | `Up` / `Down` | Navigate workload list |
 | `/` | Search and filter workloads |
-| `Enter` | View logs for selected workload |
+| `Enter` / `l` | View logs for selected workload |
 | `r` | Refresh data |
-| `s` | Show status details |
-| `q` / `Esc` | Quit dashboard |
+| `Esc` | Clear the search or leave a view |
+| `q` | Quit dashboard |
 
 > **Alternative:** Start the web dashboard instead:
 >
 > ```bash
-> aether serve --port 8080
+> aether serve
 > # Open http://localhost:5090 in your browser
 > ```
 
@@ -370,10 +323,10 @@ aether cost --provider all
 
 ```bash
 # View health timeline
-aether health hello-web
+aether health show hello-web
 
 # Summary only
-aether health hello-web --summary
+aether health show hello-web --summary
 ```
 
 ### Drift Detection
@@ -472,13 +425,14 @@ When you're done experimenting:
 # Stop the workload
 aether stop hello-web
 
-# Delete the workload and clean up
+# Delete the workload and clean up (asks you to confirm)
 aether delete hello-web
 
 # Verify
 aether list
-# (empty)
 ```
+
+In a script, put `--yes` before the subcommand: `aether --yes delete hello-web`.
 
 ---
 
@@ -520,7 +474,7 @@ aether rollback <name>
 # Observability
 aether tui                           # Terminal dashboard
 aether serve                         # Web dashboard + API
-aether health <name>                 # Health history
+aether health show <name>            # Health history
 aether metrics                       # Prometheus export
 
 # Operations
