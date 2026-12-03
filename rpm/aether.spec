@@ -1,3 +1,6 @@
+# Rust binaries here carry no separate debug sources; without this rpmbuild fails on an empty list.
+%global debug_package %{nil}
+
 Name:           aether
 Version:        0.5.0
 Release:        1%{?dist}
@@ -55,8 +58,8 @@ mkdir -p %{buildroot}%{_datadir}/fish/vendor_completions.d
 # Install documentation
 install -D -m 0644 README.md %{buildroot}%{_docdir}/aether/README.md
 install -D -m 0644 CHANGELOG.md %{buildroot}%{_docdir}/aether/CHANGELOG.md
-install -D -m 0644 docs/METRICS.md %{buildroot}%{_docdir}/aether/METRICS.md
-install -D -m 0644 docs/SCHEMA.md %{buildroot}%{_docdir}/aether/SCHEMA.md
+install -D -m 0644 docs/guides/operations/METRICS.md %{buildroot}%{_docdir}/aether/METRICS.md
+install -D -m 0644 docs/reference/SCHEMA.md %{buildroot}%{_docdir}/aether/SCHEMA.md
 
 # Install examples
 install -D -m 0644 examples/workload-full-featured.yaml \

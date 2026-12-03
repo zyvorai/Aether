@@ -1,0 +1,4 @@
+**/node_modules
+**/target
+.git
+web/dashboard/dist

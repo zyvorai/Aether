@@ -1,4 +1,13 @@
 # Multi-stage build for Aether CLI
+
+# The dashboard is embedded in the binary, so it is built first.
+FROM node:24-trixie-slim AS dashboard
+WORKDIR /app/web/dashboard
+COPY web/dashboard/package.json web/dashboard/package-lock.json ./
+RUN npm ci
+COPY web/dashboard ./
+RUN npm run build
+
 FROM rust:1.100-slim-trixie AS builder
 
 # Install dependencies
@@ -18,8 +27,10 @@ COPY src ./src
 COPY web ./web
 COPY packaging ./packaging
 
+COPY --from=dashboard /app/web/dashboard/dist ./web/dashboard/dist
+
 # Build release binary
-RUN cargo build --release
+RUN AETHER_REQUIRE_DASHBOARD=1 cargo build --release
 
 # Runtime stage
 FROM debian:trixie-slim

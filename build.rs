@@ -23,12 +23,25 @@ fn main() {
     ensure_dashboard_assets();
 }
 
+const STUB_MARKER: &str = "Dashboard assets were not built";
+
 fn ensure_dashboard_assets() {
     let index = Path::new("web/dashboard/dist/index.html");
     let css = Path::new("web/dashboard/dist/assets/aether-dashboard.css");
     let js = Path::new("web/dashboard/dist/assets/aether-dashboard.js");
 
+    // Release and package builds set this: a binary with a placeholder dashboard must not ship.
+    println!("cargo:rerun-if-env-changed=AETHER_REQUIRE_DASHBOARD");
+    let required = std::env::var_os("AETHER_REQUIRE_DASHBOARD").is_some_and(|v| !v.is_empty());
+
     if index.is_file() && css.is_file() && js.is_file() {
+        let stub = fs::read_to_string(index)
+            .map(|html| html.contains(STUB_MARKER))
+            .unwrap_or(false);
+        assert!(
+            !(required && stub),
+            "web/dashboard/dist holds the placeholder dashboard; run `npm ci && npm run build` in web/dashboard"
+        );
         return;
     }
 
@@ -47,6 +60,10 @@ fn ensure_dashboard_assets() {
         }
     }
 
+    assert!(
+        !required,
+        "dashboard assets were not built; run `npm ci && npm run build` in web/dashboard"
+    );
     println!(
         "cargo:warning=dashboard assets were not built; embedding placeholder stubs (run `npm run build` in web/dashboard)"
     );
