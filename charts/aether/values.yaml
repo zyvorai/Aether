@@ -4,7 +4,7 @@ fullnameOverride: "aether"
 
 image:
   repository: ghcr.io/zyvorai/aether
-  tag: "latest"
+  tag: ""  # defaults to the chart appVersion
   pullPolicy: IfNotPresent
 
 imagePullSecrets: []

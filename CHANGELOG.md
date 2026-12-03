@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-03
+
+### Fixed: dashboard
+- A managed workload could not be updated from the dashboard: the update dialog existed but nothing opened it. **Update spec** is now in the workload table and the workload panel.
+- A `/?workload=` address showed nothing about the workload until the collapsed "More from this fleet" section was opened. The context banner is now at the top of the Overview.
+- The tabs of the SRE reliability panel did not report which one was selected to assistive technology, and had no arrow-key navigation.
+
+### Release engineering
+- Release binaries, packages and the container image are built with the dashboard; before, they could embed a placeholder page.
+- Nothing is published unless the full CI run passes, the tag matches the version, and the DEB and RPM packages install. Tags with a suffix such as `-rc.1` become pre-releases and do not move `latest`.
+
 ### Status board
 Guide: `docs/guides/operations/STATUS-BOARD.md`. Dashboard page `/board`.
 - **Live status board:** one tile per managed workload with the observed state, an uptime strip built from recorded health checks (1h to 30d), open incidents, holds and the last applied revision. Periods without checks are shown as no data, and old checks as stale. Updates through the event stream (new `observationRound` event) with a slow poll as backup.
@@ -656,7 +667,8 @@ Guide: `docs/guides/operations/OPERATIONS-DESK.md`. Dashboard page `/operations`
 - Memory usage: 5-15MB
 - TUI refresh: 450ms for 10 workloads
 
-[Unreleased]: https://github.com/zyvorai/Aether/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/zyvorai/Aether/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/zyvorai/Aether/releases/tag/v0.5.0
 [0.4.0]: https://github.com/zyvorai/Aether/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/zyvorai/Aether/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/zyvorai/Aether/compare/v0.2.0...v0.2.1

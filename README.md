@@ -193,7 +193,7 @@ Migration strategies are `immediate`, `blue-green` (default), `rolling` and `can
 | Scoring and intent | [Decision engine](docs/guides/decision-engine/SCORING.md) |
 | API | [REST API reference](docs/reference/api/API-Reference.md) |
 | Why Aether, container image, dashboard, Zyvor stack | [Project reference](docs/reference/PROJECT-REFERENCE.md) · [Architecture](docs/architecture/ARCHITECTURE.md) |
-| What changed | [CHANGELOG](CHANGELOG.md) (version 0.4.0; the status board and workload timeline are under *Unreleased*) |
+| What changed | [CHANGELOG](CHANGELOG.md) (version 0.5.0) |
 | Shipped and planned | [Roadmap](docs/ROADMAP.md) |
 
 ## Development

@@ -10,13 +10,13 @@
 #   GHCR_TOKEN=<pat> ./scripts/publish-ghcr.sh [host] [user] [version]
 #
 # Example:
-#   GHCR_TOKEN=ghp_xxx ./scripts/publish-ghcr.sh 212.8.248.187 sus 0.4.0
+#   GHCR_TOKEN=ghp_xxx ./scripts/publish-ghcr.sh 212.8.248.187 sus 0.5.0
 
 set -euo pipefail
 
 HOST="${1:-212.8.248.187}"
 RUSER="${2:-sus}"
-VERSION="${3:-0.4.0}"
+VERSION="${3:-0.5.0}"
 REMOTE="${RUSER}@${HOST}"
 ORG="zyvorai"
 TOKEN="${GHCR_TOKEN:-${HYPERSDK_GHCR_TOKEN:-}}"

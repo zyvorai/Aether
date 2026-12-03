@@ -70,7 +70,8 @@ Building from source gives you the latest features and lets you customize the bu
 git clone https://github.com/zyvorai/Aether.git
 cd aether
 
-# 2. Build the release binary (optimized)
+# 2. Build the dashboard (it is embedded in the binary), then the release binary
+(cd web/dashboard && npm ci && npm run build)
 cargo build --release
 
 # 3. Install to your PATH
@@ -83,7 +84,7 @@ aether --version
 **Expected output:**
 
 ```
-aether 0.3.0
+aether 0.5.0
 ```
 
 ### Build Options
@@ -92,9 +93,6 @@ aether 0.3.0
 # Debug build (faster compilation, slower runtime)
 cargo build
 
-# Build with specific features
-cargo build --release --features full
-
 # Run tests before installing
 cargo test --release
 ```
@@ -102,7 +100,7 @@ cargo test --release
 ### Build from a Specific Tag
 
 ```bash
-git checkout v0.3.0
+git checkout v0.5.0
 cargo build --release
 ```
 
@@ -114,10 +112,10 @@ cargo build --release
 
 ```bash
 # Download the latest release
-wget https://github.com/zyvorai/Aether/releases/latest/download/aether_0.3.0-1_amd64.deb
+wget https://github.com/zyvorai/Aether/releases/download/v0.5.0/aether_0.5.0-1_amd64.deb
 
 # Install
-sudo apt install ./aether_0.3.0-1_amd64.deb
+sudo apt install ./aether_0.5.0-1_amd64.deb
 
 # Verify
 aether --version
@@ -127,10 +125,10 @@ aether --version
 
 ```bash
 # Download the latest release
-wget https://github.com/zyvorai/Aether/releases/latest/download/aether-0.3.0-1.x86_64.rpm
+wget https://github.com/zyvorai/Aether/releases/download/v0.5.0/aether-0.5.0-1.fc44.x86_64.rpm
 
 # Install
-sudo dnf install ./aether-0.3.0-1.x86_64.rpm
+sudo dnf install ./aether-0.5.0-1.fc44.x86_64.rpm
 
 # Verify
 aether --version
@@ -372,7 +370,7 @@ Run through this checklist to confirm everything is working:
 ```bash
 # 1. Check the binary version
 aether --version
-# Expected: aether 0.3.0
+# Expected: aether 0.5.0
 
 # 2. Run the setup wizard
 aether init

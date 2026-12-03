@@ -57,7 +57,7 @@ Verify:
 
 ```bash
 aether --version
-# aether 0.3.0
+# aether 0.5.0
 ```
 
 ---
@@ -533,4 +533,4 @@ aether policy-check                  # Check policies
 
 ---
 
-*aether v0.3.0 -- Universal Runtime Control Plane*
+*aether v0.5.0 -- Universal Runtime Control Plane*
