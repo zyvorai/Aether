@@ -122,8 +122,7 @@ mod tests {
 
     #[test]
     fn issue_and_verify_roundtrip() {
-        let dir = tempfile::tempdir().unwrap();
-        std::env::set_var("HOME", dir.path());
+        let _home = crate::resources::isolated_test_home();
         let mut store = TenantKeyStore::load();
         let (plain, rec) = store.issue("tenant-1", "ci").unwrap();
         assert!(store.verify(&plain).is_some());

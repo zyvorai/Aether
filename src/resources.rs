@@ -75,6 +75,19 @@ pub fn aether_dir() -> PathBuf {
     PathBuf::from(home).join(".aether")
 }
 
+/// Point `HOME` at a fresh directory for one test. `HOME` is process-wide, so tests that change it take turns: without
+/// that, two of them could share a store file and fail each other's atomic rename.
+#[cfg(test)]
+pub(crate) fn isolated_test_home() -> (tempfile::TempDir, std::sync::MutexGuard<'static, ()>) {
+    static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    let guard = LOCK
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let dir = tempfile::tempdir().expect("temporary home");
+    std::env::set_var("HOME", dir.path());
+    (dir, guard)
+}
+
 /// Return a path inside the aether home directory (persistent data).
 pub fn aether_path(filename: &str) -> PathBuf {
     aether_dir().join(filename)
