@@ -46,7 +46,10 @@ markdown_extensions:
   - pymdownx.tabbed: {alternate_style: true}
   - pymdownx.tasklist: {custom_checkbox: true}
   - tables
-  - toc: {permalink: true}
+  # Slugs as GitHub makes them ("## 🚀 Getting started" is #-getting-started), so the same in-page links work in both places.
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify {kwds: {case: lower}}
 nav:
   - Home: index.md
   - Documentation: documentation.md

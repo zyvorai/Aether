@@ -13,7 +13,7 @@ hero:
 - [Pre-Migration Checklist](#-pre-migration-checklist)
 - [Migration Commands](#-migration-commands)
 - [Migration Advice AI](#-migration-advice-ai)
-- [Rollback](#-rollback)
+- [Rollback](#rollback)
 - [Troubleshooting](#-troubleshooting)
 
 ---

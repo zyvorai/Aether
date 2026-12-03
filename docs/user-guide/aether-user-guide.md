@@ -15,15 +15,15 @@ This is the user onboarding guide — how to access the product, your first work
 ## Contents
 
 0. [Getting started — access & first workflows](#getting-started)
-1. [One Spec, Three Runtimes](#1-one-spec,-three-runtimes)
+1. [One Spec, Three Runtimes](#1-one-spec-three-runtimes)
 2. [Production Migration Engine](#2-production-migration-engine)
 3. [Intent Decision Engine](#3-intent-decision-engine)
-4. [Discovery, Assessment & Cloud Exit](#4-discovery,-assessment-cloud-exit)
-5. [Operations & Lifecycle](#5-operations-lifecycle)
-6. [Observability & Cost Insight](#6-observability-cost-insight)
-7. [AI Ops & Autonomy](#7-ai-ops-autonomy)
-8. [Security, Policy & Compliance](#8-security,-policy-compliance)
-9. [Integrations & Extensibility](#9-integrations-extensibility)
+4. [Discovery, Assessment & Cloud Exit](#4-discovery-assessment--cloud-exit)
+5. [Operations & Lifecycle](#5-operations--lifecycle)
+6. [Observability & Cost Insight](#6-observability--cost-insight)
+7. [AI Ops & Autonomy](#7-ai-ops--autonomy)
+8. [Security, Policy & Compliance](#8-security-policy--compliance)
+9. [Integrations & Extensibility](#9-integrations--extensibility)
 
 ## Getting started
 
