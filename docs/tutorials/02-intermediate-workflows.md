@@ -400,17 +400,17 @@ Dry-run output is prefixed with `[dry-run]`:
 ### View health history
 
 ```bash
-aether health hello-web
+aether health show hello-web
 ```
 
 Options:
 
 ```bash
 # Show last 50 health records
-aether health hello-web --last 50
+aether health show hello-web --last 50
 
 # Show summary only (uptime %, restart count, last state)
-aether health hello-web --summary
+aether health show hello-web --summary
 ```
 
 Sample summary:

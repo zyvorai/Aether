@@ -408,6 +408,17 @@ pub enum ProbeType {
     Grpc { port: u16, service: String },
 }
 
+/// Whether two image references name the same image, treating the `localhost/`
+/// and `local/` prefixes as the unqualified name Podman and Docker resolve.
+pub fn same_local_image(a: &str, b: &str) -> bool {
+    fn unqualified(r: &str) -> &str {
+        r.strip_prefix("localhost/")
+            .or_else(|| r.strip_prefix("local/"))
+            .unwrap_or(r)
+    }
+    unqualified(a) == unqualified(b)
+}
+
 impl Workload {
     /// Load workload from YAML file
     pub fn from_file(path: &PathBuf) -> anyhow::Result<Self> {
@@ -813,6 +824,31 @@ impl Workload {
     /// Full container image reference `{registry}/{name}:{tag}`.
     pub fn image_name(&self) -> String {
         self.container_image_ref()
+    }
+
+    /// [`Self::container_image_ref`] without the tag.
+    pub fn image_repository(&self) -> String {
+        let full = self.container_image_ref();
+        let tag = self.build.tag.as_deref().unwrap_or("latest");
+        match full.strip_suffix(&format!(":{tag}")) {
+            Some(repository) => repository.to_string(),
+            None => full,
+        }
+    }
+
+    /// The image a Podman or Docker build of this spec produces, so that `run`
+    /// starts exactly what `build` tagged.
+    pub fn local_image(&self, runtime: crate::runtime::RuntimeKind) -> crate::runtime::Image {
+        crate::runtime::Image {
+            name: self.image_repository(),
+            tag: self
+                .build
+                .tag
+                .clone()
+                .unwrap_or_else(|| "latest".to_string()),
+            digest: None,
+            runtime,
+        }
     }
 
     /// Container image reference for Kubernetes manifests and registry push.
@@ -3108,5 +3144,33 @@ mod tests {
         let mut w = make_valid_workload();
         w.requirements.memory_request = Some("not-memory".to_string());
         assert!(w.validate().is_err());
+    }
+}
+
+#[cfg(test)]
+mod local_image_tests {
+    use super::*;
+    use crate::runtime::RuntimeKind;
+
+    #[test]
+    fn run_uses_the_image_build_tags() {
+        let mut spec = Workload::from_file(
+            &std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("examples/demo-webserver.yaml"),
+        )
+        .unwrap();
+        for (registry, tag) in [
+            ("localhost", None),
+            ("ghcr.io/org", None),
+            ("registry:5000/team", Some("2.1")),
+        ] {
+            spec.build.registry = registry.to_string();
+            spec.build.tag = tag.map(str::to_string);
+            assert_eq!(
+                spec.local_image(RuntimeKind::Podman).full_name(),
+                spec.image_name()
+            );
+        }
+        assert!(same_local_image("localhost/web:latest", "web:latest"));
+        assert!(!same_local_image("ghcr.io/org/web:latest", "web:latest"));
     }
 }

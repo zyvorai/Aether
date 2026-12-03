@@ -472,9 +472,9 @@ aether [OPTIONS] health <NAME> [--last <N>] [--summary]
 **Examples:**
 
 ```bash
-aether health hello-web
-aether health hello-web --last 50
-aether health hello-web --summary
+aether health show hello-web
+aether health show hello-web --last 50
+aether health show hello-web --summary
 ```
 
 ---

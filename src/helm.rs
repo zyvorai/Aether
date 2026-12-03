@@ -215,6 +215,11 @@ pub fn export_helm_chart(
         &generate_ingress_yaml(),
     )?;
 
+    // --- templates/pvc.yaml (the claim the Deployment mounts) ---
+    if spec.persistence.enabled && spec.schedule.is_none() {
+        write_file(&templates_dir.join("pvc.yaml"), &generate_pvc_yaml())?;
+    }
+
     // --- templates/hpa.yaml (only if scaling is enabled) ---
     if let Some(ref scaling) = spec.scaling {
         if scaling.enabled {
@@ -365,14 +370,30 @@ ingress:
 
     // persistence
     if spec.persistence.enabled {
+        let size = if spec.persistence.size.is_empty() {
+            "1Gi"
+        } else {
+            &spec.persistence.size
+        };
         out.push_str(&format!(
             r#"
 persistence:
   enabled: true
-  size: "{}"
+  size: "{size}"
+  accessMode: {:?}
 "#,
-            spec.persistence.size,
+            spec.persistence.access_mode,
         ));
+        // `atlas/<policy>` is an Aether instruction, not a StorageClass name:
+        // leave it out so the cluster default applies.
+        if let Some(class) = spec
+            .persistence
+            .storage_class
+            .as_deref()
+            .filter(|c| !c.starts_with("atlas/"))
+        {
+            out.push_str(&format!("  storageClass: {class:?}\n"));
+        }
     } else {
         out.push_str(
             r#"
@@ -515,6 +536,28 @@ spec:
           persistentVolumeClaim:
             claimName: {{ include "chart.fullname" . }}-pvc
       {{- end }}
+"#
+    .to_string()
+}
+
+fn generate_pvc_yaml() -> String {
+    r#"{{- if .Values.persistence.enabled }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "chart.fullname" . }}-pvc
+  labels:
+    {{- include "chart.labels" . | nindent 4 }}
+spec:
+  accessModes:
+    - {{ .Values.persistence.accessMode | default "ReadWriteOnce" }}
+  {{- with .Values.persistence.storageClass }}
+  storageClassName: {{ . | quote }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ .Values.persistence.size | quote }}
+{{- end }}
 "#
     .to_string()
 }
@@ -880,6 +923,9 @@ mod tests {
 
         let values = fs::read_to_string(dir.path().join("values.yaml")).unwrap();
         assert!(values.contains("persistence:"));
+        let pvc = std::fs::read_to_string(dir.path().join("templates/pvc.yaml"))
+            .expect("a chart that mounts a claim must also create it");
+        assert!(pvc.contains("kind: PersistentVolumeClaim"));
         assert!(values.contains("enabled: true"));
         assert!(values.contains("size: \"50Gi\""));
     }

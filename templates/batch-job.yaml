@@ -1,137 +1,53 @@
-# Batch Job Template
-# One-time or scheduled batch processing job
+# Batch job
+# A scheduled batch job (a CronJob on Kubernetes).
+#
+# The image is built from your Dockerfile and tagged <registry>/<name>:<tag>.
+# Check what each runtime honours with: aether -s <file> portability
+
+apiVersion: aether/v1
+kind: Workload
 
 metadata:
   name: data-processor
   owner: data-team
   project: analytics
-  description: "Batch data processing job with retry and monitoring"
   labels:
     app: batch-processor
-    tier: backend
     workload-type: batch
-    environment: production
 
-image:
-  registry: ghcr.io
-  repository: myorg/data-processor
+build:
+  context: .
+  dockerfile: Dockerfile
+  registry: ghcr.io/myorg
   tag: "2.1.0"
-  pullPolicy: IfNotPresent
 
 requirements:
   cpu: "8"
-  memory: "32Gi"
-  storage: "200Gi"
-  gpu: null
+  memory: 32Gi
+  storage: 200Gi
 
 runtime:
-  preferred: Kube
-  allowed:
-    - Kube
-    - Container
-  disallowed: []
-
-scaling:
-  enabled: false
-  minReplicas: 1
-  maxReplicas: 1
+  preferred: kube
+  allow: [kube, container]
 
 network:
   service: false
-  serviceType: ClusterIP
-  ports: []
 
-persistence:
-  enabled: true
-  storageClass: standard
-  accessMode: ReadWriteMany
-  mountPath: /workspace
-  subPath: batch-processing
+config:
+  configMaps:
+    - name: batch-config
+      data:
+        BATCH_SIZE: "10000"
+        PARALLEL_WORKERS: "16"
+  envFrom:
+    - sourceType: ConfigMap
+      name: batch-config
+    # Create this Secret in the cluster first; keep its values out of the spec.
+    - sourceType: Secret
+      name: db-credentials
 
-health:
-  liveness:
-    enabled: false
-  readiness:
-    enabled: false
-
-env:
-  - name: JOB_TYPE
-    value: batch
-  - name: BATCH_SIZE
-    value: "10000"
-  - name: PARALLEL_WORKERS
-    value: "16"
-  - name: MAX_RETRIES
-    value: "3"
-  - name: OUTPUT_FORMAT
-    value: parquet
-  - name: COMPRESSION
-    value: snappy
-  - name: AWS_REGION
-    value: us-east-1
-  - name: S3_BUCKET
-    valueFrom:
-      configMapRef:
-        name: batch-config
-        key: s3-bucket
-  - name: DATABASE_URL
-    valueFrom:
-      secretRef:
-        name: db-credentials
-        key: url
-  - name: API_KEY
-    valueFrom:
-      secretRef:
-        name: api-credentials
-        key: key
-
-configMaps:
-  - name: batch-config
-    mountPath: /config
-    items:
-      - key: processing-rules.yaml
-        path: rules.yaml
-      - key: schema.json
-        path: schema.json
-
-secrets:
-  - name: api-credentials
-    mountPath: /secrets
-    items:
-      - key: key
-        path: api.key
-      - key: aws-access-key
-        path: aws.key
-
-resources:
-  limits:
-    cpu: "16"
-    memory: "64Gi"
-  requests:
-    cpu: "8"
-    memory: "32Gi"
-
-security:
-  runAsNonRoot: true
-  runAsUser: 1000
-  fsGroup: 1000
-  allowPrivilegeEscalation: false
-  capabilities:
-    drop:
-      - ALL
-  readOnlyRootFilesystem: false
-
-monitoring:
-  enabled: true
-  path: /metrics
-  port: 9090
-  interval: 60s
-
-annotations:
-  prometheus.io/scrape: "true"
-  prometheus.io/port: "9090"
-  batch.kubernetes.io/restart-policy: "OnFailure"
-  batch.kubernetes.io/completions: "1"
-  batch.kubernetes.io/parallelism: "1"
-  batch.kubernetes.io/backoff-limit: "3"
-  batch.kubernetes.io/ttl-after-finished: "3600"
+schedule:
+  cron: "0 2 * * *"
+  concurrencyPolicy: Forbid
+  backoffLimit: 3
+  restartPolicy: OnFailure

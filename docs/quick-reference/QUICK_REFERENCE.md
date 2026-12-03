@@ -124,9 +124,9 @@ aether init                          # First-time setup wizard
 ### Examples
 
 ```bash
-aether list -o json                  # JSON output
-aether list -o yaml                  # YAML output
-aether list -o wide                  # Wide table with extra columns
+aether -o json list                  # JSON output
+aether -o yaml list                  # YAML output
+aether -o wide list                  # Wide table with extra columns
 aether list --quiet                  # Errors only
 aether list --json                   # Shorthand JSON
 ```
@@ -312,9 +312,9 @@ aether plugin remove my-runtime                  # Unregister plugin by name
 ## 🏥 Health Commands
 
 ```bash
-aether health my-app                             # Show health timeline (last 20)
-aether health my-app --last 50                   # Show last 50 records
-aether health my-app --summary                   # Summary only (uptime %, restarts)
+aether health show my-app                             # Show health timeline (last 20)
+aether health show my-app --last 50                   # Show last 50 records
+aether health show my-app --summary                   # Summary only (uptime %, restarts)
 aether orchestrate health-check                  # One-shot health check (all workloads)
 aether orchestrate watch                         # Continuous monitoring (30s default)
 aether orchestrate watch --interval 10           # Custom interval (seconds)

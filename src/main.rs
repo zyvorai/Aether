@@ -195,7 +195,7 @@ async fn main() -> Result<()> {
             list,
         } => {
             commands::template_command(
-                &name,
+                name.as_deref().unwrap_or_default(),
                 workload_name,
                 &owner,
                 &project,
@@ -484,7 +484,7 @@ async fn main() -> Result<()> {
                     command_name,
                     serde_json::to_string(&e.to_string()).unwrap_or_else(|_| format!("\"{}\"", e))
                 );
-            } else if !cli.quiet {
+            } else {
                 eprintln!(
                     "\n{} {} {}\n",
                     "Error:"
@@ -502,8 +502,8 @@ async fn main() -> Result<()> {
                     ),
                 );
             }
-            // Return a minimal error so the runtime doesn't re-print the full message
-            Err(anyhow::anyhow!(""))
+            // Exit here: returning the error would make the runtime print it again.
+            std::process::exit(1)
         }
     }
 }

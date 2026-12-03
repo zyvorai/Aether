@@ -109,9 +109,9 @@ uptime_percent = (ready_checks / total_checks) * 100.0
 The timeline view shows the most recent health records for a workload in chronological order (oldest first).
 
 ```bash
-aether health api-service                  # Default: last 20 records
-aether health api-service --last 10        # Last 10 records
-aether health api-service --last 50        # Last 50 records
+aether health show api-service                  # Default: last 20 records
+aether health show api-service --last 10        # Last 10 records
+aether health show api-service --last 50        # Last 50 records
 ```
 
 ### Example Timeline Output
@@ -144,7 +144,7 @@ aether health api-service --last 50        # Last 50 records
 Get a high-level summary of a workload's health without individual records.
 
 ```bash
-aether health api-service --summary
+aether health show api-service --summary
 ```
 
 ### Summary Fields
@@ -261,7 +261,7 @@ The `aether status <name>` command automatically records a health check when it 
 aether status my-app
 
 # View the accumulated history
-aether health my-app
+aether health show my-app
 ```
 
 The recorded health check captures:

@@ -1,171 +1,60 @@
-# ML Training Job Template
-# GPU-accelerated machine learning training workload
+# ML training
+# A GPU training workload. Needs a cluster with NVIDIA GPUs.
+#
+# The image is built from your Dockerfile and tagged <registry>/<name>:<tag>.
+# Check what each runtime honours with: aether -s <file> portability
+
+apiVersion: aether/v1
+kind: Workload
 
 metadata:
   name: ml-training-job
   owner: ml-team
   project: ai-research
-  description: "GPU-accelerated ML training with distributed training support"
   labels:
     app: ml-training
     tier: compute
-    workload-type: batch
-    environment: research
 
-image:
-  registry: ghcr.io
-  repository: myorg/ml-trainer
+build:
+  context: .
+  dockerfile: Dockerfile
+  registry: ghcr.io/myorg
   tag: "gpu-1.0.0"
-  pullPolicy: Always
 
 requirements:
   cpu: "16"
-  memory: "128Gi"
-  storage: "1Ti"
+  memory: 128Gi
+  storage: 1Ti
   gpu:
     count: 4
-    type: nvidia-tesla-v100
-    driver: "535.104.05"
+    vendor: nvidia
 
 runtime:
-  preferred: Kubevirt
-  allowed:
-    - Kubevirt
-  disallowed:
-    - Container
-    - Kube
-
-scaling:
-  enabled: false
-  minReplicas: 1
-  maxReplicas: 1
+  preferred: kubevirt
+  allow: [kubevirt, kube]
 
 network:
   service: true
   serviceType: ClusterIP
   ports:
-    - name: tensorboard
-      port: 6006
-      targetPort: 6006
-      protocol: TCP
-    - name: metrics
-      port: 8000
-      targetPort: 8000
-      protocol: TCP
-
-  ingress:
-    enabled: true
-    className: nginx
-    hosts:
-      - host: tensorboard.ml.example.com
-        paths:
-          - path: /
-            pathType: Prefix
-    annotations:
-      nginx.ingress.kubernetes.io/auth-type: basic
-      nginx.ingress.kubernetes.io/auth-secret: ml-basic-auth
+    - containerPort: 6006
+      servicePort: 6006
 
 persistence:
   enabled: true
-  storageClass: fast-nvme
+  size: 1Ti
   accessMode: ReadWriteMany
-  mountPath: /workspace
-  subPath: ml-experiments
+  storageClass: fast-nvme
 
-health:
-  liveness:
-    enabled: true
-    path: /health
-    port: 8000
-    initialDelay: 120
-    period: 30
-    timeout: 10
-    failureThreshold: 5
-
-  readiness:
-    enabled: true
-    path: /ready
-    port: 8000
-    initialDelay: 60
-    period: 10
-    timeout: 5
-    failureThreshold: 3
-
-env:
-  - name: CUDA_VISIBLE_DEVICES
-    value: "0,1,2,3"
-  - name: NCCL_DEBUG
-    value: INFO
-  - name: TRAINING_MODE
-    value: distributed
-  - name: WORLD_SIZE
-    value: "4"
-  - name: MASTER_PORT
-    value: "29500"
-  - name: PYTORCH_CUDA_ALLOC_CONF
-    value: "max_split_size_mb:512"
-  - name: WANDB_API_KEY
-    valueFrom:
-      secretRef:
-        name: ml-secrets
-        key: wandb-api-key
-  - name: HF_TOKEN
-    valueFrom:
-      secretRef:
-        name: ml-secrets
-        key: huggingface-token
-
-configMaps:
-  - name: training-config
-    mountPath: /config
-    items:
-      - key: model-config.yaml
-        path: model.yaml
-      - key: training-params.yaml
-        path: params.yaml
-      - key: data-config.yaml
-        path: data.yaml
-
-secrets:
-  - name: ml-secrets
-    mountPath: /secrets
-    items:
-      - key: wandb-api-key
-        path: wandb.key
-      - key: huggingface-token
-        path: hf.token
-      - key: s3-credentials
-        path: s3.json
-
-resources:
-  limits:
-    cpu: "32"
-    memory: "256Gi"
-    nvidia.com/gpu: "4"
-  requests:
-    cpu: "16"
-    memory: "128Gi"
-    nvidia.com/gpu: "4"
-
-security:
-  runAsNonRoot: false
-  runAsUser: 0
-  fsGroup: 0
-  allowPrivilegeEscalation: true
-  capabilities:
-    add:
-      - SYS_ADMIN
-  readOnlyRootFilesystem: false
-
-monitoring:
-  enabled: true
-  path: /metrics
-  port: 8000
-  interval: 15s
-
-annotations:
-  prometheus.io/scrape: "true"
-  prometheus.io/port: "8000"
-  gpu.scheduling.priority: "high"
-  training.framework: "pytorch"
-  training.distributed: "true"
+config:
+  configMaps:
+    - name: training-config
+      data:
+        TRAINING_MODE: "distributed"
+        WORLD_SIZE: "4"
+  envFrom:
+    - sourceType: ConfigMap
+      name: training-config
+    # Create this Secret in the cluster first; keep its values out of the spec.
+    - sourceType: Secret
+      name: ml-secrets

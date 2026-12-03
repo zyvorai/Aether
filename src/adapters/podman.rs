@@ -75,12 +75,7 @@ impl Runtime for PodmanRuntime {
 
         exec_podman(cmd, "build").await?;
 
-        Ok(Image {
-            name: spec.metadata.name.clone(),
-            tag: "latest".to_string(),
-            digest: None,
-            runtime: RuntimeKind::Podman,
-        })
+        Ok(spec.local_image(RuntimeKind::Podman))
     }
 
     async fn run(&self, image: &Image, spec: &Workload) -> crate::Result<Instance> {

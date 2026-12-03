@@ -693,7 +693,7 @@ fn resolve_update_image(
         .unwrap_or_else(|| "latest".to_string());
 
     aether::runtime::Image {
-        name: workload.metadata.name.clone(),
+        name: workload.image_repository(),
         tag: resolved_tag,
         digest: None,
         runtime: ws.runtime,
@@ -3642,7 +3642,7 @@ pub(crate) async fn diff_command(name: &str) -> Result<()> {
     let stored_runtime = workload_state.runtime.to_string();
     let live_runtime = stored_runtime.clone(); // runtime doesn't change live
 
-    let spec_image = format!("{}/{}:latest", spec.build.registry, spec.metadata.name);
+    let spec_image = spec.container_image_ref();
     let stored_image = workload_state.instance.image.clone();
 
     let rows = vec![
@@ -3651,14 +3651,15 @@ pub(crate) async fn diff_command(name: &str) -> Result<()> {
             spec_value: spec_runtime.clone(),
             stored_value: stored_runtime.clone(),
             live_value: live_runtime.clone(),
-            matches: spec_runtime == stored_runtime,
+            matches: spec.runtime.preferred == aether::spec::RuntimePreference::Auto
+                || spec_runtime == stored_runtime,
         },
         DiffRow {
             field: "image".to_string(),
             spec_value: spec_image.clone(),
             stored_value: stored_image.clone(),
             live_value: stored_image.clone(),
-            matches: spec_image == stored_image,
+            matches: aether::spec::same_local_image(&spec_image, &stored_image),
         },
         DiffRow {
             field: "state".to_string(),
@@ -7268,7 +7269,8 @@ mod tests {
         let w = make_valid_workload();
         let ws = ws_with_image("ghcr.io/org/web:1.0.0");
         let img = resolve_update_image(&w, &ws, None, Some("v9".into()));
-        assert_eq!(img.name, w.metadata.name);
+        // The repository comes from the spec, so the registry is kept.
+        assert_eq!(img.name, w.image_repository());
         assert_eq!(img.tag, "v9");
     }
 
