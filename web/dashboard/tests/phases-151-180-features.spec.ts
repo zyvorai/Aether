@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
+import { openFromSidebar } from './helpers/nav';
+import { mockPopulatedOverview } from './helpers/overview';
 import { ensureAuthenticated } from './helpers/auth';
 
 test.describe('Phases 151–180 features', () => {
@@ -18,14 +20,14 @@ test.describe('Phases 151–180 features', () => {
       }),
     );
     await page.goto('/affinity?tab=matrix');
-    await expect(page.getByTestId('affinity-tabs').getByRole('button', { name: 'matrix' })).toHaveClass(/bg-aether/, {
-      timeout: 10_000,
-    });
+    await expect(page).toHaveURL(/\/affinity\/matrix\?tab=matrix/, { timeout: 15_000 });
+    await expect(page.getByTestId('section-tabs').getByRole('link', { name: 'Matrix', exact: true })).toHaveAttribute('aria-current', 'page');
   });
 
   test('phase 152: overview cost estimation quick link', async ({ page }) => {
+    await mockPopulatedOverview(page);
     await page.goto('/');
-    await page.getByRole('button', { name: 'Cost estimation' }).click();
+    await openFromSidebar(page, 'Cost Estimation');
     await expect(page).toHaveURL(/\/cost/, { timeout: 10_000 });
   });
 
@@ -179,8 +181,8 @@ test.describe('Phases 151–180 features', () => {
         body: JSON.stringify({ success: true, data: { integrations: {} } }),
       }),
     );
-    await page.goto('/fleet');
-    await page.getByRole('button', { name: 'Healthy' }).click();
+    await page.goto('/fleet/overview');
+    await page.getByTestId('fleet-healthy-stat').click();
     await expect(page).toHaveURL(/\/health-monitor/, { timeout: 10_000 });
   });
 

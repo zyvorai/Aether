@@ -29,7 +29,7 @@ test.describe('Phases 481–580 features', () => {
 
   test('phase 482: copilot send button', async ({ page }) => {
     await page.goto('/copilot');
-    await expect(page.getByTestId('copilot-send-button')).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByTestId('zyra-send-button')).toBeVisible({ timeout: 10_000 });
   });
 
   test('phase 483: editor export helm button', async ({ page }) => {

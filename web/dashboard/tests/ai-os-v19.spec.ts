@@ -9,7 +9,8 @@ test.describe('AI Infrastructure OS v19 — Live Labs & Reference Cluster', () =
     expect(res.ok()).toBeTruthy();
     const body = await res.json();
     const data = body.data ?? body;
-    expect(data.feature_count).toBe(10);
+    expect(data.feature_count).toBe(9);
+    expect(data.features).toHaveLength(9);
     expect(data.era).toBe('N');
   });
 

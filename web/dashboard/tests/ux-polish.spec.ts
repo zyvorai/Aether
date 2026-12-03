@@ -231,7 +231,8 @@ test.describe('Dashboard UX polish', () => {
     await page.getByTestId('theme-toggle').click();
     await page.getByRole('menuitemradio', { name: 'Dark' }).click();
     await page.goto('/workloads');
-    await expect(page.locator('.overview-section-shell').first()).toBeVisible({ timeout: 15_000 });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('.page-frame').first()).toBeVisible({ timeout: 15_000 });
     await expect(page.locator('.glass-empty-state').first()).toBeVisible({ timeout: 15_000 });
   });
 });

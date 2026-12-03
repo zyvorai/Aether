@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect, type Page } from './fixtures';
+import { openFromSidebar } from './helpers/nav';
 import { ensureAuthenticated } from './helpers/auth';
 
 async function followTestLink(page: Page, testId: string, urlPattern: RegExp) {
@@ -20,7 +21,8 @@ test.describe('Phases 2181–2230 features', () => {
 
   test('phase 2181: settings fleet link', async ({ page }) => {
     await page.goto('/settings');
-    await followTestLink(page, 'settings-context-fleet-link', /\/fleet/);
+    await openFromSidebar(page, 'Fleet Overview');
+    await expect(page).toHaveURL(/\/fleet/, { timeout: 10_000 });
   });
 
   test('phase 2191: backups settings link', async ({ page }) => {

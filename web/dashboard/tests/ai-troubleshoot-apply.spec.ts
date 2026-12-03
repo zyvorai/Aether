@@ -74,7 +74,7 @@ test.describe('AI troubleshoot apply fix', () => {
     });
 
     await page.goto('/workloads');
-    await page.getByText('prod/default/api').click();
+    await page.getByRole('table', { name: 'Workloads' }).getByTitle('prod/default/api', { exact: true }).click();
     await expect(page.getByTestId('ai-troubleshoot-panel')).toBeVisible({ timeout: 10_000 });
     await page.getByTestId('ai-troubleshoot-diagnose').click();
     await expect(page.getByTestId('ai-troubleshoot-apply-restart')).toBeVisible({ timeout: 10_000 });

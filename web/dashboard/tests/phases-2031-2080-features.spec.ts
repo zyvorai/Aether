@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
+import { followContextLink } from './helpers/nav';
 import { ensureAuthenticated } from './helpers/auth';
 
 test.describe('Phases 2031–2080 features', () => {
@@ -12,7 +13,8 @@ test.describe('Phases 2031–2080 features', () => {
   test('phase 2031: overview editor link', async ({ page }) => {
     await page.goto('/?workload=web');
     await expect(page.getByTestId('overview-workload-context')).toContainText('web', { timeout: 10_000 });
-    await page.getByTestId('overview-editor-link').click();
+    await followContextLink(page, 'overview', 'overview-events-link');
+    await followContextLink(page, 'events', 'events-context-editor-link');
     await expect(page).toHaveURL(/\/editor\?workload=web/, { timeout: 10_000 });
   });
 

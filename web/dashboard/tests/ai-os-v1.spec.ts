@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
+import { mockPopulatedOverview } from './helpers/overview';
 
 test.describe('AI Infrastructure OS v1', () => {
   test('command center briefing API', async ({ request }) => {
@@ -15,6 +16,7 @@ test.describe('AI Infrastructure OS v1', () => {
   });
 
   test('command center briefing renders on overview', async ({ page }) => {
+    await mockPopulatedOverview(page);
     await page.goto('/');
     await expect(page.getByTestId('command-center-briefing')).toBeVisible({ timeout: 15_000 });
     await expect(page.getByTestId('briefing-fleet-health')).toBeVisible();
@@ -37,13 +39,9 @@ test.describe('AI Infrastructure OS v1', () => {
 
   test('copilot rail visible on wide viewport', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/');
-    const rail = page.getByTestId('copilot-rail');
-    const collapsed = page.getByTestId('copilot-rail-collapsed');
-    await expect(rail.or(collapsed)).toBeVisible({ timeout: 15_000 });
-    if (await rail.isVisible().catch(() => false)) {
-      await expect(page.getByTestId('copilot-rail-input')).toBeVisible();
-    }
+    await page.goto('/zyra');
+    await expect(page.getByTestId('copilot-rail')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByTestId('copilot-rail-input')).toBeVisible();
   });
 
   test('fleet root cause API', async ({ request }) => {

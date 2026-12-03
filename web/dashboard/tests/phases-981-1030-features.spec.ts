@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
+import { followContextLink, openFromSidebar } from './helpers/nav';
+import { mockPopulatedOverview } from './helpers/overview';
 import { ensureAuthenticated } from './helpers/auth';
 
 const workloadRow = {
@@ -62,7 +64,7 @@ test.describe('Phases 981–1030 features', () => {
       }),
     );
     await page.goto('/');
-    await expect(page.getByTestId('overview-runtime-fabric-count')).toHaveText('2', { timeout: 10_000 });
+    await expect(page.getByTestId('overview-kpi-workloads').locator('.kpi-value')).toHaveText('2', { timeout: 10_000 });
   });
 
   test('phase 982: intelligence workload context banner', async ({ page }) => {
@@ -104,8 +106,11 @@ test.describe('Phases 981–1030 features', () => {
       route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true, data: [] }) }),
     );
     await page.goto('/workloads?workload=web');
-    await page.getByTestId('workload-link-envs').click();
-    await expect(page).toHaveURL(/\/envs\?q=web/, { timeout: 10_000 });
+    await page.getByTestId('workload-link-health').click();
+    await followContextLink(page, 'health', 'health-platform-link');
+    await followContextLink(page, 'platform', 'platform-deps-link');
+    await followContextLink(page, 'deps', 'deps-envs-scoped-link');
+    await expect(page).toHaveURL(/\/envs\?workload=web/, { timeout: 10_000 });
   });
 
   test('phase 984: workload detail alerts link opens alerts filtered', async ({ page }) => {
@@ -121,8 +126,9 @@ test.describe('Phases 981–1030 features', () => {
       route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true, data: [] }) }),
     );
     await page.goto('/workloads?workload=web');
-    await page.getByTestId('workload-link-alerts').click();
-    await expect(page).toHaveURL(/\/alerts\?workload=web/, { timeout: 10_000 });
+    await page.getByTestId('workload-link-health').click();
+    await followContextLink(page, 'health', 'health-alerts-link');
+    await expect(page).toHaveURL(/\/alerts\/rules\?workload=web/, { timeout: 10_000 });
   });
 
   test('phase 985: affinity workload context banner', async ({ page }) => {
@@ -141,20 +147,23 @@ test.describe('Phases 981–1030 features', () => {
   });
 
   test('phase 986: overview compose quick link testid', async ({ page }) => {
+    await mockPopulatedOverview(page);
     await page.goto('/');
-    await page.getByTestId('overview-compose-quick-link').click();
+    await page.getByTestId('overview-quick-actions').getByRole('button', { name: 'Import Compose' }).click();
     await expect(page).toHaveURL(/\/compose/, { timeout: 10_000 });
   });
 
   test('phase 987: overview cost quick link testid', async ({ page }) => {
+    await mockPopulatedOverview(page);
     await page.goto('/');
-    await page.getByTestId('overview-cost-quick-link').click();
+    await openFromSidebar(page, 'Cost Estimation');
     await expect(page).toHaveURL(/\/cost/, { timeout: 10_000 });
   });
 
   test('phase 988: overview validate quick link testid', async ({ page }) => {
+    await mockPopulatedOverview(page);
     await page.goto('/');
-    await page.getByTestId('overview-validate-quick-link').click();
+    await page.getByTestId('overview-quick-actions').getByRole('button', { name: 'Validate a spec' }).click();
     await expect(page).toHaveURL(/\/workloads/, { timeout: 10_000 });
     await expect(page.getByRole('dialog', { name: 'Validate Workload YAML' })).toBeVisible({
       timeout: 10_000,

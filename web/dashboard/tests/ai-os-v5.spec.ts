@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
+import { mockPopulatedOverview } from './helpers/overview';
 
 test.describe('AI Infrastructure OS v5', () => {
   test('next actions API', async ({ request }) => {
@@ -34,6 +35,7 @@ test.describe('AI Infrastructure OS v5', () => {
   });
 
   test('next actions panel on overview', async ({ page }) => {
+    await mockPopulatedOverview(page);
     await page.goto('/');
     await expect(page.getByTestId('command-center-next-actions')).toBeVisible({ timeout: 15_000 });
   });
@@ -44,9 +46,9 @@ test.describe('AI Infrastructure OS v5', () => {
     await expect(page.getByTestId('healer-dry-run')).toBeVisible();
   });
 
-  test('agent status dock uses registry', async ({ page }) => {
+  test('agent registry list uses registry', async ({ page }) => {
     await page.setViewportSize({ width: 1400, height: 900 });
-    await page.goto('/');
-    await expect(page.getByTestId('agent-status-dock')).toBeVisible({ timeout: 15_000 });
+    await page.goto('/zyra');
+    await expect(page.getByTestId('copilot-rail').getByTestId('zyra-agent-sre')).toBeVisible({ timeout: 15_000 });
   });
 });

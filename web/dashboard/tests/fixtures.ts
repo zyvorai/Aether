@@ -7,15 +7,6 @@ export type { Page, Locator, APIRequestContext } from '@playwright/test';
 /** Prefer first match when duplicate data-testid values exist (hub + scoped banners). */
 export const test = base.extend({
   page: async ({ page }, use) => {
-    await page.addInitScript(() => {
-      const hideDock = () => {
-        document.querySelectorAll('[data-testid="agent-status-dock"]').forEach((el) => {
-          (el as HTMLElement).style.display = 'none';
-        });
-      };
-      hideDock();
-      new MutationObserver(hideDock).observe(document.documentElement, { childList: true, subtree: true });
-    });
     const getByTestId = page.getByTestId.bind(page);
     page.getByTestId = (testId: string, options?: Parameters<typeof getByTestId>[1]) => {
       const locator = getByTestId(testId, options).first();

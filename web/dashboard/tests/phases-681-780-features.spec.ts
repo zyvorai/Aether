@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
+import { mockPopulatedOverview } from './helpers/overview';
 import { ensureAuthenticated } from './helpers/auth';
 
 test.describe('Phases 681–780 features', () => {
@@ -45,6 +46,7 @@ test.describe('Phases 681–780 features', () => {
       route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true, data: [] }) }),
     );
     await page.goto('/workloads');
+    await page.getByTestId('workloads-more-filters').locator('summary').click();
     await expect(page.getByTestId('workloads-kind-filter')).toBeVisible({ timeout: 10_000 });
   });
 
@@ -104,7 +106,10 @@ test.describe('Phases 681–780 features', () => {
       route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true, data: { workloads: [] } }) }),
     );
     await page.goto('/intelligence');
-    await expect(page.getByTestId('intelligence-tabs')).toBeVisible({ timeout: 10_000 });
+    const tabs = page.getByTestId('section-tabs');
+    for (const name of ['Predictions', 'Threats', 'Cost Optimize', 'Evolution']) {
+      await expect(tabs.getByRole('link', { name, exact: true })).toBeVisible({ timeout: 10_000 });
+    }
   });
 
   test('phase 688: drift workload deep link', async ({ page }) => {
@@ -164,7 +169,7 @@ test.describe('Phases 681–780 features', () => {
 
   test('phase 692: copilot intelligence link', async ({ page }) => {
     await page.goto('/copilot');
-    await page.getByTestId('copilot-intelligence-link').click();
+    await page.getByTestId('zyra-intelligence-link').click();
     await expect(page).toHaveURL(/\/intelligence/, { timeout: 10_000 });
   });
 
@@ -206,8 +211,9 @@ test.describe('Phases 681–780 features', () => {
   });
 
   test('phase 695: overview events feed quick link', async ({ page }) => {
+    await mockPopulatedOverview(page);
     await page.goto('/');
-    await page.getByRole('button', { name: 'Events feed' }).click();
+    await page.getByRole('region', { name: 'Recent events' }).getByRole('button', { name: 'View all' }).click();
     await expect(page).toHaveURL(/\/events/, { timeout: 10_000 });
   });
 

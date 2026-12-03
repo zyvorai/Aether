@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
+import { followContextLink } from './helpers/nav';
 import { ensureAuthenticated } from './helpers/auth';
 
 test.describe('Phases 1881–1930 features', () => {
@@ -42,7 +43,7 @@ test.describe('Phases 1881–1930 features', () => {
     await page.goto('/health-monitor?workload=web');
     await expect(page.getByTestId('health-workload-context')).toContainText('web', { timeout: 10_000 });
     await page.getByTestId('health-copilot-link').click();
-    await expect(page).toHaveURL(/\/copilot\?workload=web/, { timeout: 10_000 });
+    await expect(page).toHaveURL(/\/zyra\?workload=web/, { timeout: 10_000 });
   });
 
   test('phase 1906: workloads list openapi link', async ({ page }) => {
@@ -58,7 +59,7 @@ test.describe('Phases 1881–1930 features', () => {
     );
     await page.goto('/workloads?workload=web');
     await expect(page.getByTestId('workloads-context-banner')).toContainText('web', { timeout: 10_000 });
-    await page.getByTestId('workloads-openapi-link').click();
+    await followContextLink(page, 'workloads', 'workloads-openapi-link');
     await expect(page).toHaveURL(/\/openapi\?workload=web/, { timeout: 10_000 });
   });
 
@@ -66,7 +67,7 @@ test.describe('Phases 1881–1930 features', () => {
     await page.goto('/?workload=web');
     await expect(page.getByTestId('overview-workload-context')).toContainText('web', { timeout: 10_000 });
     await page.getByTestId('overview-intelligence-link').click();
-    await expect(page).toHaveURL(/\/intelligence\?workload=web.*tab=predictions/, { timeout: 10_000 });
+    await expect(page).toHaveURL(/\/intelligence\/predictions\?workload=web.*tab=predictions/, { timeout: 10_000 });
   });
 
   test('phase 1921: deploy success policy link', async ({ page }) => {

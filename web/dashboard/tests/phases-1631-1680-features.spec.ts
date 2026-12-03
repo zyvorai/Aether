@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
+import { followContextLink } from './helpers/nav';
 import { ensureAuthenticated } from './helpers/auth';
 
 function mockPlatform(page: import('@playwright/test').Page) {
@@ -176,7 +177,8 @@ test.describe('Phases 1631–1680 features', () => {
       }),
     );
     await page.goto('/workloads?workload=web');
-    await page.getByTestId('workload-link-openapi').click();
+    await page.getByTestId('workload-link-health').click();
+    await followContextLink(page, 'health', 'health-openapi-link');
     await expect(page).toHaveURL(/\/openapi\?workload=web/, { timeout: 10_000 });
   });
 });

@@ -41,10 +41,8 @@ test.describe('Bearer token URL bootstrap', () => {
 
     await page.goto('/?token=');
     const helpMenu = page.getByRole('button', { name: 'Help menu' });
-    const loginGate = page.getByRole('button', { name: /continue to dashboard|sign in with/i });
-    const onDashboard = await helpMenu.isVisible({ timeout: 5000 }).catch(() => false);
-    const onLogin = await loginGate.isVisible({ timeout: 2000 }).catch(() => false);
-    expect(onDashboard || onLogin).toBeTruthy();
-    expect(page.url()).not.toContain('token=');
+    const loginGate = page.getByTestId('login-gate');
+    await expect(helpMenu.or(loginGate).first()).toBeVisible({ timeout: 15_000 });
+    await expect(page).not.toHaveURL(/token=/);
   });
 });

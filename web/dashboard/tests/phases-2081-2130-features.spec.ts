@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
+import { followContextLink } from './helpers/nav';
 import { ensureAuthenticated } from './helpers/auth';
 
 test.describe('Phases 2081–2130 features', () => {
@@ -12,7 +13,9 @@ test.describe('Phases 2081–2130 features', () => {
   test('phase 2081: overview compose link', async ({ page }) => {
     await page.goto('/?workload=web');
     await expect(page.getByTestId('overview-workload-context')).toContainText('web', { timeout: 10_000 });
-    await page.getByTestId('overview-compose-link').click();
+    await followContextLink(page, 'overview', 'overview-health-link');
+    await followContextLink(page, 'health', 'health-context-policy-link');
+    await followContextLink(page, 'policy', 'policy-context-compose-link');
     await expect(page).toHaveURL(/\/compose\?workload=web/, { timeout: 10_000 });
   });
 
@@ -51,8 +54,7 @@ test.describe('Phases 2081–2130 features', () => {
     );
     await page.goto('/workloads?workload=web');
     await expect(page.getByTestId('workloads-context-banner')).toContainText('web', { timeout: 10_000 });
-    await page.getByTestId('workloads-links-more').click();
-    await page.getByTestId('workloads-context-gitops-link').click();
+    await followContextLink(page, 'workloads', 'workloads-gitops-link');
     await expect(page).toHaveURL(/\/gitops\?workload=web/, { timeout: 10_000 });
   });
 

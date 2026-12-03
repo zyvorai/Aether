@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
+import { followContextLink } from './helpers/nav';
 import { ensureAuthenticated } from './helpers/auth';
 
 test.describe('Phases 1781–1830 features', () => {
@@ -35,8 +36,8 @@ test.describe('Phases 1781–1830 features', () => {
 
   test('phase 1786: copilot editor link', async ({ page }) => {
     await page.goto('/copilot?workload=web');
-    await expect(page.getByTestId('copilot-workload-context')).toContainText('web', { timeout: 10_000 });
-    await page.getByTestId('copilot-editor-link').click();
+    await expect(page.getByTestId('zyra-workload-context')).toContainText('web', { timeout: 10_000 });
+    await page.getByTestId('zyra-editor-link').click();
     await expect(page).toHaveURL(/\/editor\?workload=web/, { timeout: 10_000 });
   });
 
@@ -118,7 +119,9 @@ test.describe('Phases 1781–1830 features', () => {
       }),
     );
     await page.goto('/workloads?workload=web');
-    await page.getByTestId('workload-link-clusters').click();
-    await expect(page).toHaveURL(/\/clusters\?workload=web/, { timeout: 10_000 });
+    await page.getByTestId('workload-link-health').click();
+    await followContextLink(page, 'health', 'health-platform-link');
+    await followContextLink(page, 'platform', 'platform-clusters-link');
+    await expect(page).toHaveURL(/\/clusters\/browse\?workload=web/, { timeout: 10_000 });
   });
 });

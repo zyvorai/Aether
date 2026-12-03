@@ -2,15 +2,17 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
+import { followContextLink } from './helpers/nav';
 import { ensureAuthenticated } from './helpers/auth';
-import { clickTestId, waitForOverviewReady } from './helpers/overview';
+import { clickTestId, mockPopulatedOverview, waitForOverviewReady } from './helpers/overview';
 
 test.describe('Phases 1031–1080 features', () => {
   test.beforeEach(async ({ page }) => {
     await ensureAuthenticated(page);
   });
 
-  test('phase 1031: overview events stat applies severity when unacknowledged', async ({ page }) => {
+  test('phase 1031: overview events stat opens the unacknowledged events', async ({ page }) => {
+    await mockPopulatedOverview(page);
     await page.route('**/api/events/summary', (route) =>
       route.fulfill({
         status: 200,
@@ -29,15 +31,15 @@ test.describe('Phases 1031–1080 features', () => {
       }),
     );
     await page.goto('/');
-    await expect(page.getByTestId('overview-events-stat')).toContainText('12', { timeout: 15_000 });
-    await clickTestId(page, 'overview-events-stat');
-    await expect(page).toHaveURL(/severity=warning/, { timeout: 10_000 });
+    await expect(page.getByTestId('overview-kpi-events')).toContainText('3', { timeout: 15_000 });
+    await clickTestId(page, 'overview-kpi-events');
+    await expect(page).toHaveURL(/\/events\?ack=open/, { timeout: 10_000 });
   });
 
   test('phase 1032: overview platform quick link testid', async ({ page }) => {
     await waitForOverviewReady(page);
     await clickTestId(page, 'overview-platform-quick-link');
-    await expect(page).toHaveURL(/\/platform/, { timeout: 10_000 });
+    await expect(page).toHaveURL(/\/settings/, { timeout: 10_000 });
   });
 
   test('phase 1033: events workload context banner', async ({ page }) => {
@@ -139,8 +141,9 @@ test.describe('Phases 1031–1080 features', () => {
       route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true, data: [] }) }),
     );
     await page.goto('/workloads?workload=web');
-    await page.getByTestId('workload-link-alerts').click();
-    await expect(page).toHaveURL(/\/alerts\?workload=web/, { timeout: 10_000 });
+    await page.getByTestId('workload-link-health').click();
+    await followContextLink(page, 'health', 'health-alerts-link');
+    await expect(page).toHaveURL(/\/alerts\/rules\?workload=web/, { timeout: 10_000 });
   });
 
   test('phase 1039: envs search query context banner', async ({ page }) => {

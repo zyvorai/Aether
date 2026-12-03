@@ -7,6 +7,8 @@ const mockIdpEnabled = process.env.AETHER_MOCK_IDP === '1';
 
 test.describe('Mock IdP SSO flows', () => {
   test.skip(!mockIdpEnabled, 'requires AETHER_MOCK_IDP=1 on the API server');
+  // global-setup signs in with the demo password; these flows start signed out.
+  test.use({ storageState: { cookies: [], origins: [] } });
 
   test('auth providers shows SAML and OIDC enabled', async ({ request }) => {
     const res = await request.get('/api/auth/providers');

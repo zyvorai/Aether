@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
+import { followContextLink } from './helpers/nav';
 import { ensureAuthenticated } from './helpers/auth';
 
 test.describe('Phases 1681–1730 features', () => {
@@ -102,8 +103,9 @@ test.describe('Phases 1681–1730 features', () => {
   test('phase 1700: overview platform link', async ({ page }) => {
     await page.goto('/?workload=web');
     await expect(page.getByTestId('overview-workload-context')).toContainText('web', { timeout: 10_000 });
-    await page.getByTestId('overview-platform-link').click();
-    await expect(page).toHaveURL(/\/platform\?workload=web/, { timeout: 10_000 });
+    await followContextLink(page, 'overview', 'overview-health-link');
+    await followContextLink(page, 'health', 'health-platform-link');
+    await expect(page).toHaveURL(/\/platform\/runtime\?workload=web/, { timeout: 10_000 });
   });
 
   test('phase 1688: ai intelligence link', async ({ page }) => {
