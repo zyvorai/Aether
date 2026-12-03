@@ -83,6 +83,7 @@ interface WorkloadDetailProps {
   onClose: () => void;
   onAction: () => void;
   onMigrate?: (name: string) => void;
+  onUpdate?: (name: string) => void;
   initialTab?: DetailTab;
   /** When true, open the Shell modal as soon as the panel mounts. */
   initialShellOpen?: boolean;
@@ -94,6 +95,7 @@ export default function WorkloadDetail({
   onClose,
   onAction,
   onMigrate,
+  onUpdate,
   initialTab = 'overview',
   initialShellOpen = false,
   canMutate = true,
@@ -1024,6 +1026,11 @@ export default function WorkloadDetail({
                     {actionLoading === action ? '...' : action.charAt(0).toUpperCase() + action.slice(1)}
                   </button>
                 ))}
+                {onUpdate && canMutate ? (
+                  <button type="button" onClick={() => onUpdate(workload.name)} className="btn-quiet" data-testid="workload-update-spec">
+                    Update spec
+                  </button>
+                ) : null}
                 {onMigrate ? (
                   <button
                     type="button"
