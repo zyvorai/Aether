@@ -526,6 +526,7 @@ mod tests {
 
     #[test]
     fn plugin_marketplace_lists_entries() {
+        let _home = crate::resources::isolated_test_home();
         let r = build_plugin_marketplace().unwrap();
         assert!(!r.entries.is_empty());
     }

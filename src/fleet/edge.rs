@@ -212,12 +212,10 @@ fn atomic_write_json<T: Serialize>(path: &Path, value: &T) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::env;
 
     #[test]
     fn register_enqueue_poll() {
-        let dir = tempfile::tempdir().unwrap();
-        env::set_var("HOME", dir.path());
+        let _home = crate::resources::isolated_test_home();
         let store = EdgeStore::load();
         store
             .register(EdgeRegisterRequest {

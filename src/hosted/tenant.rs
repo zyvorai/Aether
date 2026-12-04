@@ -184,8 +184,7 @@ mod tests {
 
     #[test]
     fn create_tenant_roundtrip() {
-        let dir = tempfile::tempdir().unwrap();
-        std::env::set_var("HOME", dir.path());
+        let _home = crate::resources::isolated_test_home();
         let mut store = TenantStore::load();
         let t = store.create("Acme", "acme-corp", TenantPlan::Team).unwrap();
         assert_eq!(store.get(&t.id).unwrap().slug, "acme-corp");
@@ -195,8 +194,7 @@ mod tests {
 
     #[test]
     fn stripe_customer_id_roundtrip() {
-        let dir = tempfile::tempdir().unwrap();
-        std::env::set_var("HOME", dir.path());
+        let _home = crate::resources::isolated_test_home();
         let mut store = TenantStore::load();
         let t = store.create("Acme", "acme", TenantPlan::Free).unwrap();
         assert!(store.stripe_customer_id(&t.id).is_none());
