@@ -35,7 +35,7 @@ export const NAV_SECTIONS: NavSectionDefinition[] = [
   { id: 'workspace', label: 'Workspace', views: ['overview', 'board', 'operations', 'workloads', 'applications', 'fabric'] },
   { id: 'build', label: 'Deploy', views: ['editor', 'compose', 'templates', 'helm', 'gitops', 'migrations', 'envs', 'plugins'] },
   { id: 'observe', label: 'Observe', views: ['observability', 'health', 'events', 'alerts', 'metrics', 'activity', 'sla'] },
-  { id: 'infrastructure', label: 'Infrastructure', views: ['clusters', 'fleet', 'scheduler', 'deps', 'forge', 'storage', 'backups'] },
+  { id: 'infrastructure', label: 'Infrastructure', views: ['clusters', 'fleet', 'cloud', 'scheduler', 'deps', 'forge', 'storage', 'backups'] },
   { id: 'intelligence', label: 'AI', views: ['assistant', 'mcp', 'intelligence', 'ai', 'affinity', 'drift', 'cost'] },
   { id: 'security', label: 'Security', views: ['security', 'policy', 'secrets', 'rbac', 'audit'] },
   { id: 'platform', label: 'Platform', views: ['platform', 'settings', 'hosted', 'openapi', 'labs'] },

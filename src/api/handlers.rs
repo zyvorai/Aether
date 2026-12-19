@@ -3038,6 +3038,17 @@ pub(crate) async fn api_cluster_summary() -> impl IntoResponse {
     ok_json(crate::kubecluster::cluster_summary().await)
 }
 
+/// GET /api/cluster/cloud - provider, region, zone, pool and storage inventory
+/// derived from Kubernetes node metadata only (no cloud-provider API or credentials).
+/// `?demo=1` returns a deterministic synthetic fleet, marked `source: "demo"`.
+pub(crate) async fn api_cluster_cloud(Query(query): Query<ClusterCloudQuery>) -> impl IntoResponse {
+    let demo = matches!(query.demo.as_deref(), Some("1") | Some("true"));
+    if demo {
+        return ok_json(crate::kubecluster::cloud::demo_inventory());
+    }
+    ok_json(crate::kubecluster::cloud::cloud_inventory(query.cluster.as_deref()).await)
+}
+
 /// GET /api/platform/recommendations — optional setup items for the Platform page (not inline banners).
 pub(crate) async fn api_platform_recommendations(
     AxumState(app_state): AxumState<AppState>,

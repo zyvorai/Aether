@@ -4,6 +4,7 @@
 //! Native Kubernetes cluster inventory and workload discovery for Aether.
 
 pub mod cilium;
+pub mod cloud;
 
 use anyhow::{Context, Result};
 use chrono::Utc;

@@ -778,6 +778,7 @@ export type AppView =
   | 'platform'
   | 'sla'
   | 'mcp'
+  | 'cloud'
   | 'deps'
   | 'envs'
   | 'secrets'
