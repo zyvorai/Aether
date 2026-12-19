@@ -2084,6 +2084,7 @@ pub async fn start_server(config: ApiConfig) -> anyhow::Result<()> {
             get(api_platform_recommendations),
         )
         .route("/api/cluster/summary", get(api_cluster_summary))
+        .route("/api/cluster/cloud", get(api_cluster_cloud))
         .route("/api/cluster/namespaces", get(api_cluster_namespaces))
         .route("/api/cluster/browse", get(api_cluster_browse))
         .route("/api/cluster/apply", post(api_cluster_apply))

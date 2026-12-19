@@ -2146,3 +2146,12 @@ mod tests {
         assert_eq!(json["error"], "unavailable");
     }
 }
+
+/// Query for `GET /api/cluster/cloud`.
+#[derive(Debug, serde::Deserialize)]
+pub(crate) struct ClusterCloudQuery {
+    /// Limit to one cluster context.
+    pub cluster: Option<String>,
+    /// `1`/`true` returns the deterministic demo fleet instead of reading clusters.
+    pub demo: Option<String>,
+}
