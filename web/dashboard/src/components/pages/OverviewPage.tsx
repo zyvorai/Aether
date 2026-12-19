@@ -29,6 +29,9 @@ import type { AttentionQueue } from '../../types/operator';
 import WelcomeCard from '../overview/WelcomeCard';
 import FleetShape from '../overview/FleetShape';
 import FleetHero from '../overview/FleetHero';
+import FleetCharts from '../overview/FleetCharts';
+import Integrations from '../viz/Integrations';
+import Illustration from '../viz/Illustrations';
 import type { Tone } from '../layout/PageHero';
 import PageLoading from '../PageLoading';
 import PageLoadError from '../PageLoadError';
@@ -435,6 +438,8 @@ function OverviewPage({ username = '', onNavigate, sseConnected = false, refresh
 
           <FleetShape workloads={sources.workloads} onRuntime={(runtime) => goFiltered('workloads', { q: runtime })} />
 
+          <FleetCharts workloads={sources.workloads} events={sources.events} refreshKey={refreshKey} />
+
           <QuickActions
             canMutate={canMutate}
             onDeploy={() => goFiltered('workloads', { deploy: '1' })}
@@ -466,6 +471,7 @@ function OverviewPage({ username = '', onNavigate, sseConnected = false, refresh
             onValidate={() => goFiltered('workloads', { validate: '1' })}
           />
           <EmptyState
+            art={<Illustration name="deploy" />}
             icon={<Rocket size={48} />}
             title="Deploy your first workload"
             description="One YAML spec. Every runtime — Podman, Kubernetes, and KubeVirt."
@@ -486,6 +492,8 @@ function OverviewPage({ username = '', onNavigate, sseConnected = false, refresh
           />
         </section>
       ) : null}
+
+      <Integrations />
 
       <OverviewExplore
         onNavigate={onNavigate}

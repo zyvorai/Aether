@@ -12,6 +12,13 @@ import EmptyState from '../EmptyState';
 import { apiFetchSettled, apiPost } from '../../utils/api';
 import { useAuth } from '../../contexts/AuthContext';
 import { copyToClipboard } from '../../utils/clipboard';
+import Sparkline, { TrendTile } from '../viz/Sparkline';
+import Funnel from '../viz/Funnel';
+import Illustration from '../viz/Illustrations';
+import Integrations from '../viz/Integrations';
+import { BarList } from '../ui/Viz';
+import { approvalFunnel, bucketIndexes } from '../../utils/viz';
+import { tallyBy } from '../../utils/strips';
 
 interface McpTool {
   name: string;
@@ -60,6 +67,38 @@ function CopyBlock({ label, text }: { label: string; text: string }) {
       >
         {done ? <Check size={15} aria-hidden /> : <Copy size={15} aria-hidden />}
       </button>
+    </div>
+  );
+}
+
+function McpCharts({ status }: { status: McpStatus }) {
+  const calls = [...status.calls].sort((a, b) => a.at.localeCompare(b.at));
+  const times = calls.map((c) => Date.parse(c.at)).filter(Number.isFinite);
+  const funnel = approvalFunnel(status.proposals.map((p) => p.status));
+  const perTool = tallyBy(calls, (c) => c.tool).slice(0, 8);
+  const failures = calls.filter((c) => !c.ok).length;
+  let volume: number[] = [];
+  let labels: string[] = [];
+  if (times.length >= 2 && Math.max(...times) > Math.min(...times)) {
+    const start = Math.min(...times);
+    const end = Math.max(...times);
+    const b = bucketIndexes(calls.map((c) => c.at), start, end, 12);
+    volume = b.buckets.map((x) => x.items.length);
+    labels = b.buckets.map((x) => `${new Date(x.from).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })} to ${new Date(x.to).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })}`);
+  }
+  return (
+    <div className="grid gap-5 lg:grid-cols-3">
+      <TrendTile title="Tool calls over time" value={String(calls.length)} note={failures ? `${failures} of ${calls.length} returned an error.` : undefined} testId="mcp-volume">
+        <Sparkline label="Tool calls per period" values={volume} pointLabels={labels} floor={0} empty="Needs calls at two different times to draw a trend." />
+      </TrendTile>
+      <section className="viz-tile" aria-label="Approval funnel" data-testid="mcp-funnel">
+        <header><h3>What became of each proposal</h3></header>
+        <Funnel rows={funnel} label="Proposal outcomes" />
+      </section>
+      <section className="viz-tile" aria-label="Calls per tool" data-testid="mcp-per-tool">
+        <header><h3>Calls per tool</h3></header>
+        {perTool.length === 0 ? <p className="viz-empty">No calls yet.</p> : <BarList rows={perTool} />}
+      </section>
     </div>
   );
 }
@@ -124,6 +163,16 @@ function McpPage({ refreshKey }: { refreshKey?: number } = {}) {
         </CardBody>
       </Card>
 
+      <Card data-testid="mcp-activity">
+        <CardHeader>
+          <h2 className="text-lg font-semibold">Agent activity</h2>
+          <p className="text-sm text-muted">Built from the {status.calls.length} most recent calls and {status.proposals.length} proposals the server still holds.</p>
+        </CardHeader>
+        <CardBody>
+          <McpCharts status={status} />
+        </CardBody>
+      </Card>
+
       <Card data-testid="mcp-proposals">
         <CardHeader>
           <h2 className="text-lg font-semibold">Waiting for approval</h2>
@@ -132,7 +181,7 @@ function McpPage({ refreshKey }: { refreshKey?: number } = {}) {
         <CardBody>
           {problem ? <p className="mb-3 text-sm text-danger" role="alert">{problem}</p> : null}
           {status.proposals.length === 0 ? (
-            <EmptyState icon={<Plug className="h-5 w-5" />} title="Nothing to approve" description="Proposals from connected agents appear here." />
+            <EmptyState art={<Illustration name="connect" />} icon={<Plug className="h-5 w-5" />} title="Nothing to approve" description="Proposals from connected agents appear here." />
           ) : (
             <ul className="space-y-3">
               {status.proposals.map((p) => (
@@ -188,7 +237,7 @@ function McpPage({ refreshKey }: { refreshKey?: number } = {}) {
         </CardHeader>
         <CardBody>
           {status.calls.length === 0 ? (
-            <EmptyState icon={<Plug className="h-5 w-5" />} title="No calls yet" description="Calls from connected agents appear here, newest first." />
+            <EmptyState art={<Illustration name="connect" />} icon={<Plug className="h-5 w-5" />} title="No calls yet" description="Calls from connected agents appear here, newest first." />
           ) : (
             <ul className="divide-y divide-border text-sm">
               {status.calls.map((call, i) => (
@@ -205,6 +254,7 @@ function McpPage({ refreshKey }: { refreshKey?: number } = {}) {
           )}
         </CardBody>
       </Card>
+      <Integrations ids={['mcp', 'github', 'gitlab', 'slack', 'teams', 'pagerduty']} title="Agents and the tools around them" testId="mcp-integrations" />
     </div>
   );
 }
