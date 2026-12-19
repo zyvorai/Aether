@@ -104,116 +104,6 @@
     text-align: center;
   }
 
-  /* ---- Sidebar ---- */
-  .side-shell { flex-shrink: 0; flex-direction: column; }
-  .side-docked {
-    position: sticky;
-    top: var(--nav-h);
-    align-self: flex-start;
-    height: calc(100dvh - var(--nav-h));
-    border-right: 1px solid var(--border);
-    background: color-mix(in srgb, var(--surface-elevated) 38%, transparent);
-  }
-  .side-filter {
-    width: 100%;
-    min-width: 0;
-    height: 34px;
-    padding: 0 2rem;
-    border-radius: 10px;
-    border: 1px solid transparent;
-    background: var(--track);
-    font-size: 0.8125rem;
-    transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
-  }
-  .side-filter:focus { border-color: var(--ring); background: var(--surface-elevated); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ring) 20%, transparent); }
-  .side-filter::-webkit-search-cancel-button { display: none; }
-  .side-section {
-    display: flex;
-    width: 100%;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.55rem 0.65rem 0.3rem;
-    border-radius: 8px;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    text-align: left;
-    color: var(--subtle);
-  }
-  button.side-section:hover { color: var(--foreground); }
-  .side-row { position: relative; display: flex; align-items: center; }
-  .side-link {
-    display: flex;
-    flex: 1;
-    min-width: 0;
-    align-items: center;
-    gap: 0.65rem;
-    min-height: 33px;
-    padding: 0.3rem 0.65rem;
-    border-radius: 10px;
-    font-size: 0.84375rem;
-    line-height: 1.25;
-    color: var(--muted-foreground);
-    transition: background-color 0.14s ease, color 0.14s ease;
-  }
-  .side-link:hover { background: var(--hover); color: var(--foreground); }
-  .side-link-pinnable { padding-right: 2rem; }
-  .side-link-active,
-  .side-link-active:hover {
-    background: var(--surface-elevated);
-    box-shadow: 0 0 0 1px var(--card-edge), var(--shadow-control);
-    color: var(--foreground);
-    font-weight: 600;
-  }
-  .side-link > svg { color: var(--subtle); }
-  .side-link:hover > svg { color: var(--foreground); }
-  .side-link-active > svg,
-  .side-link-active:hover > svg { color: var(--primary); }
-  .side-link-hint { margin-left: auto; padding-left: 0.5rem; font-size: 0.6875rem; font-weight: 400; color: var(--subtle); white-space: nowrap; }
-  .side-children { margin: 2px 0 4px 1.15rem; padding-left: 0.4rem; border-left: 1px solid var(--border); }
-  .side-link-nested { min-height: 29px; font-size: 0.8125rem; }
-  .side-pin {
-    position: absolute;
-    right: 4px;
-    display: grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 7px;
-    color: var(--subtle);
-    opacity: 0;
-    transition: opacity 0.14s ease;
-  }
-  .side-row:hover .side-pin,
-  .side-pin:focus-visible { opacity: 1; }
-  .side-pin[data-pinned] { color: var(--primary); opacity: 0.85; }
-  .side-pin:hover { background: var(--hover); color: var(--foreground); }
-  @media (hover: none) {
-    .side-pin { opacity: 0.55; }
-    .side-link { min-height: 42px; }
-  }
-  .side-assistant {
-    display: flex;
-    width: 100%;
-    align-items: center;
-    gap: 0.625rem;
-    padding: 0.55rem 0.75rem;
-    border-radius: 14px;
-    border: 1px solid var(--card-edge);
-    background: linear-gradient(120deg, color-mix(in srgb, var(--tone-violet) 9%, transparent), color-mix(in srgb, var(--tone-sky) 9%, transparent)), var(--surface-elevated);
-    box-shadow: var(--shadow-control);
-    text-align: left;
-    transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
-  }
-  .side-assistant:hover { transform: translateY(-1px); box-shadow: var(--shadow-card); }
-  .side-rail { width: 3.75rem; align-items: center; gap: 0.25rem; }
-  .side-rail-item { display: grid; flex-shrink: 0; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: var(--muted-foreground); transition: background-color 0.14s ease, color 0.14s ease; }
-  .side-rail-item:hover { background: var(--hover); color: var(--foreground); }
-  .side-rail-item.side-link-active { background: var(--surface-elevated); box-shadow: 0 0 0 1px var(--card-edge), var(--shadow-control); color: var(--primary); }
-  .side-rail-rule { width: 1.5rem; margin-block: 0.25rem; border-top: 1px solid var(--border); }
-
   /* ---- Tabs across a hub and its sub-pages, and in-page tab groups ---- */
   .section-tabs,
   .tab-group {
@@ -475,7 +365,6 @@
   :root[data-density='compact'] .data-row { min-height: 36px; padding-block: 1px; }
   :root[data-density='compact'] .data-head { min-height: 32px; }
   :root[data-density='compact'] #main-content :is(td, th) { padding-block: 0.3rem; }
-  :root[data-density='compact'] .side-link { min-height: 28px; }
 
   /* Plain HTML tables across the older pages share one rhythm; utilities still win. */
   #main-content :where(table) { border-collapse: collapse; font-variant-numeric: tabular-nums; }

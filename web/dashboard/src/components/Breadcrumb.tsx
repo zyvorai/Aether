@@ -70,7 +70,7 @@ export default function Breadcrumb({ currentView, onNavigate, workloadName }: Br
           onClick={() => togglePin(currentView)}
           aria-pressed={pinned}
           aria-label={pinned ? 'Unpin this page' : 'Pin this page'}
-          title={pinned ? 'Unpin this page ( p )' : 'Pin this page to the sidebar ( p )'}
+          title={pinned ? 'Unpin this page ( p )' : 'Pin this page ( p )'}
           className={cn('ml-1 grid h-6 w-6 place-items-center rounded-md hover:bg-hover', pinned ? 'text-primary' : 'text-subtle hover:text-foreground')}
         >
           <Star className={cn('h-3.5 w-3.5', pinned && 'fill-current')} aria-hidden />

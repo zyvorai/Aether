@@ -16,7 +16,7 @@ Visual shell: **Aurora / Apple.com** — paper backdrop, editorial page heroes (
 | Command Center | `/` |
 | Fabric | `/fabric` |
 | Migrations | `/migrations` |
-| Zyra | `/zyra` |
+| AI | `/assistant` |
 | Settings | `/settings` |
 
 ## Browse vs act

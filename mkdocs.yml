@@ -115,7 +115,7 @@ nav:
       - Workload schema: reference/SCHEMA.md
       - Templates: reference/TEMPLATES.md
       - Web UI: reference/WEBUI.md
-      - Zyra: reference/ZYRA.md
+      - AI: reference/ASSISTANT.md
       - Project reference: reference/PROJECT-REFERENCE.md
       - REST API reference: reference/api/API-Reference.md
   - Quick Reference: quick-reference/QUICK_REFERENCE.md
@@ -137,7 +137,7 @@ nav:
           - Intelligence:
               - Migrations: user-guide/pages/intelligence/migrations.md
               - AI engine: user-guide/pages/intelligence/ai.md
-              - Zyra: user-guide/pages/intelligence/zyra.md
+              - AI: user-guide/pages/intelligence/assistant.md
               - Cost estimation: user-guide/pages/intelligence/cost.md
               - Runtime affinity: user-guide/pages/intelligence/affinity.md
               - Drift detection: user-guide/pages/intelligence/drift.md

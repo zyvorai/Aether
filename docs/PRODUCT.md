@@ -60,16 +60,16 @@ Teams run the same application on Podman locally, Kubernetes in production, and 
 
 [Full security reference →](features/security.md)
 
-## Zyra — the AI layer
+## AI — the AI layer
 
-Zyra is Aether's ambient AI layer, not a bolt-on chatbot — present throughout the CLI and dashboard.
+AI is Aether's ambient AI layer, not a bolt-on chatbot — present throughout the CLI and dashboard.
 
 - **Multi-LLM** — OpenAI, Anthropic, Gemini, xAI Grok, Azure, Ollama, vLLM, and OpenAI-compatible endpoints
 - **Multi-agent** — Auto, Architect, DevOps, Kubernetes, Security, SRE, Cost, Observability, AI Engineer, Database Expert
 - **Intelligent routing** — Task-class based provider and agent selection
 - **Approval-gated actions** — Mutations require explicit user confirmation
 
-[Full Zyra reference →](reference/ZYRA.md)
+[Full AI reference →](reference/ASSISTANT.md)
 
 ## Integrations
 

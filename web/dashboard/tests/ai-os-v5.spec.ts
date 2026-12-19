@@ -48,7 +48,7 @@ test.describe('AI Infrastructure OS v5', () => {
 
   test('agent registry list uses registry', async ({ page }) => {
     await page.setViewportSize({ width: 1400, height: 900 });
-    await page.goto('/zyra');
-    await expect(page.getByTestId('copilot-rail').getByTestId('zyra-agent-sre')).toBeVisible({ timeout: 15_000 });
+    await page.goto('/assistant');
+    await expect(page.getByTestId('copilot-rail').getByTestId('assistant-agent-sre')).toBeVisible({ timeout: 15_000 });
   });
 });

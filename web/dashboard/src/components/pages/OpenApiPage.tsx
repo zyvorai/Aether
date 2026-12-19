@@ -170,7 +170,7 @@ function OpenApiPage({ refreshKey }: { refreshKey?: number } = {}) {
           </Link>
           {' · '}
           <Link
-            to={pathWithQuery(viewToPath('zyra'), { workload: focusedWorkload, q: `API usage for ${focusedWorkload}` })}
+            to={pathWithQuery(viewToPath('assistant'), { workload: focusedWorkload, q: `API usage for ${focusedWorkload}` })}
             className="text-primary hover:underline"
             data-testid="openapi-context-copilot-link"
           >

@@ -290,7 +290,7 @@ export function SecurityStudio({ refreshKey, forcedSection }: { refreshKey?: num
                   <p className="text-xs text-muted">{t.reason}</p>
                   <button
                     type="button"
-                    onClick={() => navigate(pathWithQuery(viewToPath('zyra'), { workload: t.workload, q: `Fix security issue: ${t.reason}` }))}
+                    onClick={() => navigate(pathWithQuery(viewToPath('assistant'), { workload: t.workload, q: `Fix security issue: ${t.reason}` }))}
                     className="mt-2 text-xs text-primary hover:underline"
                   >
                     Fix with Copilot →

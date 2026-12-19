@@ -1,12 +1,13 @@
 // Copyright 2026 ZyvorAI Labs Private Limited
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
-//! Zyra — AI infrastructure operating layer with multi-LLM routing and tool calling.
+//! AI — AI infrastructure operating layer with multi-LLM routing and tool calling.
 
 pub mod agent;
 pub mod agents;
 pub mod diagnose;
 pub mod marketplace;
+pub mod mcp;
 pub mod memory;
 pub mod policy;
 pub mod prompts;
@@ -17,5 +18,5 @@ pub mod tools;
 
 pub mod provider;
 
-pub use agent::ZyraAgent;
-pub use session::ZyraSessionStore;
+pub use agent::AssistantAgent;
+pub use session::AssistantSessionStore;

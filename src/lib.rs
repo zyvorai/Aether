@@ -9,6 +9,7 @@ pub mod adapters;
 pub mod ai;
 pub mod api;
 pub mod assessment;
+pub mod assistant;
 pub mod atlas;
 pub mod audit;
 pub mod backup;
@@ -16,10 +17,9 @@ pub mod backup_remote;
 pub mod completions;
 pub mod compose;
 pub mod config;
-pub mod zyra;
-#[deprecated(note = "use crate::zyra")]
+#[deprecated(note = "use crate::assistant")]
 pub mod copilot {
-    pub use crate::zyra::*;
+    pub use crate::assistant::*;
 }
 pub mod autoscale;
 pub mod certs;

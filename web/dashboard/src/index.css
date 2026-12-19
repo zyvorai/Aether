@@ -582,14 +582,14 @@
   .next-action-priority { display: grid; flex-shrink: 0; place-items: center; width: 1.5rem; height: 1.5rem; margin-top: 0.25rem; border-radius: 50%; background: var(--surface-elevated); box-shadow: 0 0 0 1px var(--card-edge); font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted-foreground); }
 
   /* Assistant rail */
-  .zyra-rail-glass { background: color-mix(in srgb, var(--surface-elevated) 72%, transparent); border-color: var(--border); -webkit-backdrop-filter: var(--material-blur); backdrop-filter: var(--material-blur); }
-  .zyra-agent-chip,
-  .zyra-prompt-chip { border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--surface-elevated); padding: 0.35rem 0.75rem; font-size: 0.75rem; color: var(--muted-foreground); text-align: left; transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease; }
-  .zyra-prompt-chip { border-radius: 12px; }
-  .zyra-agent-chip:hover,
-  .zyra-prompt-chip:hover { color: var(--foreground); border-color: var(--border-strong); }
-  .zyra-agent-chip-active { background: var(--accent-tint); border-color: color-mix(in srgb, var(--primary) 40%, transparent); color: var(--primary); }
-  .zyra-chat-input-bar { border-top: 1px solid var(--border); background: var(--surface-elevated); }
+  .assistant-rail-glass { background: color-mix(in srgb, var(--surface-elevated) 72%, transparent); border-color: var(--border); -webkit-backdrop-filter: var(--material-blur); backdrop-filter: var(--material-blur); }
+  .assistant-agent-chip,
+  .assistant-prompt-chip { border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--surface-elevated); padding: 0.35rem 0.75rem; font-size: 0.75rem; color: var(--muted-foreground); text-align: left; transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease; }
+  .assistant-prompt-chip { border-radius: 12px; }
+  .assistant-agent-chip:hover,
+  .assistant-prompt-chip:hover { color: var(--foreground); border-color: var(--border-strong); }
+  .assistant-agent-chip-active { background: var(--accent-tint); border-color: color-mix(in srgb, var(--primary) 40%, transparent); color: var(--primary); }
+  .assistant-chat-input-bar { border-top: 1px solid var(--border); background: var(--surface-elevated); }
   .glass-divider { border-color: var(--border); }
   .glass-divider-b { border-bottom: 1px solid var(--border); }
   .glass-divider-t { border-top: 1px solid var(--border); }

@@ -72,7 +72,7 @@ export default function AiTroubleshootPanel({ workload, compact = false, onAppli
         break;
       default:
         navigate(
-          pathWithQuery(viewToPath('zyra'), {
+          pathWithQuery(viewToPath('assistant'), {
             workload: workload.name,
             q: `How do I fix ${workload.name}?`,
           }),

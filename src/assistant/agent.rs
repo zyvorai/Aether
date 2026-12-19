@@ -1,26 +1,26 @@
 // Copyright 2026 ZyvorAI Labs Private Limited
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
-//! Zyra agent loop.
+//! AI agent loop.
 
-use crate::intelligence::zyra_os::{append_zyra_audit, ZyraAuditEntry};
+use crate::assistant::agents::agent_system_prompt;
+use crate::assistant::memory::write_session_memory;
+use crate::assistant::policy::{role_allows_execute, tool_risk};
+use crate::assistant::provider::{ChatMessage, LlmProvider};
+use crate::assistant::providers::{load_registry, provider_from_registry};
+use crate::assistant::routing::{resolve_provider_for_routing, route_message, RoutingDecision};
+use crate::assistant::session::{AssistantSession, AssistantSessionStore, PendingAction};
+use crate::assistant::tools::{execute_tool, tools_openai_schema, ToolContext};
+use crate::intelligence::assistant_os::{append_assistant_audit, AssistantAuditEntry};
 use crate::rbac::Role;
 use crate::state::StateStore;
-use crate::zyra::agents::agent_system_prompt;
-use crate::zyra::memory::write_session_memory;
-use crate::zyra::policy::{role_allows_execute, tool_risk};
-use crate::zyra::provider::{ChatMessage, LlmProvider};
-use crate::zyra::providers::{load_registry, provider_from_registry};
-use crate::zyra::routing::{resolve_provider_for_routing, route_message, RoutingDecision};
-use crate::zyra::session::{PendingAction, ZyraSession, ZyraSessionStore};
-use crate::zyra::tools::{execute_tool, tools_openai_schema, ToolContext};
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 use std::sync::Arc;
 use tokio::sync::RwLock;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ZyraChatResponse {
+pub struct AssistantChatResponse {
     pub session_id: String,
     pub reply: String,
     pub tool_results: Vec<ToolResultSummary>,
@@ -33,14 +33,14 @@ pub struct ToolResultSummary {
     pub summary: String,
 }
 
-pub struct ZyraAgent {
-    sessions: ZyraSessionStore,
+pub struct AssistantAgent {
+    sessions: AssistantSessionStore,
 }
 
-impl ZyraAgent {
+impl AssistantAgent {
     pub fn new() -> Self {
         Self {
-            sessions: ZyraSessionStore::default(),
+            sessions: AssistantSessionStore::default(),
         }
     }
 
@@ -57,7 +57,7 @@ impl ZyraAgent {
         confirm_action_id: Option<&str>,
         agent_focus: Option<&str>,
         ctx: &ToolContext,
-    ) -> anyhow::Result<ZyraChatResponse> {
+    ) -> anyhow::Result<AssistantChatResponse> {
         let routing = route_message(message, agent_focus);
         let provider = self.resolve_provider(&routing);
 
@@ -91,7 +91,7 @@ impl ZyraAgent {
                         role: "assistant".into(),
                         content: format!("Executed {}: {}", action.tool, result),
                     });
-                    let _ = append_zyra_audit(ZyraAuditEntry {
+                    let _ = append_assistant_audit(AssistantAuditEntry {
                         timestamp: crate::resources::now_rfc3339(),
                         session_id: session.id.clone(),
                         action: "confirm".into(),
@@ -114,7 +114,7 @@ impl ZyraAgent {
 
         for tc in &llm_resp.tool_calls {
             let risk = tool_risk(&tc.name);
-            if risk == crate::zyra::policy::ToolRisk::Mutate {
+            if risk == crate::assistant::policy::ToolRisk::Mutate {
                 let pa = PendingAction {
                     id: tc.id.clone(),
                     tool: tc.name.clone(),
@@ -174,7 +174,7 @@ impl ZyraAgent {
                 "provider_kind": format!("{:?}", routing.provider_kind),
             }),
         );
-        let _ = append_zyra_audit(ZyraAuditEntry {
+        let _ = append_assistant_audit(AssistantAuditEntry {
             timestamp: crate::resources::now_rfc3339(),
             session_id: session.id.clone(),
             action: "chat".into(),
@@ -186,7 +186,7 @@ impl ZyraAgent {
             model: Some(routing.model_hint.clone()),
         });
 
-        Ok(ZyraChatResponse {
+        Ok(AssistantChatResponse {
             session_id: session.id,
             reply,
             tool_results,
@@ -194,7 +194,7 @@ impl ZyraAgent {
         })
     }
 
-    pub fn get_session(&self, id: &str) -> Option<ZyraSession> {
+    pub fn get_session(&self, id: &str) -> Option<AssistantSession> {
         self.sessions.get(id)
     }
 
@@ -203,7 +203,7 @@ impl ZyraAgent {
         session_id: &str,
         action_ids: &[String],
         ctx: &ToolContext,
-    ) -> anyhow::Result<crate::intelligence::zyra_os::BatchConfirmReport> {
+    ) -> anyhow::Result<crate::intelligence::assistant_os::BatchConfirmReport> {
         let mut session = self
             .sessions
             .get(session_id)
@@ -228,7 +228,7 @@ impl ZyraAgent {
                                 content: format!("Executed {}: {}", action.tool, result),
                             });
                             confirmed.push(action_id.clone());
-                            let _ = append_zyra_audit(ZyraAuditEntry {
+                            let _ = append_assistant_audit(AssistantAuditEntry {
                                 timestamp: crate::resources::now_rfc3339(),
                                 session_id: session.id.clone(),
                                 action: "batch_confirm".into(),
@@ -253,7 +253,7 @@ impl ZyraAgent {
         session.updated_at = crate::resources::now_rfc3339();
         self.sessions.save(session);
 
-        Ok(crate::intelligence::zyra_os::BatchConfirmReport {
+        Ok(crate::intelligence::assistant_os::BatchConfirmReport {
             session_id: session_id.to_string(),
             confirmed,
             skipped,
@@ -262,7 +262,7 @@ impl ZyraAgent {
     }
 }
 
-impl Default for ZyraAgent {
+impl Default for AssistantAgent {
     fn default() -> Self {
         Self::new()
     }

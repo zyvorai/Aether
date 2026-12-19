@@ -184,7 +184,7 @@ test.describe('Phases 781–830 features', () => {
 
   test('phase 796: copilot health link', async ({ page }) => {
     await page.goto('/copilot');
-    await page.getByTestId('zyra-health-link').click();
+    await page.getByTestId('assistant-health-link').click();
     await expect(page).toHaveURL(/\/health/, { timeout: 10_000 });
   });
 

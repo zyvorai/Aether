@@ -885,7 +885,7 @@ export function ClustersStudio({ forcedTab }: { forcedTab?: ClustersTab } = {}) 
           </Link>
           {' · '}
           <Link
-            to={pathWithQuery(viewToPath('zyra'), { workload: workloadFocus, q: `Cluster context for ${workloadFocus}` })}
+            to={pathWithQuery(viewToPath('assistant'), { workload: workloadFocus, q: `Cluster context for ${workloadFocus}` })}
             className="text-primary hover:underline"
             data-testid="clusters-context-copilot-link"
           >

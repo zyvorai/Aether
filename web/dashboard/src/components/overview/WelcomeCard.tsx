@@ -17,7 +17,7 @@ export default function WelcomeCard() {
       body: `Press ${modKeyLabel} K to jump to a page, a workload or an action.`,
       action: { label: 'Open search', run: () => window.dispatchEvent(new CustomEvent('aether-open-command-palette')) },
     },
-    { icon: Star, title: 'Pin what you use', body: 'Star a page in the sidebar, or press p, to keep it at the top.' },
+    { icon: Star, title: 'Pin what you use', body: 'Star a page, or press p, to keep it in the menus and the palette.' },
     { icon: Keyboard, title: 'Stay on the keyboard', body: 'j and k move through tables, / finds a page filter, ? lists every shortcut.' },
   ];
 

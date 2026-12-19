@@ -885,7 +885,7 @@ export default function WorkloadDetail({
         break;
       case 'copilot':
         navigate(
-          pathWithQuery(viewToPath('zyra'), {
+          pathWithQuery(viewToPath('assistant'), {
             workload: workload.name,
             q: `Why is ${workload.name} failing?`,
           }),
@@ -1144,7 +1144,7 @@ export default function WorkloadDetail({
                     </>
                   )}
                   <Link
-                    to={pathWithQuery(viewToPath('zyra'), {
+                    to={pathWithQuery(viewToPath('assistant'), {
                       workload: workload.name,
                       q: `Diagnose ${workload.kind ?? 'workload'} ${clusterResourceName} in ${workload.namespace ?? 'default'}`,
                     })}

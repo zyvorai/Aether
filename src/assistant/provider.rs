@@ -1,9 +1,9 @@
 // Copyright 2026 ZyvorAI Labs Private Limited
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
-//! Pluggable LLM providers for Zyra.
+//! Pluggable LLM providers for AI.
 
-use crate::zyra::providers::provider_from_registry;
+use crate::assistant::providers::provider_from_registry;
 use anyhow::Result;
 use async_trait::async_trait;
 use serde::{Deserialize, Serialize};

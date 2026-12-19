@@ -41,7 +41,7 @@ import WorkloadsPage from './components/pages/WorkloadsPage';
 import ClustersPage from './components/pages/ClustersPage';
 import ComposePage from './components/pages/ComposePage';
 import AIPage from './components/pages/AIPage';
-import ZyraPage from './components/pages/ZyraPage';
+import AssistantPage from './components/pages/AssistantPage';
 import AiProvidersPage from './components/pages/AiProvidersPage';
 import CostPage from './components/pages/CostPage';
 import AffinityPage from './components/pages/AffinityPage';
@@ -53,6 +53,7 @@ import EventsPage from './components/pages/EventsPage';
 import AlertsPage from './components/pages/AlertsPage';
 import PlatformPage from './components/pages/PlatformPage';
 import SLAPage from './components/pages/SLAPage';
+import McpPage from './components/pages/McpPage';
 import DepsPage from './components/pages/DepsPage';
 import EnvsPage from './components/pages/EnvsPage';
 import SecretsPage from './components/pages/SecretsPage';
@@ -462,7 +463,6 @@ function AetherDashboard() {
     },
     onCommandPalette: () => setCommandPaletteOpen((o) => !o),
     onOpenHelp: toggleHelp,
-    onToggleSidebar: () => setPreferences({ sidebarCollapsed: !getPreferences().sidebarCollapsed }),
     onTogglePin: () => {
       if (currentView) setPreferences({ pinnedViews: togglePinned(getPreferences().pinnedViews, currentView) });
     },
@@ -616,9 +616,9 @@ function AetherDashboard() {
         return <AiOptimizePage refreshKey={refreshKey} />;
       case 'ai-analyze':
         return <AiAnalyzePage refreshKey={refreshKey} />;
-      case 'zyra':
+      case 'assistant':
       case 'copilot':
-        return <ZyraPage />;
+        return <AssistantPage />;
       case 'ai-providers':
         return <AiProvidersPage refreshKey={refreshKey} />;
       case 'cost':
@@ -685,6 +685,8 @@ function AetherDashboard() {
         return <PlatformObservabilityPage refreshKey={refreshKey} />;
       case 'sla':
         return <SLAPage refreshKey={refreshKey} />;
+      case 'mcp':
+        return <McpPage refreshKey={refreshKey} />;
       case 'deps':
         return <DepsPage refreshKey={refreshKey} />;
       case 'envs':

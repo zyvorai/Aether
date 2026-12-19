@@ -1,7 +1,7 @@
 // Copyright 2026 ZyvorAI Labs Private Limited
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
-//! Zyra prompt library.
+//! AI prompt library.
 
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
@@ -17,7 +17,7 @@ pub enum PromptCategory {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ZyraPrompt {
+pub struct AssistantPrompt {
     pub id: String,
     pub title: String,
     pub category: PromptCategory,
@@ -28,30 +28,30 @@ pub struct ZyraPrompt {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
-pub struct ZyraPromptLibrary {
-    pub prompts: Vec<ZyraPrompt>,
+pub struct AssistantPromptLibrary {
+    pub prompts: Vec<AssistantPrompt>,
 }
 
 fn prompts_path() -> PathBuf {
-    crate::resources::aether_path("zyra-prompts.json")
+    crate::resources::aether_path("assistant-prompts.json")
 }
 
-pub fn load_prompts() -> ZyraPromptLibrary {
+pub fn load_prompts() -> AssistantPromptLibrary {
     let path = prompts_path();
     if !path.exists() {
-        return ZyraPromptLibrary {
+        return AssistantPromptLibrary {
             prompts: default_prompts(),
         };
     }
     std::fs::read_to_string(path)
         .ok()
         .and_then(|raw| serde_json::from_str(&raw).ok())
-        .unwrap_or_else(|| ZyraPromptLibrary {
+        .unwrap_or_else(|| AssistantPromptLibrary {
             prompts: default_prompts(),
         })
 }
 
-fn save_prompts(lib: &ZyraPromptLibrary) -> anyhow::Result<()> {
+fn save_prompts(lib: &AssistantPromptLibrary) -> anyhow::Result<()> {
     let path = prompts_path();
     if let Some(parent) = path.parent() {
         std::fs::create_dir_all(parent)?;
@@ -60,10 +60,10 @@ fn save_prompts(lib: &ZyraPromptLibrary) -> anyhow::Result<()> {
     Ok(())
 }
 
-fn default_prompts() -> Vec<ZyraPrompt> {
+fn default_prompts() -> Vec<AssistantPrompt> {
     let now = crate::resources::now_rfc3339();
     vec![
-        ZyraPrompt {
+        AssistantPrompt {
             id: "infra-health".into(),
             title: "Fleet health summary".into(),
             category: PromptCategory::Infrastructure,
@@ -72,7 +72,7 @@ fn default_prompts() -> Vec<ZyraPrompt> {
             created_at: now.clone(),
             updated_at: now.clone(),
         },
-        ZyraPrompt {
+        AssistantPrompt {
             id: "sec-scan".into(),
             title: "Security threat scan".into(),
             category: PromptCategory::Security,
@@ -81,7 +81,7 @@ fn default_prompts() -> Vec<ZyraPrompt> {
             created_at: now.clone(),
             updated_at: now.clone(),
         },
-        ZyraPrompt {
+        AssistantPrompt {
             id: "k8s-diagnose".into(),
             title: "Diagnose crashing pods".into(),
             category: PromptCategory::Kubernetes,
@@ -93,11 +93,11 @@ fn default_prompts() -> Vec<ZyraPrompt> {
     ]
 }
 
-pub fn list_prompts() -> ZyraPromptLibrary {
+pub fn list_prompts() -> AssistantPromptLibrary {
     load_prompts()
 }
 
-pub fn upsert_prompt(mut prompt: ZyraPrompt) -> anyhow::Result<ZyraPrompt> {
+pub fn upsert_prompt(mut prompt: AssistantPrompt) -> anyhow::Result<AssistantPrompt> {
     let mut lib = load_prompts();
     prompt.updated_at = crate::resources::now_rfc3339();
     if prompt.created_at.is_empty() {
@@ -125,8 +125,8 @@ pub fn export_yaml() -> anyhow::Result<String> {
     Ok(serde_yaml::to_string(&lib.prompts)?)
 }
 
-pub fn import_yaml(raw: &str) -> anyhow::Result<ZyraPromptLibrary> {
-    let imported: Vec<ZyraPrompt> = serde_yaml::from_str(raw)?;
+pub fn import_yaml(raw: &str) -> anyhow::Result<AssistantPromptLibrary> {
+    let imported: Vec<AssistantPrompt> = serde_yaml::from_str(raw)?;
     let mut lib = load_prompts();
     for p in imported {
         if let Some(existing) = lib.prompts.iter_mut().find(|e| e.id == p.id) {

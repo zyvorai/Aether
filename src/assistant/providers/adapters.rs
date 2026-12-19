@@ -1,9 +1,9 @@
 // Copyright 2026 ZyvorAI Labs Private Limited
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
-//! LLM provider adapters for Zyra.
+//! LLM provider adapters for AI.
 
-use crate::zyra::provider::{ChatMessage, LlmProvider, LlmResponse, ToolCallRequest};
+use crate::assistant::provider::{ChatMessage, LlmProvider, LlmResponse, ToolCallRequest};
 use anyhow::{Context, Result};
 use async_trait::async_trait;
 

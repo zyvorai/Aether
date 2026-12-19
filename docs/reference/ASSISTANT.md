@@ -1,11 +1,11 @@
 ---
 hero:
   eyebrow: REFERENCE
-  title: Zyra — AI Infrastructure Operating Layer
+  title: AI — AI Infrastructure Operating Layer
   tone: rust
 ---
 
-Zyra is Aether's first-class AI assistant — not a chatbot, but an ambient intelligence layer present throughout the platform.
+AI is Aether's first-class AI assistant — not a chatbot, but an ambient intelligence layer present throughout the platform.
 
 ## Features
 
@@ -14,24 +14,24 @@ Zyra is Aether's first-class AI assistant — not a chatbot, but an ambient inte
 - **Intelligent routing** — Task-class based provider and agent selection
 - **Approval-gated actions** — Mutations require explicit user confirmation
 - **Provider management** — Settings → AI Providers (`/settings/ai-providers`)
-- **Prompt library** — `GET/POST /api/zyra/prompts`
-- **Agent marketplace** — `GET /api/zyra/marketplace`
+- **Prompt library** — `GET/POST /api/assistant/prompts`
+- **Agent marketplace** — `GET /api/assistant/marketplace`
 - **Scoped memory** — Global, project, team, and session scopes
 
 ## API
 
-Primary routes use `/api/zyra/*`. Legacy `/api/copilot/*` routes remain as deprecated aliases.
+Primary routes use `/api/assistant/*`. Legacy `/api/copilot/*` routes remain as deprecated aliases.
 
 | Endpoint | Description |
 |----------|-------------|
-| `POST /api/zyra/chat` | Chat with tool calling |
-| `GET /api/zyra/insights` | Ambient context bar insights |
-| `GET/POST /api/zyra/providers` | Provider CRUD |
-| `GET /api/zyra/agents` | Specialist agent personas |
-| `GET /api/zyra/marketplace` | Installable agent catalog |
+| `POST /api/assistant/chat` | Chat with tool calling |
+| `GET /api/assistant/insights` | Ambient context bar insights |
+| `GET/POST /api/assistant/providers` | Provider CRUD |
+| `GET /api/assistant/agents` | Specialist agent personas |
+| `GET /api/assistant/marketplace` | Installable agent catalog |
 
 ## Configuration
 
 Providers can be configured via the dashboard or environment variables (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `AETHER_OLLAMA_URL`). API keys stored via the UI are encrypted using the secrets store.
 
-Enable air-gapped mode in AI Providers settings to restrict Zyra to local inference backends only.
+Enable air-gapped mode in AI Providers settings to restrict AI to local inference backends only.

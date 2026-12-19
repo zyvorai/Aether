@@ -9,8 +9,8 @@ import { viewToPath } from '../../utils/dashboardRoutes';
 import { pathWithQuery, useQueryParam } from '../../utils/urlState';
 import { WorkloadContextBanner, WorkloadScopedCrossLinks } from '../QueryContextBanner';
 import { apiPost } from '../../utils/api';
-import ZyraPlatformPanel from '../ZyraPlatformPanel';
-import ZyraPromptLibrary from '../ZyraPromptLibrary';
+import AssistantPlatformPanel from '../AssistantPlatformPanel';
+import AssistantPromptLibrary from '../AssistantPromptLibrary';
 
 interface ToolResult {
   tool: string;
@@ -40,7 +40,7 @@ const SUGGESTIONS = [
   'Generate a security hardening plan',
 ];
 
-function ZyraPage() {
+function AssistantPage() {
   const [workloadParam] = useQueryParam('workload', '');
   const [qParam, setQParam] = useQueryParam('q', '');
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -78,7 +78,7 @@ function ZyraPage() {
           reply: string;
           tool_results: ToolResult[];
           pending_actions: PendingAction[];
-        }>('/zyra/chat', {
+        }>('/assistant/chat', {
           message: trimmed,
           session_id: sessionId,
           confirm_action_id: confirmActionId,
@@ -98,7 +98,7 @@ function ZyraPage() {
         } else {
           setMessages((m) => [
             ...m,
-            { role: 'assistant', content: res.error ?? 'Zyra request failed' },
+            { role: 'assistant', content: res.error ?? 'AI request failed' },
           ]);
         }
       } catch (e) {
@@ -128,7 +128,7 @@ function ZyraPage() {
         confirmed: string[];
         skipped: string[];
         errors: string[];
-      }>('/zyra/confirm-batch', {
+      }>('/assistant/confirm-batch', {
         session_id: sessionId,
         action_ids: pending.map((a) => a.id),
       });
@@ -156,13 +156,13 @@ function ZyraPage() {
   return (
     <div className="flex h-[calc(100vh-12rem)] min-h-[480px] flex-col gap-4">
       <WorkloadContextBanner
-        testId="zyra-workload-context"
+        testId="assistant-workload-context"
         workload={workloadFocus}
-        description="Zyra context for workload"
+        description="AI context for workload"
       >
         <WorkloadScopedCrossLinks
           workload={workloadFocus}
-          prefix="zyra"
+          prefix="assistant"
           showDrift
           showAudit
           showGitops
@@ -174,7 +174,7 @@ function ZyraPage() {
             <Link
               to={pathWithQuery(viewToPath('intelligence'), { workload: workloadFocus, tab: 'predictions' })}
               className="text-primary hover:underline"
-              data-testid="zyra-context-intelligence-link"
+              data-testid="assistant-context-intelligence-link"
             >
               Intelligence →
             </Link>
@@ -182,7 +182,7 @@ function ZyraPage() {
             <Link
               to={pathWithQuery(viewToPath('fabric'), { workload: workloadFocus })}
               className="text-primary hover:underline"
-              data-testid="zyra-context-fabric-link"
+              data-testid="assistant-context-fabric-link"
             >
               Fabric →
             </Link>
@@ -190,7 +190,7 @@ function ZyraPage() {
             <Link
               to={pathWithQuery(viewToPath('editor'), { workload: workloadFocus })}
               className="text-primary hover:underline"
-              data-testid="zyra-editor-link"
+              data-testid="assistant-editor-link"
             >
               Editor →
             </Link>
@@ -198,7 +198,7 @@ function ZyraPage() {
             <Link
               to={pathWithQuery(viewToPath('openapi'), { workload: workloadFocus })}
               className="text-primary hover:underline"
-              data-testid="zyra-context-openapi-link"
+              data-testid="assistant-context-openapi-link"
             >
               OpenAPI →
             </Link>
@@ -206,7 +206,7 @@ function ZyraPage() {
             <Link
               to={pathWithQuery(viewToPath('policy'), { workload: workloadFocus })}
               className="text-primary hover:underline"
-              data-testid="zyra-context-policy-link"
+              data-testid="assistant-context-policy-link"
             >
               Policy →
             </Link>
@@ -214,7 +214,7 @@ function ZyraPage() {
             <Link
               to={pathWithQuery(viewToPath('secrets'), { workload: workloadFocus })}
               className="text-primary hover:underline"
-              data-testid="zyra-context-secrets-link"
+              data-testid="assistant-context-secrets-link"
             >
               Secrets →
             </Link>
@@ -222,13 +222,13 @@ function ZyraPage() {
         ) : null}
       </WorkloadContextBanner>
       <section className="glass mb-6 flex min-h-0 flex-1 flex-col p-4 sm:p-6">
-      <div className="zyra-rail-glass relative flex flex-1 flex-col overflow-hidden rounded-[28px] border">
+      <div className="assistant-rail-glass relative flex flex-1 flex-col overflow-hidden rounded-[28px] border">
         <div className="relative z-[1] flex items-center gap-3 glass-table-row px-4 py-4">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-primary/30 bg-gradient-to-br from-primary/20 to-primary/80/20">
             <Bot className="h-4 w-4 text-aether-ai" aria-hidden />
           </div>
           <div className="min-w-0 flex-1">
-            <h2 className="text-sm font-semibold text-foreground">AI Ops Zyra</h2>
+            <h2 className="text-sm font-semibold text-foreground">AI Ops AI</h2>
             <p className="text-[10px] font-medium uppercase tracking-[0.04em] text-aether-ai">
               Infrastructure agent
             </p>
@@ -236,7 +236,7 @@ function ZyraPage() {
           {messages.length > 0 && (
             <button
               type="button"
-              data-testid="zyra-clear-chat"
+              data-testid="assistant-clear-chat"
               onClick={() => {
                 setMessages([]);
                 setSessionId(null);
@@ -253,7 +253,7 @@ function ZyraPage() {
           <Link
             to={viewToPath('intelligence')}
             className="text-xs text-primary hover:underline"
-            data-testid="zyra-intelligence-link"
+            data-testid="assistant-intelligence-link"
           >
             Intelligence reports →
           </Link>
@@ -264,7 +264,7 @@ function ZyraPage() {
                 : viewToPath('health')
             }
             className="text-xs text-primary hover:underline ml-3"
-            data-testid="zyra-health-link"
+            data-testid="assistant-health-link"
           >
             Health monitor →
           </Link>
@@ -273,14 +273,14 @@ function ZyraPage() {
               <Link
                 to={pathWithQuery(viewToPath('alerts'), { workload: workloadFocus })}
                 className="text-xs text-primary hover:underline ml-3"
-                data-testid="zyra-alerts-link"
+                data-testid="assistant-alerts-link"
               >
                 Alert rules →
               </Link>
               <Link
                 to={pathWithQuery(viewToPath('events'), { workload: workloadFocus })}
                 className="text-xs text-primary hover:underline ml-3"
-                data-testid="zyra-events-link"
+                data-testid="assistant-events-link"
               >
                 Events →
               </Link>
@@ -306,7 +306,7 @@ function ZyraPage() {
                       setInput(s);
                       void send(s);
                     }}
-                    className="zyra-prompt-chip"
+                    className="assistant-prompt-chip"
                   >
                     {s}
                   </button>
@@ -329,13 +329,13 @@ function ZyraPage() {
           ))}
 
           {pending.length > 0 && (
-            <div className="rounded-xl border border-warning/30 bg-warning/10 p-3 backdrop-blur-xs" data-testid="zyra-pending-actions">
+            <div className="rounded-xl border border-warning/30 bg-warning/10 p-3 backdrop-blur-xs" data-testid="assistant-pending-actions">
               <div className="mb-2 flex items-center justify-between gap-2">
                 <p className="text-xs font-medium text-warning">Actions awaiting confirmation</p>
                 {pending.length > 1 ? (
                   <button
                     type="button"
-                    data-testid="zyra-confirm-batch"
+                    data-testid="assistant-confirm-batch"
                     onClick={() => void confirmBatch()}
                     className="rounded-lg bg-warning-fill px-2 py-1 text-xs text-white hover:brightness-110"
                   >
@@ -361,14 +361,14 @@ function ZyraPage() {
           {loading && (
             <div className="flex items-center gap-2 text-xs text-subtle">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-fill" />
-              Zyra is thinking…
+              AI is thinking…
             </div>
           )}
           <div ref={bottomRef} />
         </div>
 
         <form
-          className="zyra-chat-input-bar relative z-[1] flex gap-2 glass-divider-t/50 p-3"
+          className="assistant-chat-input-bar relative z-[1] flex gap-2 glass-divider-t/50 p-3"
           onSubmit={(e) => {
             e.preventDefault();
             void send(input);
@@ -381,14 +381,14 @@ function ZyraPage() {
               setQParam(e.target.value);
             }}
             placeholder="Ask Aether anything…"
-            aria-label="Message Zyra"
+            aria-label="Message AI"
             data-testid="copilot-input"
             className="glass-input min-w-0 flex-1 text-foreground outline-hidden transition focus:border-primary/45 focus:ring-1 focus:ring-aether-ai/20"
             disabled={loading}
           />
           <button
             type="submit"
-            data-testid="zyra-send-button"
+            data-testid="assistant-send-button"
             disabled={loading || !input.trim()}
             className="flex items-center gap-2 rounded-xl bg-accent-fill px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-primary/20 transition hover:opacity-90 disabled:opacity-50"
           >
@@ -398,11 +398,11 @@ function ZyraPage() {
         </form>
       </div>
 
-      <ZyraPromptLibrary />
-      <ZyraPlatformPanel />
+      <AssistantPromptLibrary />
+      <AssistantPlatformPanel />
       </section>
     </div>
   );
 }
 
-export default withAuroraPage('zyra', ZyraPage);
+export default withAuroraPage('assistant', AssistantPage);

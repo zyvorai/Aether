@@ -1,7 +1,7 @@
 ---
 hero:
   eyebrow: USER GUIDE
-  title: Zyra
+  title: AI
   tone: sky
 ---
 
@@ -17,12 +17,12 @@ AI infrastructure operating layer — multi-LLM, multi-agent intelligence
 
 ## How to get there
 
-- Route / id: `/zyra`
-- Nav: **Intelligence → Zyra** (sidebar, command palette, or desktop nav)
+- Route / id: `/assistant`
+- Nav: **Intelligence → AI** (sidebar, command palette, or desktop nav)
 
 ## Operate from the console (UX)
 
-1. Open `/zyra` and wait for live data from Aether.
+1. Open `/assistant` and wait for live data from Aether.
 2. Use filters and search when the page provides them.
 3. Drill into a row or card for detail, then jump to related surfaces.
 4. For mutating actions: review impact, role gates, and confirmation dialogs first.

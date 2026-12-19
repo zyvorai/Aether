@@ -151,7 +151,7 @@ export function PlatformStudio({ refreshKey, forcedSection }: { refreshKey?: num
               { label: 'Clusters →', view: 'clusters', testId: 'platform-clusters-link', query: { workload: focusedWorkload } },
               { label: 'RBAC →', view: 'rbac', testId: 'platform-rbac-link', query: { workload: focusedWorkload } },
               { label: 'OpenAPI →', view: 'openapi', testId: 'platform-openapi-link', query: { workload: focusedWorkload } },
-              { label: 'Zyra →', view: 'zyra', testId: 'platform-copilot-link', query: { workload: focusedWorkload, q: `Platform guidance for ${focusedWorkload}` } },
+              { label: 'AI →', view: 'assistant', testId: 'platform-copilot-link', query: { workload: focusedWorkload, q: `Platform guidance for ${focusedWorkload}` } },
               { label: 'Policy →', view: 'policy', testId: 'platform-policy-link', query: { workload: focusedWorkload } },
               { label: 'Intelligence →', view: 'intelligence', testId: 'platform-intelligence-link', query: { workload: focusedWorkload, tab: 'predictions' } },
               { label: 'Secrets →', view: 'secrets', testId: 'platform-secrets-link', query: { workload: focusedWorkload } },

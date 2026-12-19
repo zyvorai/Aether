@@ -2,7 +2,7 @@
 hero:
   eyebrow: "ECOSYSTEM"
   title: "Where Aether fits in the Zyvor suite."
-  lead: "Aether is the control plane. Zyra, Ragnarok, PacketWolf, and GuestKit plug in around it."
+  lead: "Aether is the control plane. AI, Ragnarok, PacketWolf, and GuestKit plug in around it."
   tone: teal
   highlights:
     - {value: "5", label: "Suite products"}
@@ -39,7 +39,7 @@ hero:
                     │    VM inspect · guest   │
                     └─────────────────────────┘
 
-        HyperSDK (runtime SDK) ──► Aether + Zyra (control plane + AI OS)
+        HyperSDK (runtime SDK) ──► Aether + AI (control plane + AI OS)
 ```
 
 ---
@@ -49,7 +49,7 @@ hero:
 | Product | Role |
 |---------|------|
 | **Aether** | Universal runtime portability — deploy, migrate, intent placement |
-| **Zyra** | AI infrastructure operating layer built into Aether — multi-LLM, multi-agent, ambient intelligence (see [ZYRA.md](reference/ZYRA.md)) |
+| **AI** | AI infrastructure operating layer built into Aether — multi-LLM, multi-agent, ambient intelligence (see [ASSISTANT.md](reference/ASSISTANT.md)) |
 | **Ragnarok** | Confidential execution layer — attestation, measured images, attest-gated secrets; standalone binary + UI, optional composite with Aether via `RAGNAROK_URL` |
 | **PacketWolf** | Network/workload observability |
 | **GuestKit** | Guest VM inspection and tooling |

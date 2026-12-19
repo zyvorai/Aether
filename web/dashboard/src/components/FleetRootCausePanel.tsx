@@ -118,7 +118,7 @@ export default function FleetRootCausePanel() {
                 <Link to={pathWithQuery(viewToPath('workloads'), { workload: row.workload, tab: 'logs' })} className="text-primary hover:underline">
                   View logs →
                 </Link>
-                <Link to={pathWithQuery(viewToPath('zyra'), { workload: row.workload, q: `Fix ${row.workload}` })} className="text-primary hover:underline">
+                <Link to={pathWithQuery(viewToPath('assistant'), { workload: row.workload, q: `Fix ${row.workload}` })} className="text-primary hover:underline">
                   Ask copilot →
                 </Link>
               </div>

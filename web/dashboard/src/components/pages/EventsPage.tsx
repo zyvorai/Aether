@@ -183,7 +183,7 @@ function EventsPage({ refreshKey }: { refreshKey?: number } = {}) {
             </Link>
             {' · '}
             <Link
-              to={pathWithQuery(viewToPath('zyra'), { workload: workloadFilter.trim(), q: `Explain recent events for ${workloadFilter.trim()}` })}
+              to={pathWithQuery(viewToPath('assistant'), { workload: workloadFilter.trim(), q: `Explain recent events for ${workloadFilter.trim()}` })}
               className="text-primary hover:underline"
               data-testid="events-copilot-link"
             >

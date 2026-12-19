@@ -3,22 +3,22 @@
 
 import { test, expect } from './fixtures';
 
-test.describe('Zyra smoke', () => {
-  test('zyra agents API', async ({ request }) => {
-    const res = await request.get('/api/zyra/agents');
+test.describe('AI smoke', () => {
+  test('assistant agents API', async ({ request }) => {
+    const res = await request.get('/api/assistant/agents');
     expect(res.ok()).toBeTruthy();
     const body = await res.json();
     expect(body.success).toBe(true);
     expect(Array.isArray(body.data)).toBe(true);
   });
 
-  test('zyra providers status', async ({ request }) => {
-    const res = await request.get('/api/zyra/providers/status');
+  test('assistant providers status', async ({ request }) => {
+    const res = await request.get('/api/assistant/providers/status');
     expect(res.ok()).toBeTruthy();
   });
 
-  test('zyra insights', async ({ request }) => {
-    const res = await request.get('/api/zyra/insights');
+  test('assistant insights', async ({ request }) => {
+    const res = await request.get('/api/assistant/insights');
     expect(res.ok()).toBeTruthy();
   });
 
@@ -32,8 +32,8 @@ test.describe('Zyra smoke', () => {
     expect([200, 500, 502, 503, 504]).toContain(res.status());
   });
 
-  test('zyra marketplace', async ({ request }) => {
-    const res = await request.get('/api/zyra/marketplace');
+  test('assistant marketplace', async ({ request }) => {
+    const res = await request.get('/api/assistant/marketplace');
     expect(res.ok()).toBeTruthy();
   });
 });

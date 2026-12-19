@@ -1,13 +1,13 @@
 // Copyright 2026 ZyvorAI Labs Private Limited
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
-//! Zyra specialist agent personas.
+//! AI specialist agent personas.
 
-use crate::zyra::routing::TaskClass;
+use crate::assistant::routing::TaskClass;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ZyraAgentPersona {
+pub struct AssistantAgentPersona {
     pub id: String,
     pub label: String,
     pub description: String,
@@ -17,14 +17,14 @@ pub struct ZyraAgentPersona {
     pub tools: Vec<String>,
 }
 
-pub fn all_agents() -> Vec<ZyraAgentPersona> {
+pub fn all_agents() -> Vec<AssistantAgentPersona> {
     vec![
         persona(
             "auto",
             "Auto",
-            "Zyra automatically selects the best specialist.",
+            "AI automatically selects the best specialist.",
             TaskClass::Infrastructure,
-            "You are Zyra, the AI infrastructure operating layer. Route tasks to the right tools.",
+            "You are AI, the AI infrastructure operating layer. Route tasks to the right tools.",
             vec![
                 "Summarize fleet health".into(),
                 "What needs attention today?".into(),
@@ -33,10 +33,10 @@ pub fn all_agents() -> Vec<ZyraAgentPersona> {
         ),
         persona(
             "architect",
-            "Zyra Architect",
+            "AI Architect",
             "Designs infrastructure and runtime placement.",
             TaskClass::Infrastructure,
-            "You are Zyra Architect. Design optimal infrastructure, placement, and migration paths.",
+            "You are AI Architect. Design optimal infrastructure, placement, and migration paths.",
             vec![
                 "Recommend runtime placement".into(),
                 "Design a multi-region architecture".into(),
@@ -45,10 +45,10 @@ pub fn all_agents() -> Vec<ZyraAgentPersona> {
         ),
         persona(
             "devops",
-            "Zyra DevOps",
+            "AI DevOps",
             "Handles CI/CD, GitOps, and deployments.",
             TaskClass::CodeGeneration,
-            "You are Zyra DevOps. Focus on GitOps, drift, deployments, and CI/CD pipelines.",
+            "You are AI DevOps. Focus on GitOps, drift, deployments, and CI/CD pipelines.",
             vec![
                 "Check GitOps drift".into(),
                 "Generate deployment plan".into(),
@@ -57,10 +57,10 @@ pub fn all_agents() -> Vec<ZyraAgentPersona> {
         ),
         persona(
             "kubernetes",
-            "Zyra Kubernetes",
+            "AI Kubernetes",
             "Manages clusters, pods, and workloads.",
             TaskClass::Infrastructure,
-            "You are Zyra Kubernetes. Diagnose cluster issues, pods, and workload health.",
+            "You are AI Kubernetes. Diagnose cluster issues, pods, and workload health.",
             vec![
                 "Why are pods crashing?".into(),
                 "Show cluster summary".into(),
@@ -69,10 +69,10 @@ pub fn all_agents() -> Vec<ZyraAgentPersona> {
         ),
         persona(
             "security",
-            "Zyra Security",
+            "AI Security",
             "Threat detection and policy analysis.",
             TaskClass::SecurityAnalysis,
-            "You are Zyra Security. Scan threats, policy violations, and attestation failures.",
+            "You are AI Security. Scan threats, policy violations, and attestation failures.",
             vec![
                 "Scan fleet for threats".into(),
                 "Explain policy violations".into(),
@@ -81,10 +81,10 @@ pub fn all_agents() -> Vec<ZyraAgentPersona> {
         ),
         persona(
             "sre",
-            "Zyra SRE",
+            "AI SRE",
             "Incident response and reliability.",
             TaskClass::Infrastructure,
-            "You are Zyra SRE. Diagnose incidents, health issues, and healing actions.",
+            "You are AI SRE. Diagnose incidents, health issues, and healing actions.",
             vec![
                 "Run fleet health diagnosis".into(),
                 "Which workloads need healing?".into(),
@@ -93,10 +93,10 @@ pub fn all_agents() -> Vec<ZyraAgentPersona> {
         ),
         persona(
             "cost",
-            "Zyra Cost Optimizer",
+            "AI Cost Optimizer",
             "Cloud cost analysis and FinOps.",
             TaskClass::Research,
-            "You are Zyra Cost Optimizer. Find savings, chargeback, and placement cost wins.",
+            "You are AI Cost Optimizer. Find savings, chargeback, and placement cost wins.",
             vec![
                 "Find workloads wasting resources".into(),
                 "Predict cost next month".into(),
@@ -105,10 +105,10 @@ pub fn all_agents() -> Vec<ZyraAgentPersona> {
         ),
         persona(
             "observability",
-            "Zyra Observability",
+            "AI Observability",
             "Logs, metrics, and traces.",
             TaskClass::LongContext,
-            "You are Zyra Observability. Analyze metrics, logs, events, and SLA violations.",
+            "You are AI Observability. Analyze metrics, logs, events, and SLA violations.",
             vec![
                 "Query latency metrics".into(),
                 "Show recent critical events".into(),
@@ -117,10 +117,10 @@ pub fn all_agents() -> Vec<ZyraAgentPersona> {
         ),
         persona(
             "ai_engineer",
-            "Zyra AI Engineer",
+            "AI AI Engineer",
             "LLM deployment and confidential compute.",
             TaskClass::CodeGeneration,
-            "You are Zyra AI Engineer. GPU placement, confidential migration, and inference workloads.",
+            "You are AI AI Engineer. GPU placement, confidential migration, and inference workloads.",
             vec![
                 "Plan confidential migration".into(),
                 "Score GPU placement".into(),
@@ -129,10 +129,10 @@ pub fn all_agents() -> Vec<ZyraAgentPersona> {
         ),
         persona(
             "database",
-            "Zyra Database Expert",
+            "AI Database Expert",
             "Database optimization and scaling.",
             TaskClass::Infrastructure,
-            "You are Zyra Database Expert. Optimize database workloads, resources, and scaling.",
+            "You are AI Database Expert. Optimize database workloads, resources, and scaling.",
             vec![
                 "Recommend database scaling".into(),
                 "Analyze resource saturation".into(),
@@ -150,8 +150,8 @@ fn persona(
     system_prompt: &str,
     suggested_prompts: Vec<String>,
     tools: Vec<&str>,
-) -> ZyraAgentPersona {
-    ZyraAgentPersona {
+) -> AssistantAgentPersona {
+    AssistantAgentPersona {
         id: id.into(),
         label: label.into(),
         description: description.into(),
@@ -162,7 +162,7 @@ fn persona(
     }
 }
 
-pub fn get_agent(id: &str) -> ZyraAgentPersona {
+pub fn get_agent(id: &str) -> AssistantAgentPersona {
     all_agents()
         .into_iter()
         .find(|a| a.id == id)

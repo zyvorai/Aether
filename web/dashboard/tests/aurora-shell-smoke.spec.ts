@@ -15,7 +15,7 @@ const ALL_DASHBOARD_PATHS = [
   '/applications',
   '/workloads',
   '/ai',
-  '/zyra',
+  '/assistant',
   '/cost',
   '/affinity',
   '/drift',

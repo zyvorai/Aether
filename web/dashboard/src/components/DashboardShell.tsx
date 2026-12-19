@@ -3,12 +3,12 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import GlobalNav from './layout/GlobalNav/GlobalNav';
-import AetherSidebar from './layout/AetherSidebar/AetherSidebar';
+import MobileNav from './layout/GlobalNav/MobileNav';
 import Breadcrumb from './Breadcrumb';
 import { useRouteChange } from '../hooks/useRouteChange';
 import { usePreferences } from '../hooks/usePreferences';
 import type { LiveStatusProps } from './layout/GlobalNav/LiveStatus';
-import ZyraRail from './ZyraRail';
+import AssistantRail from './AssistantRail';
 import CriticalIssueNotifier from './CriticalIssueNotifier';
 import SseReconnectBanner from './SseReconnectBanner';
 import VersionRefreshBanner from './VersionRefreshBanner';
@@ -63,7 +63,7 @@ export default function DashboardShell({
   toastContainer,
   refreshKey = 0,
 }: DashboardShellProps) {
-  const isZyraView = currentView === 'zyra' || currentView === 'copilot';
+  const isAssistantView = currentView === 'assistant' || currentView === 'copilot';
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const { density } = usePreferences();
   const announcement = useRouteChange(currentView);
@@ -126,13 +126,12 @@ export default function DashboardShell({
         <VersionRefreshBanner />
       </div>
       <div className="relative z-[1] flex min-h-0 flex-1">
-        <AetherSidebar currentView={currentView} onNavigate={onNavigate} />
-        <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 dash-content py-4 outline-hidden lg:px-8 lg:py-5">
+        <main id="main-content" tabIndex={-1} className="mx-auto w-full min-w-0 max-w-[var(--content-max-width)] flex-1 dash-content py-4 outline-hidden lg:px-8 lg:py-5">
           <Breadcrumb currentView={currentView} onNavigate={onNavigate} workloadName={breadcrumbWorkload} />
           {children}
         </main>
-        {isZyraView ? (
-          <ZyraRail collapsed={false} onCollapsedChange={() => onNavigate('overview')} />
+        {isAssistantView ? (
+          <AssistantRail collapsed={false} onCollapsedChange={() => onNavigate('overview')} />
         ) : null}
       </div>
       {mobileSidebarOpen ? (
@@ -144,11 +143,13 @@ export default function DashboardShell({
             onClick={() => setMobileSidebarOpen(false)}
           />
           <div className="absolute inset-y-0 left-0 flex animate-fade-in" role="dialog" aria-modal="true" aria-label="Navigation">
-            <AetherSidebar
+            <MobileNav
               currentView={currentView}
-              onNavigate={onNavigate}
-              mobile
-              onNavigateMobile={() => setMobileSidebarOpen(false)}
+              onNavigate={(view) => {
+                onNavigate(view);
+                setMobileSidebarOpen(false);
+              }}
+              onClose={() => setMobileSidebarOpen(false)}
             />
           </div>
         </div>

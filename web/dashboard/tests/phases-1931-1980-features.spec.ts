@@ -37,7 +37,7 @@ test.describe('Phases 1931–1980 features', () => {
     await page.goto('/ai?workload=web');
     await expect(page.getByTestId('ai-workload-context')).toContainText('web', { timeout: 10_000 });
     await page.getByTestId('ai-context-copilot-link').click();
-    await expect(page).toHaveURL(/\/zyra\?workload=web/, { timeout: 10_000 });
+    await expect(page).toHaveURL(/\/assistant\?workload=web/, { timeout: 10_000 });
   });
 
   test('phase 1946: fleet policy link', async ({ page }) => {

@@ -47,10 +47,10 @@ test.describe('Phases 2131–2180 features', () => {
     await followTestLink(page, 'security-context-rbac-link', /\/rbac\?workload=web/);
   });
 
-  test('phase 2151: zyra fabric link', async ({ page }) => {
+  test('phase 2151: assistant fabric link', async ({ page }) => {
     await page.goto('/copilot?workload=web');
-    await expect(page.getByTestId('zyra-workload-context')).toContainText('web', { timeout: 10_000 });
-    await followTestLink(page, 'zyra-context-fabric-link', /\/fabric\?workload=web/);
+    await expect(page.getByTestId('assistant-workload-context')).toContainText('web', { timeout: 10_000 });
+    await followTestLink(page, 'assistant-context-fabric-link', /\/fabric\?workload=web/);
   });
 
   test('phase 2156: hosted platform link', async ({ page }) => {

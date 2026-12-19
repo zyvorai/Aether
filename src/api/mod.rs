@@ -7,6 +7,7 @@
 //! Supports optional API key authentication via AETHER_API_KEY environment variable.
 //! Supports optional HTTPS via --tls-cert and --tls-key flags.
 
+mod assistant_handlers;
 mod board_handlers;
 mod ecosystem_handlers;
 mod fleet_handlers;
@@ -19,11 +20,11 @@ mod ops_handlers;
 mod platform_recommendations;
 mod security_handlers;
 mod types;
-mod zyra_handlers;
 
 pub use types::ApiConfig;
 
 use crate::state::StateStore;
+use assistant_handlers::*;
 use axum::{
     body::Body,
     extract::DefaultBodyLimit,
@@ -49,7 +50,6 @@ use tokio::sync::{broadcast, Mutex, RwLock};
 use tower::ServiceBuilder;
 use tower_http::cors::{Any, CorsLayer};
 use types::AppState;
-use zyra_handlers::*;
 
 /// Monotonic id generator for `x-request-id` when the client does not supply one.
 static HTTP_REQUEST_SEQ: AtomicU64 = AtomicU64::new(1);
@@ -1592,92 +1592,114 @@ pub async fn start_server(config: ApiConfig) -> anyhow::Result<()> {
             "/api/intelligence/remediation/execute",
             post(api_intelligence_remediation_execute),
         )
-        .route("/api/zyra/chat", post(api_zyra_chat))
-        .route("/api/zyra/troubleshoot", post(api_zyra_troubleshoot))
+        .route("/api/assistant/chat", post(api_assistant_chat))
+        .route("/api/mcp", post(api_mcp))
+        .route("/api/mcp/status", get(api_mcp_status))
+        .route("/api/mcp/proposals/{id}/approve", post(api_mcp_approve))
+        .route("/api/mcp/proposals/{id}/reject", post(api_mcp_reject))
         .route(
-            "/api/zyra/troubleshoot/fleet",
-            get(api_zyra_troubleshoot_fleet),
-        )
-        .route("/api/zyra/sessions/{id}", get(api_zyra_session))
-        .route("/api/zyra/confirm/{action_id}", post(api_zyra_confirm))
-        .route("/api/zyra/confirm-batch", post(api_zyra_confirm_batch))
-        .route("/api/zyra/insights", get(api_zyra_insights))
-        .route(
-            "/api/zyra/providers",
-            get(api_zyra_providers_list).post(api_zyra_providers_upsert),
-        )
-        .route("/api/zyra/providers/status", get(api_zyra_providers_status))
-        .route(
-            "/api/zyra/providers/registry",
-            post(api_zyra_providers_save_registry),
+            "/api/assistant/troubleshoot",
+            post(api_assistant_troubleshoot),
         )
         .route(
-            "/api/zyra/providers/{id}",
-            axum::routing::delete(api_zyra_providers_delete),
+            "/api/assistant/troubleshoot/fleet",
+            get(api_assistant_troubleshoot_fleet),
+        )
+        .route("/api/assistant/sessions/{id}", get(api_assistant_session))
+        .route(
+            "/api/assistant/confirm/{action_id}",
+            post(api_assistant_confirm),
         )
         .route(
-            "/api/zyra/providers/{id}/test",
-            post(api_zyra_providers_test),
+            "/api/assistant/confirm-batch",
+            post(api_assistant_confirm_batch),
+        )
+        .route("/api/assistant/insights", get(api_assistant_insights))
+        .route(
+            "/api/assistant/providers",
+            get(api_assistant_providers_list).post(api_assistant_providers_upsert),
         )
         .route(
-            "/api/zyra/prompts",
-            get(api_zyra_prompts_list).post(api_zyra_prompts_upsert),
-        )
-        .route("/api/zyra/prompts/export", get(api_zyra_prompts_export))
-        .route("/api/zyra/prompts/import", post(api_zyra_prompts_import))
-        .route(
-            "/api/zyra/prompts/{id}",
-            axum::routing::delete(api_zyra_prompts_delete),
-        )
-        .route("/api/zyra/marketplace", get(api_zyra_marketplace))
-        .route(
-            "/api/zyra/marketplace/install",
-            post(api_zyra_marketplace_install),
+            "/api/assistant/providers/status",
+            get(api_assistant_providers_status),
         )
         .route(
-            "/api/zyra/marketplace/uninstall",
-            post(api_zyra_marketplace_uninstall),
-        )
-        .route("/api/zyra/agents", get(api_zyra_agents_list))
-        .route(
-            "/api/intelligence/zyra/memory",
-            get(api_intelligence_zyra_memory),
+            "/api/assistant/providers/registry",
+            post(api_assistant_providers_save_registry),
         )
         .route(
-            "/api/intelligence/zyra/memory/settings",
-            post(api_intelligence_zyra_memory_settings),
+            "/api/assistant/providers/{id}",
+            axum::routing::delete(api_assistant_providers_delete),
         )
         .route(
-            "/api/intelligence/zyra/memory/purge",
-            post(api_intelligence_zyra_memory_purge),
+            "/api/assistant/providers/{id}/test",
+            post(api_assistant_providers_test),
         )
         .route(
-            "/api/intelligence/zyra/route",
-            post(api_intelligence_zyra_route),
+            "/api/assistant/prompts",
+            get(api_assistant_prompts_list).post(api_assistant_prompts_upsert),
         )
         .route(
-            "/api/intelligence/zyra/llm-status",
-            get(api_intelligence_zyra_llm_status),
+            "/api/assistant/prompts/export",
+            get(api_assistant_prompts_export),
         )
         .route(
-            "/api/intelligence/zyra/voice-lab",
-            get(api_intelligence_zyra_voice_lab),
+            "/api/assistant/prompts/import",
+            post(api_assistant_prompts_import),
         )
         .route(
-            "/api/intelligence/zyra/runbook",
-            post(api_intelligence_zyra_runbook),
+            "/api/assistant/prompts/{id}",
+            axum::routing::delete(api_assistant_prompts_delete),
+        )
+        .route("/api/assistant/marketplace", get(api_assistant_marketplace))
+        .route(
+            "/api/assistant/marketplace/install",
+            post(api_assistant_marketplace_install),
         )
         .route(
-            "/api/intelligence/zyra/policy-explain",
-            post(api_intelligence_zyra_policy_explain),
+            "/api/assistant/marketplace/uninstall",
+            post(api_assistant_marketplace_uninstall),
+        )
+        .route("/api/assistant/agents", get(api_assistant_agents_list))
+        .route(
+            "/api/intelligence/assistant/memory",
+            get(api_intelligence_assistant_memory),
         )
         .route(
-            "/api/intelligence/zyra/audit",
-            get(api_intelligence_zyra_audit),
+            "/api/intelligence/assistant/memory/settings",
+            post(api_intelligence_assistant_memory_settings),
         )
         .route(
-            "/api/intelligence/zyra/rbac-scopes",
-            get(api_intelligence_zyra_rbac_scopes),
+            "/api/intelligence/assistant/memory/purge",
+            post(api_intelligence_assistant_memory_purge),
+        )
+        .route(
+            "/api/intelligence/assistant/route",
+            post(api_intelligence_assistant_route),
+        )
+        .route(
+            "/api/intelligence/assistant/llm-status",
+            get(api_intelligence_assistant_llm_status),
+        )
+        .route(
+            "/api/intelligence/assistant/voice-lab",
+            get(api_intelligence_assistant_voice_lab),
+        )
+        .route(
+            "/api/intelligence/assistant/runbook",
+            post(api_intelligence_assistant_runbook),
+        )
+        .route(
+            "/api/intelligence/assistant/policy-explain",
+            post(api_intelligence_assistant_policy_explain),
+        )
+        .route(
+            "/api/intelligence/assistant/audit",
+            get(api_intelligence_assistant_audit),
+        )
+        .route(
+            "/api/intelligence/assistant/rbac-scopes",
+            get(api_intelligence_assistant_rbac_scopes),
         )
         .route("/api/copilot/chat", post(api_copilot_chat))
         .route("/api/copilot/troubleshoot", post(api_copilot_troubleshoot))

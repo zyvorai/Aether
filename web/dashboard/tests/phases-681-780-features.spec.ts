@@ -169,7 +169,7 @@ test.describe('Phases 681–780 features', () => {
 
   test('phase 692: copilot intelligence link', async ({ page }) => {
     await page.goto('/copilot');
-    await page.getByTestId('zyra-intelligence-link').click();
+    await page.getByTestId('assistant-intelligence-link').click();
     await expect(page).toHaveURL(/\/intelligence/, { timeout: 10_000 });
   });
 

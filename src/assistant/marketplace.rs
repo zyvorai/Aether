@@ -1,13 +1,13 @@
 // Copyright 2026 ZyvorAI Labs Private Limited
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
-//! Zyra agent marketplace — installable specialist agents.
+//! AI agent marketplace — installable specialist agents.
 
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ZyraMarketplaceAgent {
+pub struct AssistantMarketplaceAgent {
     pub id: String,
     pub name: String,
     pub description: String,
@@ -18,24 +18,24 @@ pub struct ZyraMarketplaceAgent {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ZyraMarketplaceReport {
+pub struct AssistantMarketplaceReport {
     pub generated_at: String,
-    pub agents: Vec<ZyraMarketplaceAgent>,
+    pub agents: Vec<AssistantMarketplaceAgent>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
-pub struct ZyraInstalledAgents {
+pub struct AssistantInstalledAgents {
     pub agent_ids: Vec<String>,
 }
 
 fn installed_path() -> PathBuf {
-    crate::resources::aether_path("zyra-agents.json")
+    crate::resources::aether_path("assistant-agents.json")
 }
 
-pub fn load_installed() -> ZyraInstalledAgents {
+pub fn load_installed() -> AssistantInstalledAgents {
     let path = installed_path();
     if !path.exists() {
-        return ZyraInstalledAgents::default();
+        return AssistantInstalledAgents::default();
     }
     std::fs::read_to_string(path)
         .ok()
@@ -43,7 +43,7 @@ pub fn load_installed() -> ZyraInstalledAgents {
         .unwrap_or_default()
 }
 
-fn save_installed(inst: &ZyraInstalledAgents) -> anyhow::Result<()> {
+fn save_installed(inst: &AssistantInstalledAgents) -> anyhow::Result<()> {
     let path = installed_path();
     if let Some(parent) = path.parent() {
         std::fs::create_dir_all(parent)?;
@@ -52,7 +52,7 @@ fn save_installed(inst: &ZyraInstalledAgents) -> anyhow::Result<()> {
     Ok(())
 }
 
-fn catalog() -> Vec<ZyraMarketplaceAgent> {
+fn catalog() -> Vec<AssistantMarketplaceAgent> {
     vec![
         mp(
             "aws-expert",
@@ -93,31 +93,31 @@ fn catalog() -> Vec<ZyraMarketplaceAgent> {
     ]
 }
 
-fn mp(id: &str, name: &str, description: &str, category: &str) -> ZyraMarketplaceAgent {
-    ZyraMarketplaceAgent {
+fn mp(id: &str, name: &str, description: &str, category: &str) -> AssistantMarketplaceAgent {
+    AssistantMarketplaceAgent {
         id: id.into(),
         name: name.into(),
         description: description.into(),
         category: category.into(),
         required_provider: None,
         installed: false,
-        system_prompt: format!("You are Zyra {name}. {description}"),
+        system_prompt: format!("You are AI {name}. {description}"),
     }
 }
 
-pub fn build_marketplace() -> ZyraMarketplaceReport {
+pub fn build_marketplace() -> AssistantMarketplaceReport {
     let installed = load_installed();
     let mut agents = catalog();
     for a in &mut agents {
         a.installed = installed.agent_ids.iter().any(|id| id == &a.id);
     }
-    ZyraMarketplaceReport {
+    AssistantMarketplaceReport {
         generated_at: crate::resources::now_rfc3339(),
         agents,
     }
 }
 
-pub fn install_agent(id: &str) -> anyhow::Result<ZyraMarketplaceReport> {
+pub fn install_agent(id: &str) -> anyhow::Result<AssistantMarketplaceReport> {
     let mut installed = load_installed();
     if !installed.agent_ids.iter().any(|x| x == id) {
         installed.agent_ids.push(id.to_string());
@@ -126,7 +126,7 @@ pub fn install_agent(id: &str) -> anyhow::Result<ZyraMarketplaceReport> {
     Ok(build_marketplace())
 }
 
-pub fn uninstall_agent(id: &str) -> anyhow::Result<ZyraMarketplaceReport> {
+pub fn uninstall_agent(id: &str) -> anyhow::Result<AssistantMarketplaceReport> {
     let mut installed = load_installed();
     installed.agent_ids.retain(|x| x != id);
     save_installed(&installed)?;

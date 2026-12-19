@@ -1,44 +1,44 @@
 // Copyright 2026 ZyvorAI Labs Private Limited
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
-//! Deprecated — re-exports from zyra_os.
-pub use super::zyra_os::*;
+//! Deprecated — re-exports from assistant_os.
+pub use super::assistant_os::*;
 
 // Legacy type aliases
-pub type CopilotMemoryEntry = crate::zyra::memory::ZyraMemoryEntry;
-pub type CopilotMemoryReport = crate::zyra::memory::ZyraMemoryReport;
-pub type CopilotAuditEntry = super::zyra_os::ZyraAuditEntry;
-pub type CopilotAuditReport = super::zyra_os::ZyraAuditReport;
-pub type CopilotRbacScopesReport = super::zyra_os::ZyraRbacScopesReport;
-pub type CopilotToolScope = super::zyra_os::ZyraToolScope;
-pub type VoiceCopilotLabReport = super::zyra_os::VoiceZyraLabReport;
+pub type CopilotMemoryEntry = crate::assistant::memory::AssistantMemoryEntry;
+pub type CopilotMemoryReport = crate::assistant::memory::AssistantMemoryReport;
+pub type CopilotAuditEntry = super::assistant_os::AssistantAuditEntry;
+pub type CopilotAuditReport = super::assistant_os::AssistantAuditReport;
+pub type CopilotRbacScopesReport = super::assistant_os::AssistantRbacScopesReport;
+pub type CopilotToolScope = super::assistant_os::AssistantToolScope;
+pub type VoiceCopilotLabReport = super::assistant_os::VoiceAssistantLabReport;
 
-pub fn read_copilot_memory() -> super::zyra_os::ZyraMemoryReport {
-    crate::zyra::memory::read_zyra_memory()
+pub fn read_copilot_memory() -> super::assistant_os::AssistantMemoryReport {
+    crate::assistant::memory::read_assistant_memory()
 }
 
 pub fn write_copilot_memory_entry(
     entry: CopilotMemoryEntry,
 ) -> anyhow::Result<CopilotMemoryReport> {
-    crate::zyra::memory::write_zyra_memory_entry(entry)
+    crate::assistant::memory::write_assistant_memory_entry(entry)
 }
 
 pub fn append_copilot_audit(entry: CopilotAuditEntry) -> anyhow::Result<()> {
-    super::zyra_os::append_zyra_audit(entry)
+    super::assistant_os::append_assistant_audit(entry)
 }
 
 pub fn read_copilot_audit(limit: usize) -> CopilotAuditReport {
-    super::zyra_os::read_zyra_audit(limit)
+    super::assistant_os::read_assistant_audit(limit)
 }
 
-pub fn route_copilot_agent(message: &str) -> super::zyra_os::MultiAgentRouteReport {
-    super::zyra_os::route_zyra_agent(message)
+pub fn route_copilot_agent(message: &str) -> super::assistant_os::MultiAgentRouteReport {
+    super::assistant_os::route_assistant_agent(message)
 }
 
 pub fn build_copilot_rbac_scopes(role: crate::rbac::Role) -> CopilotRbacScopesReport {
-    super::zyra_os::build_zyra_rbac_scopes(role)
+    super::assistant_os::build_assistant_rbac_scopes(role)
 }
 
 pub fn build_voice_copilot_lab() -> VoiceCopilotLabReport {
-    super::zyra_os::build_voice_zyra_lab()
+    super::assistant_os::build_voice_assistant_lab()
 }

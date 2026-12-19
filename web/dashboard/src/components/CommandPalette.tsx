@@ -118,7 +118,7 @@ export default function CommandPalette({
   const navigate = useNavigate();
   const { canMutate } = useAuth();
   const { capabilities, gitopsConfigured } = useServerCapabilities();
-  const { pinnedViews, density, sidebarCollapsed, setPreferences } = usePreferences();
+  const { pinnedViews, density, setPreferences } = usePreferences();
   const { theme, setTheme, toggleDarkLight } = useTheme();
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -271,20 +271,20 @@ export default function CommandPalette({
         view: 'intelligence',
       },
       {
-        id: 'action-zyra',
-        label: 'Open Zyra',
+        id: 'action-assistant',
+        label: 'Open AI',
         category: 'action',
-        searchText: 'zyra chat assistant natural language',
-        view: 'zyra',
+        searchText: 'assistant chat assistant natural language',
+        view: 'assistant',
       },
       {
-        id: 'action-zyra-health',
-        label: 'Ask Zyra about fleet health',
+        id: 'action-assistant-health',
+        label: 'Ask AI about fleet health',
         category: 'action',
         searchText: 'copilot health unhealthy workloads fleet fleet health ask',
         run: () =>
           navigate(
-            pathWithQuery(viewToPath('zyra'), {
+            pathWithQuery(viewToPath('assistant'), {
               q: 'Why is my workload unhealthy?',
             }),
           ),
@@ -346,7 +346,7 @@ export default function CommandPalette({
         view: 'fabric',
       },
       {
-        id: 'action-ai-os-security-zyra',
+        id: 'action-ai-os-security-assistant',
         label: 'Generate security policies',
         category: 'action',
         searchText: 'security copilot policy least privilege network hardening',
@@ -639,13 +639,6 @@ export default function CommandPalette({
         run: () => setPreferences({ density: density === 'compact' ? 'comfortable' : 'compact' }),
       },
       {
-        id: 'action-sidebar',
-        label: sidebarCollapsed ? 'Expand the sidebar' : 'Collapse the sidebar',
-        category: 'action',
-        searchText: 'sidebar navigation rail collapse expand hide show',
-        run: () => setPreferences({ sidebarCollapsed: !sidebarCollapsed }),
-      },
-      {
         id: 'action-copy-link',
         label: 'Copy link to this view',
         category: 'action',
@@ -679,7 +672,7 @@ export default function CommandPalette({
     }));
 
     return [...visibleNav, ...setupCommands, ...workloadItems, ...actionItems, ...interfaceItems];
-  }, [workloads, runLifecycle, navigate, onSelectWorkload, onRefresh, onLogout, onOpenHelp, onNavigate, canMutate, capabilities, gitopsConfigured, theme, setTheme, toggleDarkLight, density, sidebarCollapsed, setPreferences]);
+  }, [workloads, runLifecycle, navigate, onSelectWorkload, onRefresh, onLogout, onOpenHelp, onNavigate, canMutate, capabilities, gitopsConfigured, theme, setTheme, toggleDarkLight, density, setPreferences]);
 
   const recentCommands = useMemo((): CommandAction[] => {
     const items: CommandAction[] = [];
@@ -771,7 +764,7 @@ export default function CommandPalette({
           searchText: q,
           run: () =>
             navigate(
-              pathWithQuery(viewToPath('zyra'), {
+              pathWithQuery(viewToPath('assistant'), {
                 workload: match,
                 q: `Why is ${match} failing?`,
               }),

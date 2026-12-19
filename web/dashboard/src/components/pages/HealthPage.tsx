@@ -232,7 +232,7 @@ function HealthPage({ refreshKey }: { refreshKey?: number } = {}) {
             </Link>
             {' · '}
             <Link
-              to={pathWithQuery(viewToPath('zyra'), { workload: workloadParam.trim(), q: `Why is ${workloadParam.trim()} unhealthy?` })}
+              to={pathWithQuery(viewToPath('assistant'), { workload: workloadParam.trim(), q: `Why is ${workloadParam.trim()} unhealthy?` })}
               className="text-primary hover:underline"
               data-testid="health-copilot-link"
             >

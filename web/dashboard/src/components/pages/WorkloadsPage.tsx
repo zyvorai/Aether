@@ -959,7 +959,7 @@ function WorkloadsPage({ initialSelectedName, onClearInitialSelection, refreshKe
               { label: 'Policy →', view: 'policy', testId: 'workloads-context-policy-link', query: { workload: workloadParam.trim() } },
               { label: 'Secrets →', view: 'secrets', testId: 'workloads-context-secrets-link', query: { workload: workloadParam.trim() } },
               { label: 'Editor →', view: 'editor', testId: 'workloads-context-editor-link', query: { workload: workloadParam.trim() } },
-              { label: 'Copilot →', view: 'zyra', testId: 'workloads-context-copilot-link', query: { workload: workloadParam.trim(), q: `Summarize ${workloadParam.trim()}` } },
+              { label: 'Copilot →', view: 'assistant', testId: 'workloads-context-copilot-link', query: { workload: workloadParam.trim(), q: `Summarize ${workloadParam.trim()}` } },
               { label: 'Compose →', view: 'compose', testId: 'workloads-context-compose-link', query: { workload: workloadParam.trim() } },
               { label: 'Dependencies →', view: 'deps', testId: 'workloads-context-deps-link', query: { workload: workloadParam.trim() } },
             ]}

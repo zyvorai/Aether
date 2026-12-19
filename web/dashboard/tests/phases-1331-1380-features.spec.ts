@@ -82,8 +82,8 @@ test.describe('Phases 1331–1380 features', () => {
 
   test('phase 1356: copilot workload context audit link', async ({ page }) => {
     await page.goto('/copilot?workload=web');
-    await expect(page.getByTestId('zyra-workload-context')).toContainText('web');
-    await page.getByTestId('zyra-audit-link').click();
+    await expect(page.getByTestId('assistant-workload-context')).toContainText('web');
+    await page.getByTestId('assistant-audit-link').click();
     await expect(page).toHaveURL(/\/audit\?workload=web/, { timeout: 10_000 });
   });
 });

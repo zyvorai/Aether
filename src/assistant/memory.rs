@@ -1,7 +1,7 @@
 // Copyright 2026 ZyvorAI Labs Private Limited
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
-//! Zyra scoped memory system.
+//! AI scoped memory system.
 
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
@@ -26,7 +26,7 @@ pub enum MemoryKind {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ZyraMemoryEntry {
+pub struct AssistantMemoryEntry {
     pub id: String,
     pub scope: MemoryScope,
     pub scope_id: Option<String>,
@@ -40,7 +40,7 @@ pub struct ZyraMemoryEntry {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
-pub struct ZyraMemorySettings {
+pub struct AssistantMemorySettings {
     pub enabled: bool,
     pub project_scoped: bool,
     pub team_scoped: bool,
@@ -48,24 +48,24 @@ pub struct ZyraMemorySettings {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
-pub struct ZyraMemoryReport {
-    pub entries: Vec<ZyraMemoryEntry>,
-    pub settings: ZyraMemorySettings,
+pub struct AssistantMemoryReport {
+    pub entries: Vec<AssistantMemoryEntry>,
+    pub settings: AssistantMemorySettings,
     pub persisted: bool,
 }
 
 fn memory_path() -> PathBuf {
-    crate::resources::aether_path("zyra-memory.json")
+    crate::resources::aether_path("assistant-memory.json")
 }
 
 fn settings_path() -> PathBuf {
-    crate::resources::aether_path("zyra-memory-settings.json")
+    crate::resources::aether_path("assistant-memory-settings.json")
 }
 
-pub fn read_memory_settings() -> ZyraMemorySettings {
+pub fn read_memory_settings() -> AssistantMemorySettings {
     let path = settings_path();
     if !path.exists() {
-        return ZyraMemorySettings {
+        return AssistantMemorySettings {
             enabled: true,
             project_scoped: true,
             team_scoped: false,
@@ -78,7 +78,7 @@ pub fn read_memory_settings() -> ZyraMemorySettings {
         .unwrap_or_default()
 }
 
-pub fn save_memory_settings(settings: &ZyraMemorySettings) -> anyhow::Result<()> {
+pub fn save_memory_settings(settings: &AssistantMemorySettings) -> anyhow::Result<()> {
     let path = settings_path();
     if let Some(parent) = path.parent() {
         std::fs::create_dir_all(parent)?;
@@ -87,11 +87,11 @@ pub fn save_memory_settings(settings: &ZyraMemorySettings) -> anyhow::Result<()>
     Ok(())
 }
 
-pub fn read_zyra_memory() -> ZyraMemoryReport {
+pub fn read_assistant_memory() -> AssistantMemoryReport {
     let settings = read_memory_settings();
     let path = memory_path();
     if !path.exists() {
-        return ZyraMemoryReport {
+        return AssistantMemoryReport {
             entries: Vec::new(),
             settings,
             persisted: false,
@@ -99,12 +99,12 @@ pub fn read_zyra_memory() -> ZyraMemoryReport {
     }
     match std::fs::read_to_string(&path) {
         Ok(raw) => {
-            let mut report: ZyraMemoryReport = serde_json::from_str(&raw).unwrap_or_default();
+            let mut report: AssistantMemoryReport = serde_json::from_str(&raw).unwrap_or_default();
             report.settings = settings;
             report.persisted = true;
             report
         }
-        Err(_) => ZyraMemoryReport {
+        Err(_) => AssistantMemoryReport {
             entries: Vec::new(),
             settings,
             persisted: false,
@@ -112,12 +112,14 @@ pub fn read_zyra_memory() -> ZyraMemoryReport {
     }
 }
 
-pub fn write_zyra_memory_entry(entry: ZyraMemoryEntry) -> anyhow::Result<ZyraMemoryReport> {
+pub fn write_assistant_memory_entry(
+    entry: AssistantMemoryEntry,
+) -> anyhow::Result<AssistantMemoryReport> {
     let settings = read_memory_settings();
     if !settings.enabled {
-        return Ok(read_zyra_memory());
+        return Ok(read_assistant_memory());
     }
-    let mut report = read_zyra_memory();
+    let mut report = read_assistant_memory();
     if let Some(existing) = report.entries.iter_mut().find(|e| e.id == entry.id) {
         *existing = entry;
     } else {
@@ -139,8 +141,8 @@ pub fn write_session_memory(
     session_id: &str,
     summary: &str,
     fleet_context: serde_json::Value,
-) -> anyhow::Result<ZyraMemoryReport> {
-    write_zyra_memory_entry(ZyraMemoryEntry {
+) -> anyhow::Result<AssistantMemoryReport> {
+    write_assistant_memory_entry(AssistantMemoryEntry {
         id: format!("session-{session_id}"),
         scope: MemoryScope::Session,
         scope_id: Some(session_id.to_string()),
@@ -154,8 +156,11 @@ pub fn write_session_memory(
     })
 }
 
-pub fn memory_for_context(scope_id: Option<&str>, team_id: Option<&str>) -> Vec<ZyraMemoryEntry> {
-    let report = read_zyra_memory();
+pub fn memory_for_context(
+    scope_id: Option<&str>,
+    team_id: Option<&str>,
+) -> Vec<AssistantMemoryEntry> {
+    let report = read_assistant_memory();
     if !report.settings.enabled {
         return Vec::new();
     }

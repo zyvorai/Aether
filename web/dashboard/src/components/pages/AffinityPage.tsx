@@ -169,7 +169,7 @@ export function AffinityStudio({ refreshKey, forcedTab }: { refreshKey?: number;
           </Link>
           {' · '}
           <Link
-            to={pathWithQuery(viewToPath('zyra'), { workload: workloadFocus, q: `Placement guidance for ${workloadFocus}` })}
+            to={pathWithQuery(viewToPath('assistant'), { workload: workloadFocus, q: `Placement guidance for ${workloadFocus}` })}
             className="text-primary hover:underline"
             data-testid="affinity-context-copilot-link"
           >

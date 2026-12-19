@@ -3,13 +3,13 @@
 
 //! Copilot session store.
 
-use crate::zyra::provider::ChatMessage;
+use crate::assistant::provider::ChatMessage;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ZyraSession {
+pub struct AssistantSession {
     pub id: String,
     pub messages: Vec<ChatMessage>,
     pub pending_actions: Vec<PendingAction>,
@@ -26,12 +26,12 @@ pub struct PendingAction {
 }
 
 #[derive(Clone, Default)]
-pub struct ZyraSessionStore {
-    inner: Arc<Mutex<HashMap<String, ZyraSession>>>,
+pub struct AssistantSessionStore {
+    inner: Arc<Mutex<HashMap<String, AssistantSession>>>,
 }
 
-impl ZyraSessionStore {
-    pub fn get_or_create(&self, session_id: Option<&str>) -> ZyraSession {
+impl AssistantSessionStore {
+    pub fn get_or_create(&self, session_id: Option<&str>) -> AssistantSession {
         let mut map = self.inner.lock().unwrap();
         let id = session_id
             .map(|s| s.to_string())
@@ -40,7 +40,7 @@ impl ZyraSessionStore {
             return sess.clone();
         }
         let now = crate::resources::now_rfc3339();
-        let sess = ZyraSession {
+        let sess = AssistantSession {
             id: id.clone(),
             messages: Vec::new(),
             pending_actions: Vec::new(),
@@ -51,12 +51,12 @@ impl ZyraSessionStore {
         sess
     }
 
-    pub fn save(&self, session: ZyraSession) {
+    pub fn save(&self, session: AssistantSession) {
         let mut map = self.inner.lock().unwrap();
         map.insert(session.id.clone(), session);
     }
 
-    pub fn get(&self, id: &str) -> Option<ZyraSession> {
+    pub fn get(&self, id: &str) -> Option<AssistantSession> {
         self.inner.lock().unwrap().get(id).cloned()
     }
 }

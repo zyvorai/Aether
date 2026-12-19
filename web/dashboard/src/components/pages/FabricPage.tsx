@@ -35,11 +35,11 @@ function FabricPage() {
           </Link>
           {' · '}
           <Link
-            to={pathWithQuery(viewToPath('zyra'), { workload: workload.trim(), q: `Fabric analysis for ${workload.trim()}` })}
+            to={pathWithQuery(viewToPath('assistant'), { workload: workload.trim(), q: `Fabric analysis for ${workload.trim()}` })}
             className="text-primary hover:underline"
-            data-testid="fabric-context-zyra-link"
+            data-testid="fabric-context-assistant-link"
           >
-            Zyra →
+            AI →
           </Link>
         </WorkloadContextBanner>
       ) : null}
