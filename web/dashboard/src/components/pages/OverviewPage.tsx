@@ -28,6 +28,7 @@ import AttentionPanel from '../overview/AttentionPanel';
 import type { AttentionQueue } from '../../types/operator';
 import WelcomeCard from '../overview/WelcomeCard';
 import FleetShape from '../overview/FleetShape';
+import FleetHero from '../overview/FleetHero';
 import type { Tone } from '../layout/PageHero';
 import PageLoading from '../PageLoading';
 import PageLoadError from '../PageLoadError';
@@ -414,6 +415,8 @@ function OverviewPage({ username = '', onNavigate, sseConnected = false, refresh
 
       {!isEmptyPlatform || workloads.length > 0 ? (
         <>
+          <FleetHero workloads={sources.workloads} onRuntime={(runtime) => goFiltered('workloads', { q: runtime })} />
+
           <AttentionPanel sources={sources} checkedAt={loadedAt} refreshing={loading} onRefresh={() => void load()} />
 
           <div className="kpi-grid" data-testid="overview-apple-highlights">
