@@ -3,6 +3,7 @@
 
 import type { LucideIcon } from 'lucide-react';
 import {
+  Cloud,
   Plug,
   LayoutDashboard,
   Boxes,
@@ -107,6 +108,7 @@ export const DASHBOARD_VIEWS: DashboardViewMeta[] = [
   { view: 'policy', path: '/policy', label: 'Policy', breadcrumb: 'Policy', subtitle: 'Validate workloads against policy rules', group: 'intelligence', icon: ShieldCheck, paletteLabel: 'Policy' },
   { view: 'clusters', path: '/clusters', label: 'Clusters', breadcrumb: 'Clusters', subtitle: 'Browse and manage Kubernetes resources', group: 'operations', icon: Server, paletteLabel: 'Clusters' },
   { view: 'fleet', path: '/fleet', label: 'Fleet', breadcrumb: 'Fleet', subtitle: 'Multi-cluster inventory, Hubble, and PacketWolf links', group: 'operations', icon: Globe, paletteLabel: 'Fleet' },
+  { view: 'cloud', path: '/cloud', label: 'Cloud', breadcrumb: 'Cloud', subtitle: 'Providers, regions, zones and node pools, read from Kubernetes node metadata', group: 'operations', icon: Cloud, paletteLabel: 'Cloud' },
   { view: 'hosted', path: '/hosted', label: 'Hosted SaaS', breadcrumb: 'Hosted SaaS', subtitle: 'Tenants, API keys, metering, and Stripe billing', group: 'resources', icon: Building2, paletteLabel: 'Hosted' },
   { view: 'activity', path: '/activity', label: 'Activity', breadcrumb: 'Activity', subtitle: 'CPU, memory, restarts, and errors across the fleet', group: 'operations', icon: Activity, paletteLabel: 'Activity' },
   { view: 'helm', path: '/helm', label: 'Helm', breadcrumb: 'Helm', subtitle: 'Install curated charts with a guided wizard', group: 'operations', icon: Package, paletteLabel: 'Helm Store' },
