@@ -627,6 +627,7 @@ pub async fn cloud_inventory(only: Option<&str>) -> CloudInventory {
 
 // ---------------------------------------------------------------- demo fleet
 
+#[allow(clippy::too_many_arguments)]
 fn demo_node(
     name: &str,
     provider: Provider,
@@ -662,6 +663,7 @@ fn demo_node(
 
 /// Deterministic multi-provider fleet for demos and tests. Not read from any
 /// cluster; the API marks it `source: "demo"`.
+#[allow(clippy::type_complexity)]
 pub fn demo_inventory() -> CloudInventory {
     let mut clusters = Vec::new();
     let mut add = |name: &str,
