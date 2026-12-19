@@ -5,6 +5,16 @@ All notable changes to Aether will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Changed
+- **Top navigation replaces the sidebar.** Seven sections (Workspace, Deploy, Observe, Infrastructure, AI, Security, Platform) open full-width panels; phones get a section list. Pinned pages show at the top of each panel. The `[` shortcut and the sidebar width setting are gone.
+- **Shorter page names** (Status, Operations, Insights, Engine, Editor, Clusters, Fleet, Cost, Affinity, Drift, Health, Activity, Policy, Access, Audit).
+- **The Zyra name is removed.** The assistant is "AI" in the interface. **Breaking:** `/api/zyra/*` is now `/api/assistant/*` and the `/zyra` page is `/assistant`.
+
+### Added
+- **MCP server** at `POST /api/mcp` (Model Context Protocol, HTTP). Agents in Claude Code, Claude Desktop and editors can use Aether's 19 read-only tools. Tools that change a workload are not offered, and calls run with viewer permissions. New **AI → MCP** page shows connection snippets, the tools, and recent calls.
+
 ## [Unreleased]
 
 ### Changed

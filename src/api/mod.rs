@@ -1593,6 +1593,8 @@ pub async fn start_server(config: ApiConfig) -> anyhow::Result<()> {
             post(api_intelligence_remediation_execute),
         )
         .route("/api/assistant/chat", post(api_assistant_chat))
+        .route("/api/mcp", post(api_mcp))
+        .route("/api/mcp/status", get(api_mcp_status))
         .route(
             "/api/assistant/troubleshoot",
             post(api_assistant_troubleshoot),

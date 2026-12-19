@@ -53,6 +53,7 @@ import EventsPage from './components/pages/EventsPage';
 import AlertsPage from './components/pages/AlertsPage';
 import PlatformPage from './components/pages/PlatformPage';
 import SLAPage from './components/pages/SLAPage';
+import McpPage from './components/pages/McpPage';
 import DepsPage from './components/pages/DepsPage';
 import EnvsPage from './components/pages/EnvsPage';
 import SecretsPage from './components/pages/SecretsPage';
@@ -684,6 +685,8 @@ function AetherDashboard() {
         return <PlatformObservabilityPage refreshKey={refreshKey} />;
       case 'sla':
         return <SLAPage refreshKey={refreshKey} />;
+      case 'mcp':
+        return <McpPage refreshKey={refreshKey} />;
       case 'deps':
         return <DepsPage refreshKey={refreshKey} />;
       case 'envs':

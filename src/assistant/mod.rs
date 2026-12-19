@@ -7,6 +7,7 @@ pub mod agent;
 pub mod agents;
 pub mod diagnose;
 pub mod marketplace;
+pub mod mcp;
 pub mod memory;
 pub mod policy;
 pub mod prompts;

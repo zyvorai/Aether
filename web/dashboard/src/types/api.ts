@@ -777,6 +777,7 @@ export type AppView =
   | 'alerts'
   | 'platform'
   | 'sla'
+  | 'mcp'
   | 'deps'
   | 'envs'
   | 'secrets'

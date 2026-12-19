@@ -557,3 +557,45 @@ pub(crate) async fn api_intelligence_copilot_rbac_scopes() -> impl IntoResponse 
             .into_response(),
     )
 }
+
+/// MCP endpoint: one JSON-RPC message (or a batch) per POST.
+pub(crate) async fn api_mcp(
+    AxumState(app_state): AxumState<AppState>,
+    Json(body): Json<serde_json::Value>,
+) -> Response {
+    use crate::assistant::mcp;
+    let ctx = tool_context(
+        app_state.state.clone(),
+        app_state.state_path.clone(),
+        crate::rbac::Role::Viewer,
+    );
+    if let Some(batch) = body.as_array() {
+        let mut out = Vec::new();
+        for msg in batch {
+            if let Some(r) = mcp::handle(&ctx, msg).await {
+                out.push(r);
+            }
+        }
+        return if out.is_empty() {
+            StatusCode::ACCEPTED.into_response()
+        } else {
+            Json(out).into_response()
+        };
+    }
+    match mcp::handle(&ctx, &body).await {
+        Some(r) => Json(r).into_response(),
+        None => StatusCode::ACCEPTED.into_response(),
+    }
+}
+
+/// What the dashboard shows: how to connect, what is offered, what was called.
+pub(crate) async fn api_mcp_status() -> impl IntoResponse {
+    use crate::assistant::mcp;
+    ok_json(serde_json::json!({
+        "protocol": mcp::PROTOCOL_VERSION,
+        "transport": "http",
+        "path": "/api/mcp",
+        "tools": mcp::mcp_tools(),
+        "calls": mcp::recent_calls(),
+    }))
+}
