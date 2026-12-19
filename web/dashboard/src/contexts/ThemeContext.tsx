@@ -16,8 +16,8 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: 'system',
-  resolvedTheme: 'light',
+  theme: 'dark',
+  resolvedTheme: 'dark',
   setTheme: () => {},
   toggleDarkLight: () => {},
   accent: 'blue',
@@ -28,7 +28,8 @@ function parseStoredTheme(raw: string | null): AppTheme {
   if (raw === 'steel') return 'dark';
   if (raw === 'aurora') return 'light';
   if (raw === 'light' || raw === 'dark' || raw === 'system') return raw;
-  return 'system';
+  // Nothing stored yet: dark is the default. "system" stays available as a choice.
+  return 'dark';
 }
 
 function getSystemPrefersDark(): boolean {

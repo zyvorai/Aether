@@ -10,16 +10,15 @@ import {
   Eye,
   EyeOff,
   KeyRound,
-  Layers,
   Loader2,
   LockKeyhole,
   LogIn,
   Radio,
   Server,
-  ShieldCheck,
   User,
 } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
+import LoginPreview from './LoginPreview';
 import { AetherIcon, AetherWordmark } from './brand';
 import {
   apiFetchAuthProviders,
@@ -185,9 +184,10 @@ export default function LoginGate({ onAuthenticated, notice }: LoginGateProps) {
       <div className="fixed right-4 top-4 z-20"><ThemeToggle /></div>
 
       <section className="login-chapter login-hero text-center" aria-label="Aether">
+        <div className="login-aurora" aria-hidden />
         <div className="relative z-10 flex flex-col items-center">
           <div className="flex flex-col items-center">
-            <AetherIcon size={76} className="mb-5 hidden drop-shadow-xl lg:block" />
+            <AetherIcon size={76} className="login-hero-extra mb-5 hidden drop-shadow-xl lg:block" />
             <AetherWordmark height={32} title="Aether" className="text-foreground" />
             <div className="mt-2 text-[11px] uppercase tracking-[0.14em] text-muted">Universal runtime control plane</div>
           </div>
@@ -202,7 +202,7 @@ export default function LoginGate({ onAuthenticated, notice }: LoginGateProps) {
             </span>
           ) : null}
 
-          <div className="login-fade-in glass-fill mt-9 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs text-muted">
+          <div className="login-fade-in login-hero-extra glass-fill mt-9 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs text-muted">
             <Radio className="h-3.5 w-3.5 text-primary" aria-hidden />
             One control plane. Every runtime.
           </div>
@@ -216,21 +216,11 @@ export default function LoginGate({ onAuthenticated, notice }: LoginGateProps) {
             policy, and real-time intelligence.
           </p>
 
-          <div className="login-fade-in login-fade-in-d3 mt-9 grid w-full max-w-xl gap-3 sm:grid-cols-3">
-            {[
-              { icon: Layers, title: 'One specification', text: 'Portable workload intent', tone: 'sky' as const },
-              { icon: ShieldCheck, title: 'Policy built in', text: 'RBAC and audit trails', tone: 'violet' as const },
-              { icon: Boxes, title: 'Runtime aware', text: 'Smart placement decisions', tone: 'teal' as const },
-            ].map(({ icon: Icon, title, text, tone }) => (
-              <div key={title} data-tone={tone} className="glass-fill rounded-xl p-4 text-left" >
-                <Icon className="h-4 w-4" style={{ color: 'var(--tone-color)' }} aria-hidden />
-                <div className="mt-3 text-sm font-medium text-foreground">{title}</div>
-                <div className="mt-1 text-xs leading-relaxed text-muted">{text}</div>
-              </div>
-            ))}
+          <div className="login-fade-in login-fade-in-d3 mt-10 w-full max-w-xl">
+            <LoginPreview />
           </div>
 
-          <div className="login-fade-in login-fade-in-d4 mt-8 hero-swatch-row justify-center">
+          <div className="login-fade-in login-fade-in-d4 login-hero-extra mt-8 hero-swatch-row justify-center">
             {[
               { icon: Container, label: 'Podman', tone: 'sky' as const },
               { icon: Server, label: 'Kubernetes', tone: 'violet' as const },
@@ -243,7 +233,7 @@ export default function LoginGate({ onAuthenticated, notice }: LoginGateProps) {
             ))}
           </div>
 
-          <a href="#login-sign-in-chapter" className="login-scroll-cue mt-14">
+          <a href="#login-sign-in-chapter" className="login-scroll-cue login-hero-extra mt-10">
             Continue to sign in
             <ChevronDown className="h-4 w-4" aria-hidden />
           </a>
@@ -252,7 +242,7 @@ export default function LoginGate({ onAuthenticated, notice }: LoginGateProps) {
             href={ZYVOR_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-2 text-xs font-medium text-muted transition-colors hover:text-foreground"
+            className="login-hero-extra mt-8 inline-flex items-center gap-2 text-xs font-medium text-muted transition-colors hover:text-foreground"
           >
             <img src="/zyvor-logo.svg" alt="" width={16} height={16} className="rounded-[4px]" />
             Built by ZyvorAI Labs
