@@ -951,3 +951,86 @@
 /* Compact pill buttons keep a compact height. */
 .btn-primary:is(.text-xs, .\!text-xs),
 .btn-secondary:is(.text-xs, .\!text-xs) { min-height: 32px; }
+
+/* Overview: fleet ring + per-runtime heatmap. */
+@layer components {
+  .fleet-hero {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.75rem 2.25rem;
+    align-items: center;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--radius-card);
+    background:
+      radial-gradient(60% 90% at 0% 0%, var(--wash-a), transparent 70%),
+      radial-gradient(50% 80% at 100% 100%, var(--wash-b), transparent 70%),
+      var(--surface-elevated);
+    box-shadow: 0 0 0 1px var(--card-edge), var(--shadow-card);
+    animation: fade-up 0.6s var(--ease-out) both;
+  }
+  .fleet-hero-ring { position: relative; width: 148px; height: 148px; }
+  .fleet-hero-ring-track { fill: none; stroke: var(--track); stroke-width: 10; }
+  .fleet-hero-ring-value {
+    fill: none;
+    stroke: var(--success);
+    stroke-width: 10;
+    stroke-linecap: round;
+    animation: fleet-ring-in 1.2s var(--ease-out) both 0.15s;
+  }
+  .fleet-hero[data-verdict='attention'] .fleet-hero-ring-value { stroke: var(--warning); }
+  .fleet-hero[data-verdict='critical'] .fleet-hero-ring-value { stroke: var(--danger); }
+  @keyframes fleet-ring-in { from { stroke-dasharray: 0 400; } }
+  .fleet-hero-ring-label { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+  .fleet-hero-ring-label strong { font-size: 2.1rem; font-weight: 600; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .fleet-hero-ring-label span { margin-top: 0.3rem; font-size: 0.75rem; color: var(--muted-foreground); }
+  .fleet-hero-eyebrow { margin: 0; font-size: 0.72rem; font-weight: 600; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--primary); }
+  .fleet-hero-title { margin: 0.35rem 0 0; font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 600; letter-spacing: var(--tracking-hero); line-height: 1.1; }
+  .fleet-hero-sub { margin: 0.5rem 0 0; font-size: 0.9rem; color: var(--muted-foreground); }
+
+  .fleet-heat { display: grid; gap: 0.9rem; margin-top: 1.25rem; }
+  .fleet-heat-group { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.75rem; align-items: start; }
+  .fleet-heat-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 0.8rem;
+    color: var(--foreground);
+    text-align: left;
+    cursor: pointer;
+  }
+  .fleet-heat-label:disabled { cursor: default; }
+  .fleet-heat-label:hover:not(:disabled) { color: var(--primary); }
+  .fleet-heat-label i { width: 8px; height: 8px; border-radius: 50%; background: var(--tone-color, var(--primary)); }
+  .fleet-heat-label span { color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+  .fleet-heat-tiles { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+  .fleet-heat-tile {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--cond, var(--track));
+    animation: fleet-tile-in 0.45s var(--ease-out) both;
+  }
+  .fleet-heat-tile:nth-child(n+2) { animation-delay: 0.02s; }
+  .fleet-heat-tile:nth-child(n+8) { animation-delay: 0.06s; }
+  .fleet-heat-tile:nth-child(n+20) { animation-delay: 0.1s; }
+  @keyframes fleet-tile-in { from { opacity: 0; transform: scale(0.6); } }
+  [data-condition='running'] { --cond: color-mix(in srgb, var(--success) 78%, transparent); }
+  [data-condition='degraded'] { --cond: var(--warning); }
+  [data-condition='failing'] { --cond: var(--danger); }
+  [data-condition='stopped'] { --cond: var(--border-strong); }
+  [data-condition='unknown'] { --cond: color-mix(in srgb, var(--subtle) 55%, transparent); }
+  .fleet-heat-legend { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-size: 0.75rem; color: var(--muted-foreground); }
+  .fleet-heat-legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .fleet-heat-legend i { width: 10px; height: 10px; border-radius: 3px; background: var(--cond); }
+
+  @media (max-width: 720px) {
+    .fleet-hero { grid-template-columns: 1fr; justify-items: start; }
+    .fleet-heat-group { grid-template-columns: 1fr; gap: 0.4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fleet-hero, .fleet-hero-ring-value, .fleet-heat-tile { animation: none; }
+  }
+}
