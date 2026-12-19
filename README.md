@@ -30,6 +30,29 @@
 
 <sub>The status board in wall mode. The real dashboard, showing sample data.</sub>
 
+<br>
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/marketing/overview-dark.webp">
+  <img src="docs/assets/marketing/overview-light.webp" width="100%" alt="Aether Overview: a health ring showing 83 percent of 24 workloads running, a tile per workload grouped by Kubernetes, Podman and KubeVirt with the failing and degraded ones first, and a list of things needing attention.">
+</picture>
+<br><sub>Overview: fleet health and a tile per workload, by runtime (sample data)</sub>
+</td>
+<td width="50%" valign="top">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/marketing/events-dark.webp">
+  <img src="docs/assets/marketing/events-light.webp" width="100%" alt="Aether Events: a summary strip with warning, info and category counts beside a chart of events over time, above the event list.">
+</picture>
+<br><sub>Events with a summary strip and a chart over time (sample data)</sub>
+</td>
+</tr>
+</table>
+
+<sub>Dark is the default theme; light and system are in the theme menu.</sub>
+
 <br><br>
 
 <sub>A <a href="https://zyvor.dev"><img src="docs/assets/readme/zyvor-logo.png" alt="" width="14" height="14" align="top"> Zyvor</a> product</sub>

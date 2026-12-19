@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **Dashboard redesign.** Dark is now the default theme for new visitors (light and system stay in the theme menu; an existing choice is kept). The sign-in page has an aurora backdrop and a console preview. The Overview opens with a fleet health ring and a tile per workload grouped by runtime, problems first. Events, Backups and Audit show a summary strip with a compact chart.
+
 ### Fixed
 - Podman and Docker ran `<name>:latest` instead of the image just built, so a spec with a remote registry or a `build.tag` could start a different image. `run` now uses `<registry>/<name>:<tag>`; `update`, `diff` and `drift` use the same reference.
 - Every failed command printed a second, empty `Error:` line, and `--quiet` hid the real message.
