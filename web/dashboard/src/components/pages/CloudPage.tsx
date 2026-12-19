@@ -27,6 +27,7 @@ import {
   byRegion,
   instanceMix,
   pct,
+  plural,
   placementInsights,
   providerName,
   regionMatrix,
@@ -114,7 +115,7 @@ function Overview({ inv }: { inv: CloudInventory }) {
               label: providerName(p.provider),
               provider: p.provider,
               value: p.nodes,
-              text: `${p.nodes} nodes · ${fmt(p.cpu)} vCPU · ${fmt(p.memGib)} GiB · ${p.gpu} GPU · ${p.clusters} clusters`,
+              text: `${p.nodes} ${plural(p.nodes, 'node')} · ${fmt(p.cpu)} vCPU · ${fmt(p.memGib)} GiB · ${p.gpu} GPU · ${p.clusters} ${plural(p.clusters, 'cluster')}`,
             }))}
           />
         </CardBody>
@@ -133,7 +134,7 @@ function Overview({ inv }: { inv: CloudInventory }) {
               label: `${r.region}`,
               provider: r.provider,
               value: r.nodes,
-              text: `${providerName(r.provider)} · ${r.nodes} nodes · ${fmt(r.cpu)} vCPU · ${fmt(r.memGib)} GiB · ${r.gpu} GPU`,
+              text: `${providerName(r.provider)} · ${r.nodes} ${plural(r.nodes, 'node')} · ${fmt(r.cpu)} vCPU · ${fmt(r.memGib)} GiB · ${r.gpu} GPU`,
             }))}
           />
           <RegionHeat matrix={regionMatrix(inv)} testId="cloud-region-heat" />
@@ -156,7 +157,7 @@ function ClusterView({ inv, cluster, onPick }: { inv: CloudInventory; cluster: s
     <div className="space-y-6" data-testid="cloud-cluster">
       <div className="flex flex-wrap items-center gap-3">
         <label className="text-sm text-muted" htmlFor="cloud-cluster-select">Cluster</label>
-        <select id="cloud-cluster-select" className="input max-w-full" value={c.cluster} onChange={(e) => onPick(e.target.value)}>
+        <select id="cloud-cluster-select" className="cloud-select" value={c.cluster} onChange={(e) => onPick(e.target.value)}>
           {readable.map((x) => (
             <option key={x.cluster} value={x.cluster}>{x.cluster}</option>
           ))}
@@ -183,7 +184,7 @@ function ClusterView({ inv, cluster, onPick }: { inv: CloudInventory; cluster: s
                 <MetricBars
                   label="Nodes and pods per zone"
                   testId="cloud-zone-nodes"
-                  rows={zones.map((z) => ({ key: z.zone, label: z.zone, value: z.nodes, text: `${z.nodes} nodes · ${fmt(z.cpu)} vCPU · ${z.pods} pods`, tone: 'var(--tone-teal)' }))}
+                  rows={zones.map((z) => ({ key: z.zone, label: z.zone, value: z.nodes, text: `${z.nodes} ${plural(z.nodes, 'node')} · ${fmt(z.cpu)} vCPU · ${z.pods} ${plural(z.pods, 'pod')}`, tone: 'var(--tone-teal)' }))}
                 />
               </CardBody>
             </Card>
@@ -193,7 +194,7 @@ function ClusterView({ inv, cluster, onPick }: { inv: CloudInventory; cluster: s
                 <p className="text-sm text-muted">From node.kubernetes.io/instance-type.</p>
               </CardHeader>
               <CardBody>
-                <MetricBars label="Nodes per instance type" testId="cloud-instances" rows={instances.map((i) => ({ key: i.key, label: i.key, value: i.count, text: `${i.count} nodes`, tone: 'var(--tone-violet)' }))} />
+                <MetricBars label="Nodes per instance type" testId="cloud-instances" rows={instances.map((i) => ({ key: i.key, label: i.key, value: i.count, text: `${i.count} ${plural(i.count, 'node')}`, tone: 'var(--tone-violet)' }))} />
               </CardBody>
             </Card>
           </div>
@@ -283,7 +284,7 @@ function ClusterView({ inv, cluster, onPick }: { inv: CloudInventory; cluster: s
                 <MetricBars
                   label="Volumes per provisioner"
                   testId="cloud-storage"
-                  rows={c.storage.map((s) => ({ key: s.provisioner, label: s.provisioner, value: s.volumes, text: `${s.volumes} volumes · ${fmt(s.capacity_gib)} GiB · ${s.storage_classes} classes`, tone: 'var(--tone-emerald)' }))}
+                  rows={c.storage.map((s) => ({ key: s.provisioner, label: s.provisioner, value: s.volumes, text: `${s.volumes} ${plural(s.volumes, 'volume')} · ${fmt(s.capacity_gib)} GiB · ${s.storage_classes} ${plural(s.storage_classes, 'class', 'classes')}`, tone: 'var(--tone-emerald)' }))}
                 />
               )}
             </CardBody>
@@ -347,7 +348,7 @@ function CloudPage({ refreshKey }: { refreshKey?: number }) {
   const readable = inv.clusters.filter((c) => c.reachable && c.nodes.length > 0);
   const insightCount = placementInsights(inv).length;
   return (
-    <div className="space-y-6" data-testid="cloud-page">
+    <div className="cloud-root space-y-6" data-testid="cloud-page">
       <p className="flex flex-wrap items-center gap-2 text-sm text-muted" data-testid="cloud-source">
         <span className="cloud-source">{inv.source === 'demo' ? 'Demo data' : 'From Kubernetes node metadata'}</span>
         <span>{inv.source === 'demo' ? 'A synthetic multi-provider fleet, not read from any cluster.' : SOURCE_LABEL}</span>

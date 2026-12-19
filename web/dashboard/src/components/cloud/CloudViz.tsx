@@ -103,7 +103,7 @@ export function MetricBars({ rows, label, testId }: { rows: MetricRow[]; label: 
 export function RegionHeat({ matrix, testId }: { matrix: HeatMatrix; testId?: string }) {
   if (matrix.regions.length === 0) return <p className="viz-empty">No nodes to map yet.</p>;
   return (
-    <div className="viz-heat-wrap" data-testid={testId}>
+    <div className="viz-heat-wrap cloud-heat-host" data-testid={testId}>
       <table className="viz-heat cloud-heat">
         <caption className="sr-only">Nodes by region and provider</caption>
         <thead>

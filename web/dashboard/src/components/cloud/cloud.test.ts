@@ -112,3 +112,10 @@ describe('components', () => {
     expect(html(createElement(RegionHeat, { matrix: regionMatrix(inv([])) }))).toContain('No nodes to map yet.');
   });
 });
+
+import { plural } from '../../utils/cloud';
+describe('plural', () => {
+  it('uses the singular for exactly one', () => {
+    expect([plural(1, 'node'), plural(0, 'node'), plural(2, 'class', 'classes')]).toEqual(['node', 'nodes', 'classes']);
+  });
+});
