@@ -5,20 +5,16 @@ All notable changes to Aether will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## [Unreleased]
 
 ### Changed
 - **Top navigation replaces the sidebar.** Seven sections (Workspace, Deploy, Observe, Infrastructure, AI, Security, Platform) open full-width panels; phones get a section list. Pinned pages show at the top of each panel. The `[` shortcut and the sidebar width setting are gone.
 - **Shorter page names** (Status, Operations, Insights, Engine, Editor, Clusters, Fleet, Cost, Affinity, Drift, Health, Activity, Policy, Access, Audit).
 - **The Zyra name is removed.** The assistant is "AI" in the interface. **Breaking:** `/api/zyra/*` is now `/api/assistant/*` and the `/zyra` page is `/assistant`.
+- **Dashboard redesign.** Dark is now the default theme for new visitors (light and system stay in the theme menu; an existing choice is kept). The sign-in page has an aurora backdrop and a console preview. The Overview opens with a fleet health ring and a tile per workload grouped by runtime, problems first. Events, Backups and Audit show a summary strip with a compact chart.
 
 ### Added
 - **MCP server** at `POST /api/mcp` (Model Context Protocol, HTTP). Agents in Claude Code, Claude Desktop and editors can use Aether's 19 read-only tools, which run with viewer permissions. Tools that change something (`restart_workload`, `deploy_spec`, `create_ticket`, `create_pull_request`) only create a **proposal**: nothing runs until an operator approves it on the new **AI → MCP** page, and each propose, approve and reject is written to the audit log. Agents check the outcome with `get_proposal`. `exec_command` is never offered. The page also shows connection snippets, the tools, and recent calls.
-
-## [Unreleased]
-
-### Changed
-- **Dashboard redesign.** Dark is now the default theme for new visitors (light and system stay in the theme menu; an existing choice is kept). The sign-in page has an aurora backdrop and a console preview. The Overview opens with a fleet health ring and a tile per workload grouped by runtime, problems first. Events, Backups and Audit show a summary strip with a compact chart.
 
 ### Fixed
 - Podman and Docker ran `<name>:latest` instead of the image just built, so a spec with a remote registry or a `build.tag` could start a different image. `run` now uses `<registry>/<name>:<tag>`; `update`, `diff` and `drift` use the same reference.

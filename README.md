@@ -37,14 +37,14 @@
 <td width="50%" valign="top">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/marketing/overview-dark.webp">
-  <img src="docs/assets/marketing/overview-light.webp" width="100%" alt="Aether Overview: a health ring showing 83 percent of 24 workloads running, a tile per workload grouped by Kubernetes, Podman and KubeVirt with the failing and degraded ones first, and a list of things needing attention.">
+  <img src="docs/assets/marketing/overview-light.webp" width="100%" alt="Aether Overview: the top navigation, a health ring showing 87 percent of 23 workloads running, a tile per workload grouped by Kubernetes, Podman and KubeVirt, and a list of things needing attention.">
 </picture>
 <br><sub>Overview: fleet health and a tile per workload, by runtime (sample data)</sub>
 </td>
 <td width="50%" valign="top">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/marketing/events-dark.webp">
-  <img src="docs/assets/marketing/events-light.webp" width="100%" alt="Aether Events: a summary strip with warning, info and category counts beside a chart of events over time, above the event list.">
+  <img src="docs/assets/marketing/events-light.webp" width="100%" alt="Aether Events under the top navigation: a summary strip with warning, info and category counts beside a chart of events over time, above the event list.">
 </picture>
 <br><sub>Events with a summary strip and a chart over time (sample data)</sub>
 </td>
