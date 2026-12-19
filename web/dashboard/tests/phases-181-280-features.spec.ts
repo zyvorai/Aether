@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
-import { openFromSidebar } from './helpers/nav';
+import { openFromNav } from './helpers/nav';
 import { mockPopulatedOverview } from './helpers/overview';
 import { ensureAuthenticated } from './helpers/auth';
 
@@ -55,7 +55,7 @@ test.describe('Phases 181–280 features', () => {
   test('phase 182: overview health monitor quick link', async ({ page }) => {
     await mockPopulatedOverview(page);
     await page.goto('/');
-    await openFromSidebar(page, 'Health Monitor');
+    await openFromNav(page, 'Health');
     await expect(page).toHaveURL(/\/health-monitor/, { timeout: 10_000 });
   });
 
@@ -194,7 +194,7 @@ test.describe('Phases 181–280 features', () => {
   test('phase 196: overview policy check quick link', async ({ page }) => {
     await mockPopulatedOverview(page);
     await page.goto('/');
-    await openFromSidebar(page, 'Policy Check');
+    await openFromNav(page, 'Policy');
     await expect(page).toHaveURL(/\/policy/, { timeout: 10_000 });
   });
 

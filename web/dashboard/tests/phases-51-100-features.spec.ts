@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
-import { openFromSidebar } from './helpers/nav';
+import { openFromNav } from './helpers/nav';
 import { mockPopulatedOverview } from './helpers/overview';
 import { ensureAuthenticated } from './helpers/auth';
 
@@ -141,7 +141,7 @@ test.describe('Phases 51–100 features', () => {
   test('phase 57: overview scheduler quick link', async ({ page }) => {
     await mockPopulatedOverview(page);
     await page.goto('/');
-    await openFromSidebar(page, 'Scheduler');
+    await openFromNav(page, 'Scheduler');
     await expect(page).toHaveURL(/\/scheduler/, { timeout: 10_000 });
   });
 
