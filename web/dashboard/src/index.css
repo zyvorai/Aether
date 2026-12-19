@@ -1034,3 +1034,44 @@
     .fleet-hero, .fleet-hero-ring-value, .fleet-heat-tile { animation: none; }
   }
 }
+
+/* Summary strips above list pages. */
+@layer components {
+  .stat-strip {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem 2rem;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-card);
+    background: var(--surface-elevated);
+    box-shadow: 0 0 0 1px var(--card-edge), var(--shadow-card);
+    animation: fade-up 0.5s var(--ease-out) both;
+  }
+  .stat-strip-stats { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 0; }
+  .stat-strip-stats > div { display: flex; flex-direction: column-reverse; }
+  .stat-strip-stats dd { margin: 0; font-size: 1.6rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stat-strip-stats dt { font-size: 0.72rem; color: var(--muted-foreground); }
+  .stat-strip-stats [data-tone='danger'] dd { color: var(--danger); }
+  .stat-strip-stats [data-tone='warning'] dd { color: var(--warning); }
+  .stat-strip-stats [data-tone='success'] dd { color: var(--success); }
+  .stat-strip-chart { min-width: 0; }
+  .bucket-bars { margin: 0; }
+  .bucket-bars-cols { display: flex; align-items: flex-end; gap: 3px; height: 44px; }
+  .bucket-bars-cols i { flex: 1; min-width: 4px; border-radius: 3px 3px 1px 1px; background: var(--track); transform-origin: bottom; animation: bucket-in 0.6s var(--ease-out) both; }
+  @keyframes bucket-in { from { transform: scaleY(0); } }
+  .bucket-bars figcaption { margin-top: 0.35rem; font-size: 0.7rem; color: var(--muted-foreground); }
+  .bar-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  .bar-list li { display: grid; grid-template-columns: 7rem 1fr 2rem; gap: 0.6rem; align-items: center; font-size: 0.75rem; }
+  .bar-list li > span:first-child { color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-list li > span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .bar-list-track { height: 6px; border-radius: 999px; background: var(--track); overflow: hidden; }
+  .bar-list-track i { display: block; height: 100%; border-radius: inherit; }
+  @media (max-width: 720px) {
+    .stat-strip { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stat-strip, .bucket-bars-cols i { animation: none; }
+  }
+}
