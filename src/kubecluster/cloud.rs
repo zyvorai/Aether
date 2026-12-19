@@ -1155,7 +1155,6 @@ mod tests {
                 capacity: Some(cap),
                 ..Default::default()
             }),
-            ..Default::default()
         }
     }
 
@@ -1231,7 +1230,6 @@ mod tests {
                 phase: Some("Running".into()),
                 ..Default::default()
             }),
-            ..Default::default()
         }
     }
 

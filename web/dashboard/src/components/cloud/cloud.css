@@ -34,3 +34,10 @@
 .cloud-table th { color: var(--muted-foreground); font-weight: 600; }
 .cloud-table td[data-flag] { color: var(--warning); font-weight: 600; }
 @media (prefers-reduced-motion: no-preference) { .cloud-stack-bar i, .cloud-rows-track i { transition: flex-grow 200ms ease, width 200ms ease; } }
+
+.cloud-root, .cloud-root div { min-width: 0; }
+.cloud-select { max-width: 100%; min-height: 36px; padding: 0.25rem 2rem 0.25rem 0.75rem; font: inherit; font-size: 0.875rem; color: var(--foreground); background-color: var(--surface-elevated); border: 1px solid var(--border-strong); border-radius: var(--radius-pill); }
+.cloud-select:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.cloud-heat-host { margin-top: 1rem; }
+.cloud-heat-host { position: relative; }
+.cloud-table-wrap { position: relative; }
