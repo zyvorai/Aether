@@ -221,6 +221,15 @@ Migration strategies are `immediate`, `blue-green` (default), `rolling` and `can
 - Some "apply" actions behind the intelligence panels are not implemented; they are reported as skipped.
 - Runtime scores are rule-based estimates from the spec, not benchmarks.
 
+## Works with
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/integrations-dark.svg">
+  <img src="docs/assets/readme/integrations-light.svg" width="100%" alt="Works with: Kubernetes, KubeVirt, Podman, Docker, Helm, GitHub, GitLab, Prometheus, Grafana, OpenTelemetry, Cilium, Amazon EKS, Google GKE, Azure AKS, Slack, Microsoft Teams, PagerDuty and the Model Context Protocol.">
+</picture>
+
+Each of these has code or a documented path in this repository: the runtimes in the table above, [cloud Kubernetes via kubeconfig](docs/integrations/CLOUD-MATRIX.md), [CI snippets for GitHub and GitLab](docs/guides/spec-tools.md), Prometheus queries and the Grafana dashboard, OpenTelemetry trace export, Slack, Teams and PagerDuty alert channels, and the MCP server at `/api/mcp`. The cloud entries mean a managed Kubernetes cluster reached through its kubeconfig. Aether has no connector that calls a cloud provider's own API. Product names and logos belong to their owners; shown to indicate compatibility, no endorsement implied.
+
 ## Documentation
 
 | Want… | Go here |
