@@ -4,9 +4,12 @@
 import { test, expect } from './fixtures';
 
 test.describe('Cluster browser UI', () => {
-  test('clusters route loads cluster browser or empty state', async ({ page }) => {
+  test('clusters is a summary hub that leads to the cluster browser', async ({ page }) => {
     await page.goto('/clusters');
-    const heading = page.getByRole('heading', { name: /cluster browser|no kubernetes contexts/i }).first();
+    await expect(page.getByRole('heading', { name: 'Clusters', level: 1 })).toBeVisible({ timeout: 15_000 });
+    await page.getByRole('navigation', { name: 'Clusters sections' }).getByRole('link', { name: 'Browse' }).click();
+    await expect(page).toHaveURL(/\/clusters\/browse/);
+    const heading = page.getByRole('heading', { name: /browse|no kubernetes contexts|cluster browser unavailable/i }).first();
     await expect(heading).toBeVisible({ timeout: 15_000 });
   });
 

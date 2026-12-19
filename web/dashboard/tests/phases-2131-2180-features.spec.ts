@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect, type Page } from './fixtures';
-import { openFromSidebar } from './helpers/nav';
+import { openFromNav } from './helpers/nav';
 import { ensureAuthenticated } from './helpers/auth';
 
 async function followTestLink(page: Page, testId: string, urlPattern: RegExp) {
@@ -37,7 +37,7 @@ test.describe('Phases 2131–2180 features', () => {
 
   test('phase 2141: settings platform link', async ({ page }) => {
     await page.goto('/settings');
-    await openFromSidebar(page, 'Platform');
+    await openFromNav(page, 'Platform');
     await expect(page).toHaveURL(/\/platform/, { timeout: 10_000 });
   });
 

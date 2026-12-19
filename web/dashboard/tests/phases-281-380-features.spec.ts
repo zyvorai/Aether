@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
-import { openFromSidebar } from './helpers/nav';
+import { openFromNav } from './helpers/nav';
 import { mockPopulatedOverview } from './helpers/overview';
 import { ensureAuthenticated } from './helpers/auth';
 
@@ -55,14 +55,14 @@ test.describe('Phases 281–380 features', () => {
   test('phase 283: overview templates quick link', async ({ page }) => {
     await mockPopulatedOverview(page);
     await page.goto('/');
-    await openFromSidebar(page, 'Templates');
+    await openFromNav(page, 'Templates');
     await expect(page).toHaveURL(/\/templates/, { timeout: 10_000 });
   });
 
   test('phase 284: overview cluster browser quick link', async ({ page }) => {
     await mockPopulatedOverview(page);
     await page.goto('/');
-    await openFromSidebar(page, 'Cluster Browser');
+    await openFromNav(page, 'Clusters');
     await expect(page).toHaveURL(/\/clusters/, { timeout: 10_000 });
   });
 
@@ -310,7 +310,7 @@ test.describe('Phases 281–380 features', () => {
   test('phase 298: overview access control quick link', async ({ page }) => {
     await mockPopulatedOverview(page);
     await page.goto('/');
-    await openFromSidebar(page, 'Access Control');
+    await openFromNav(page, 'Access');
     await expect(page).toHaveURL(/\/rbac/, { timeout: 10_000 });
   });
 });

@@ -45,9 +45,10 @@ test.describe('Console UX', () => {
     await mock(page, '/orchestrator/summary', { healthy: 2, degraded: 0, unhealthy: 1, unknown: 0, circuits_open: 0 });
   });
 
-  test('sidebar finds a nested page and opens it with Enter', async ({ page }) => {
+  test('the command palette finds a nested page and opens it with Enter', async ({ page }) => {
     await page.goto('/');
-    const filter = page.getByRole('searchbox', { name: 'Filter navigation' }).first();
+    await page.getByRole('button', { name: 'Search pages, workloads and actions' }).click();
+    const filter = page.getByRole('textbox', { name: 'Search pages, workloads, and actions' });
     await filter.fill('sbom');
     await filter.press('Enter');
     await expect(page).toHaveURL(/\/security\/sbom/);
@@ -55,23 +56,21 @@ test.describe('Console UX', () => {
     await expect(page.getByTestId('section-tabs').first().getByRole('link', { name: 'SBOM & images' })).toHaveAttribute('aria-current', 'page');
   });
 
-  test('pinning a page keeps it at the top across reloads', async ({ page }) => {
+  test('pinning a page lists it in the top navigation panels across reloads', async ({ page }) => {
     await page.goto('/audit');
     await page.getByRole('button', { name: 'Pin this page' }).click();
     await page.reload();
     await expect(page.getByRole('button', { name: 'Unpin this page' })).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByText('Pinned', { exact: true })).toBeVisible();
+    await page.getByRole('list', { name: 'Sections' }).getByRole('button', { name: 'Workspace' }).click();
+    await expect(page.getByRole('list', { name: 'Pinned pages' }).getByRole('link', { name: 'Audit' })).toBeVisible();
+    await page.keyboard.press('Escape');
     await page.locator('#main-content').focus();
     await page.keyboard.press('p');
     await expect(page.getByRole('button', { name: 'Pin this page' })).toBeVisible();
   });
 
-  test('bracket collapses the sidebar and density applies to the document', async ({ page }) => {
+  test('density applies to the document', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('button', { name: 'Collapse navigation' })).toBeVisible();
-    await page.locator('#main-content').focus();
-    await page.keyboard.press('[');
-    await expect(page.getByRole('button', { name: 'Expand navigation' })).toBeVisible();
     await page.getByTestId('theme-toggle').click();
     await page.getByRole('menuitemradio', { name: 'Compact' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-density', 'compact');

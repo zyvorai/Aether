@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
-import { openFromSidebar } from './helpers/nav';
+import { openFromNav } from './helpers/nav';
 import { mockPopulatedOverview } from './helpers/overview';
 import { ensureAuthenticated } from './helpers/auth';
 
@@ -188,9 +188,9 @@ test.describe('Phases 37–50 features', () => {
   test('phase 43: overview quick links include drift and fleet', async ({ page }) => {
     await mockPopulatedOverview(page);
     await page.goto('/');
-    await openFromSidebar(page, 'Drift Detection');
+    await openFromNav(page, 'Drift');
     await expect(page).toHaveURL(/\/drift/, { timeout: 10_000 });
-    await openFromSidebar(page, 'Fleet Overview');
+    await openFromNav(page, 'Fleet');
     await expect(page).toHaveURL(/\/fleet/, { timeout: 10_000 });
   });
 

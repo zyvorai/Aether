@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
-import { openFromSidebar } from './helpers/nav';
+import { openFromNav } from './helpers/nav';
 import { mockPopulatedOverview } from './helpers/overview';
 import { ensureAuthenticated } from './helpers/auth';
 
@@ -43,7 +43,7 @@ test.describe('Phases 101–150 features', () => {
   test('phase 103: overview AI engine quick link', async ({ page }) => {
     await mockPopulatedOverview(page);
     await page.goto('/');
-    await openFromSidebar(page, 'AI Engine');
+    await openFromNav(page, 'Engine');
     await expect(page).toHaveURL(/\/ai/, { timeout: 10_000 });
   });
 

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
-import { openFromSidebar } from './helpers/nav';
+import { openFromNav } from './helpers/nav';
 import { mockPopulatedOverview } from './helpers/overview';
 import { ensureAuthenticated } from './helpers/auth';
 
@@ -133,7 +133,7 @@ test.describe('Phases 581–680 features', () => {
   test('phase 591: overview openapi quick link', async ({ page }) => {
     await mockPopulatedOverview(page);
     await page.goto('/');
-    await openFromSidebar(page, 'API Explorer');
+    await openFromNav(page, 'API Explorer');
     await expect(page).toHaveURL(/\/openapi/, { timeout: 10_000 });
   });
 
@@ -204,7 +204,7 @@ test.describe('Phases 581–680 features', () => {
   test('phase 596: overview sla quick link', async ({ page }) => {
     await mockPopulatedOverview(page);
     await page.goto('/');
-    await openFromSidebar(page, 'SLA Compliance');
+    await openFromNav(page, 'SLA Compliance');
     await expect(page).toHaveURL(/\/sla/, { timeout: 10_000 });
   });
 

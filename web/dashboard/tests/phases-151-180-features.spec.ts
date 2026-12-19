@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { test, expect } from './fixtures';
-import { openFromSidebar } from './helpers/nav';
+import { openFromNav } from './helpers/nav';
 import { mockPopulatedOverview } from './helpers/overview';
 import { ensureAuthenticated } from './helpers/auth';
 
@@ -27,7 +27,7 @@ test.describe('Phases 151–180 features', () => {
   test('phase 152: overview cost estimation quick link', async ({ page }) => {
     await mockPopulatedOverview(page);
     await page.goto('/');
-    await openFromSidebar(page, 'Cost Estimation');
+    await openFromNav(page, 'Cost');
     await expect(page).toHaveURL(/\/cost/, { timeout: 10_000 });
   });
 
