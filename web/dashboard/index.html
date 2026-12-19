@@ -9,24 +9,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Aether — Universal Runtime Control Plane</title>
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f5f5f7" />
+    <meta name="theme-color" content="#000000" />
     <style>
       /* First-paint colours only. No global resets here: unlayered rules would override Tailwind's layered utilities. */
-      html { background: #f5f5f7; color-scheme: light; }
-      html[data-theme='dark'] { background: #000000; color-scheme: dark; }
+      html { background: #000000; color-scheme: dark; }
+      html[data-theme='light'] { background: #f5f5f7; color-scheme: light; }
     </style>
     <script>
       (function () {
         var stored = null;
         try { stored = localStorage.getItem('aether-theme'); } catch (e) {}
         var pref = stored === 'steel' ? 'dark' : stored === 'aurora' ? 'light' : stored;
+        // Dark is the default; only an explicit "system" choice follows the OS.
         var theme = pref === 'light' || pref === 'dark' ? pref
-          : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          : pref === 'system' ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          : 'dark';
         var root = document.documentElement;
         root.setAttribute('data-theme', theme);
         root.classList.add(theme + '-theme');
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta && theme === 'dark') meta.setAttribute('content', '#000000');
+        if (meta && theme === 'light') meta.setAttribute('content', '#f5f5f7');
       })();
     </script>
   </head>
