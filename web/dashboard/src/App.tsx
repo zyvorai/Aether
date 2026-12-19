@@ -462,7 +462,6 @@ function AetherDashboard() {
     },
     onCommandPalette: () => setCommandPaletteOpen((o) => !o),
     onOpenHelp: toggleHelp,
-    onToggleSidebar: () => setPreferences({ sidebarCollapsed: !getPreferences().sidebarCollapsed }),
     onTogglePin: () => {
       if (currentView) setPreferences({ pinnedViews: togglePinned(getPreferences().pinnedViews, currentView) });
     },

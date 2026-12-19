@@ -53,7 +53,7 @@ export default function ZyraPromptLibrary() {
               <p className="mt-1 text-xs text-subtle">{p.body}</p>
               <button type="button" className="btn-secondary mt-2 text-xs" onClick={() => runPrompt(p.body)}>
                 <Play className="mr-1 inline h-3 w-3" />
-                Run with Zyra
+                Run with AI
               </button>
             </div>
           ))}

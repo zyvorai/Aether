@@ -1,7 +1,7 @@
 // Copyright 2026 ZyvorAI Labs Private Limited
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
-//! Encrypted Zyra LLM provider registry.
+//! Encrypted AI LLM provider registry.
 
 use crate::secrets::SecretStore;
 use crate::zyra::provider::{LlmProvider, RuleBasedProvider};

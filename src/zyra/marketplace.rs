@@ -1,7 +1,7 @@
 // Copyright 2026 ZyvorAI Labs Private Limited
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
-//! Zyra agent marketplace — installable specialist agents.
+//! AI agent marketplace — installable specialist agents.
 
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
@@ -101,7 +101,7 @@ fn mp(id: &str, name: &str, description: &str, category: &str) -> ZyraMarketplac
         category: category.into(),
         required_provider: None,
         installed: false,
-        system_prompt: format!("You are Zyra {name}. {description}"),
+        system_prompt: format!("You are AI {name}. {description}"),
     }
 }
 

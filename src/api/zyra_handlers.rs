@@ -1,7 +1,7 @@
 // Copyright 2026 ZyvorAI Labs Private Limited
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
-//! Zyra API handlers.
+//! AI API handlers.
 
 use super::handlers::{err_bad_request, ok_json};
 use super::types::{ApiResponse, AppState};
@@ -141,7 +141,7 @@ pub(crate) async fn api_zyra_troubleshoot(
         if let Ok(resp) = ZYRA.chat(&prompt, None, None, None, &ctx).await {
             report
                 .evidence
-                .insert(0, format!("Zyra summary: {}", resp.reply));
+                .insert(0, format!("AI summary: {}", resp.reply));
         }
     }
     ok_json(report).into_response()

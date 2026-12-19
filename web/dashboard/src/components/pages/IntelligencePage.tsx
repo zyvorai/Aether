@@ -592,7 +592,7 @@ function IntelligenceHubPage() {
     <SectionHubPage
       links={[
         { view: 'ai', title: 'AI Engine', description: 'Runtime advisor, intent studio, and optimization.', icon: <Brain className="h-5 w-5" /> },
-        { view: 'zyra', title: 'Zyra', description: 'Multi-agent infrastructure chat.', icon: <Sparkles className="h-5 w-5" /> },
+        { view: 'zyra', title: 'AI', description: 'Multi-agent infrastructure chat.', icon: <Sparkles className="h-5 w-5" /> },
         { view: 'intel-predictions', title: 'Predictions', description: 'Fleet failure predictions.', icon: <TrendingUp className="h-5 w-5" /> },
         { view: 'intel-threats', title: 'Threats', description: 'Threat intelligence.', icon: <AlertTriangle className="h-5 w-5" /> },
         { view: 'intel-cost', title: 'Cost optimize', description: 'Cost optimization recommendations.', icon: <DollarSign className="h-5 w-5" /> },

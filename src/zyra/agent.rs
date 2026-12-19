@@ -1,7 +1,7 @@
 // Copyright 2026 ZyvorAI Labs Private Limited
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
-//! Zyra agent loop.
+//! AI agent loop.
 
 use crate::intelligence::zyra_os::{append_zyra_audit, ZyraAuditEntry};
 use crate::rbac::Role;

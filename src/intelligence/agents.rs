@@ -67,38 +67,38 @@ pub async fn build_agent_registry(state_path: &Path) -> anyhow::Result<AgentRegi
     let agents = vec![
         entry(
             "sre",
-            "Zyra SRE",
+            "AI SRE",
             healer.would_execute.len() as u32,
             "observability",
         ),
-        entry("architect", "Zyra Architect", migrate_candidates, "ai"),
+        entry("architect", "AI Architect", migrate_candidates, "ai"),
         entry(
             "devops",
-            "Zyra DevOps",
+            "AI DevOps",
             remediation.actions.len() as u32,
             "gitops",
         ),
-        entry("kubernetes", "Zyra Kubernetes", at_risk, "clusters"),
+        entry("kubernetes", "AI Kubernetes", at_risk, "clusters"),
         entry(
             "security",
-            "Zyra Security",
+            "AI Security",
             threats.threats.len() as u32,
             "security",
         ),
         entry(
             "cost",
-            "Zyra Cost Optimizer",
+            "AI Cost Optimizer",
             cost.recommendations.len() as u32,
             "cost",
         ),
         entry(
             "observability",
-            "Zyra Observability",
+            "AI Observability",
             at_risk,
             "observability",
         ),
-        entry("ai_engineer", "Zyra AI Engineer", 0, "confidential"),
-        entry("database", "Zyra Database Expert", 0, "workloads"),
+        entry("ai_engineer", "AI AI Engineer", 0, "confidential"),
+        entry("database", "AI Database Expert", 0, "workloads"),
     ];
 
     Ok(AgentRegistryReport {

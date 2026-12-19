@@ -15,7 +15,6 @@ export const helpShortcutGroups: { title: string; shortcuts: HelpShortcut[] }[] 
     shortcuts: [
       { keys: [modKeyLabel, 'K'], description: 'Command palette' },
       { keys: ['/'], description: 'Focus the search or filter on this page' },
-      { keys: ['['], description: 'Collapse or expand the sidebar' },
       { keys: ['p'], description: 'Pin or unpin this page' },
       { keys: ['r'], description: 'Refresh data' },
       { keys: ['?'], description: 'Help (shortcuts & about)' },

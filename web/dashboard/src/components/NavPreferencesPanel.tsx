@@ -23,7 +23,7 @@ function Row({ label, help, children }: { label: string; help: string; children:
 
 /** Interface preferences. They are stored in this browser and change nothing on the server. */
 export default function NavPreferencesPanel() {
-  const { pinnedViews, density, sidebarCollapsed, welcomeDismissed, setPreferences, togglePin } = usePreferences();
+  const { pinnedViews, density, welcomeDismissed, setPreferences, togglePin } = usePreferences();
   const { theme, setTheme } = useTheme();
   const pinned = pinnedViews.flatMap((view) => DASHBOARD_VIEWS.filter((meta) => meta.view === view));
 
@@ -58,18 +58,7 @@ export default function NavPreferencesPanel() {
           ]}
         />
       </Row>
-      <Row label="Sidebar" help="Press [ anywhere to switch.">
-        <SegmentedControl
-          label="Sidebar"
-          value={sidebarCollapsed ? 'rail' : 'full'}
-          onChange={(value) => setPreferences({ sidebarCollapsed: value === 'rail' })}
-          items={[
-            { key: 'full', label: 'Full' },
-            { key: 'rail', label: 'Icons only' },
-          ]}
-        />
-      </Row>
-      <Row label="Pinned pages" help="Pin from the sidebar, the breadcrumb star, or with the p key.">
+      <Row label="Pinned pages" help="Pin from the breadcrumb star or with the p key. Pinned pages show in the section menus and the command palette.">
         {pinned.length === 0 ? (
           <span className="text-sm text-subtle">None yet</span>
         ) : (

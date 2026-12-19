@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { useEffect, useState } from 'react';
-import { ChevronDown, CircleHelp, Info, Keyboard, LogOut, Menu, Palette, Search, Settings } from 'lucide-react';
+import { ChevronDown, CircleHelp, Info, Keyboard, LogOut, Menu, Palette, Search, Settings, Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import ThemeToggle from '../../ThemeToggle';
 import { AetherLockup } from '../../brand';
@@ -11,6 +11,7 @@ import type { AppView } from '../../../types/api';
 import { apiFetchHealth, type HealthPayload } from '../../../utils/api';
 import { isMacPlatform } from '../../../utils/platformKeys';
 import NavMenu from './NavMenu';
+import SectionNav from './SectionNav';
 import LiveStatus, { type LiveStatusProps } from './LiveStatus';
 import EventInbox from './EventInbox';
 import styles from './GlobalNav.module.css';
@@ -28,7 +29,7 @@ export interface GlobalNavProps {
 }
 
 export function GlobalNav({
-  onNavigate, username, onLogout, onSearchClick, onOpenHelp, onOpenMobileSidebar, live, refreshKey,
+  currentView, onNavigate, username, onLogout, onSearchClick, onOpenHelp, onOpenMobileSidebar, live, refreshKey,
 }: GlobalNavProps) {
   const navigate = useNavigate();
   const [health, setHealth] = useState<HealthPayload | null>(null);
@@ -53,24 +54,26 @@ export function GlobalNav({
           <AetherLockup size={18} wordmarkClassName={styles.word} />
           <span className="sr-only">aether home</span>
         </button>
+        <SectionNav currentView={currentView} onNavigate={onNavigate} />
+
+
+        <div className={styles.utils}>
         {health ? (
           <span
-            className={`hidden sm:inline-flex ${styles.envBadge}`}
+            className={`hidden xl:inline-flex ${styles.envBadge}`}
             title={`Host: ${health.hostname}${health.environment ? ` · Environment: ${health.environment}` : ''}`}
           >
             {health.environment ?? health.hostname}
           </span>
         ) : null}
-
-        {onSearchClick ? (
-          <button type="button" className={styles.searchBtn} onClick={onSearchClick} aria-label="Search pages, workloads and actions">
-            <Search size={15} aria-hidden />
-            <span className={styles.searchText}>Search pages, workloads, actions</span>
-            <kbd aria-hidden="true" className={styles.searchKbd}>{isMacPlatform ? '⌘K' : 'Ctrl K'}</kbd>
+          {onSearchClick ? (
+            <button type="button" className={styles.icon} onClick={onSearchClick} aria-label="Search pages, workloads and actions" title={`Search (${isMacPlatform ? '⌘K' : 'Ctrl K'})`}>
+              <Search size={17} aria-hidden />
+            </button>
+          ) : null}
+          <button type="button" className={styles.aiBtn} onClick={() => onNavigate('zyra')} data-testid="ai-entry">
+            <Sparkles size={14} aria-hidden />AI
           </button>
-        ) : null}
-
-        <div className={styles.utils}>
           {live ? <LiveStatus {...live} /> : null}
           <EventInbox refreshKey={refreshKey} />
           {onOpenHelp ? (

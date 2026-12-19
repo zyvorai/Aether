@@ -305,7 +305,7 @@ pub async fn execute_tool(
             let title = args
                 .get("title")
                 .and_then(|v| v.as_str())
-                .unwrap_or("Zyra incident");
+                .unwrap_or("AI incident");
             Ok(serde_json::json!({
                 "status": "pending_approval",
                 "ticket": title,

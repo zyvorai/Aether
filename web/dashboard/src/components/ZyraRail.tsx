@@ -166,7 +166,7 @@ export default function ZyraRail({ collapsed: controlledCollapsed, onCollapsedCh
           <Sparkles className="h-4 w-4 text-primary" aria-hidden />
         </div>
         <div className="min-w-0 flex-1">
-          <div className="text-sm font-semibold text-foreground">Zyra</div>
+          <div className="text-sm font-semibold text-foreground">AI</div>
           <div className="text-[10px] font-medium uppercase tracking-[0.04em] text-aether-ai">
             Infrastructure OS assistant
           </div>

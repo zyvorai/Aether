@@ -86,7 +86,7 @@ export function useZyraChat(context?: ZyraChatContext) {
         } else {
           setMessages((m) => [
             ...m,
-            { role: 'assistant', content: res.error ?? 'Zyra request failed' },
+            { role: 'assistant', content: res.error ?? 'AI request failed' },
           ]);
         }
       } catch (e) {

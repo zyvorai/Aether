@@ -98,7 +98,7 @@ function ZyraPage() {
         } else {
           setMessages((m) => [
             ...m,
-            { role: 'assistant', content: res.error ?? 'Zyra request failed' },
+            { role: 'assistant', content: res.error ?? 'AI request failed' },
           ]);
         }
       } catch (e) {
@@ -158,7 +158,7 @@ function ZyraPage() {
       <WorkloadContextBanner
         testId="zyra-workload-context"
         workload={workloadFocus}
-        description="Zyra context for workload"
+        description="AI context for workload"
       >
         <WorkloadScopedCrossLinks
           workload={workloadFocus}
@@ -228,7 +228,7 @@ function ZyraPage() {
             <Bot className="h-4 w-4 text-aether-ai" aria-hidden />
           </div>
           <div className="min-w-0 flex-1">
-            <h2 className="text-sm font-semibold text-foreground">AI Ops Zyra</h2>
+            <h2 className="text-sm font-semibold text-foreground">AI Ops AI</h2>
             <p className="text-[10px] font-medium uppercase tracking-[0.04em] text-aether-ai">
               Infrastructure agent
             </p>
@@ -361,7 +361,7 @@ function ZyraPage() {
           {loading && (
             <div className="flex items-center gap-2 text-xs text-subtle">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-fill" />
-              Zyra is thinking…
+              AI is thinking…
             </div>
           )}
           <div ref={bottomRef} />
@@ -381,7 +381,7 @@ function ZyraPage() {
               setQParam(e.target.value);
             }}
             placeholder="Ask Aether anything…"
-            aria-label="Message Zyra"
+            aria-label="Message AI"
             data-testid="copilot-input"
             className="glass-input min-w-0 flex-1 text-foreground outline-hidden transition focus:border-primary/45 focus:ring-1 focus:ring-aether-ai/20"
             disabled={loading}

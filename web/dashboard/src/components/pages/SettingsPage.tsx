@@ -39,7 +39,7 @@ function SettingsPage() {
         {
           view: 'ai-providers',
           title: 'AI Providers',
-          description: 'LLM endpoints for Zyra.',
+          description: 'LLM endpoints for AI.',
           icon: <Bot className="h-5 w-5" />,
         },
         {

@@ -1,7 +1,7 @@
 // Copyright 2026 ZyvorAI Labs Private Limited
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
-//! Zyra & LLM platform — Era G (phases 65–74).
+//! AI & LLM platform — Era G (phases 65–74).
 
 use crate::intelligence::intent_os::{scan_intent_violations, IntentViolationsReport};
 use crate::rbac::Role;
@@ -48,7 +48,7 @@ pub fn build_voice_zyra_lab() -> VoiceZyraLabReport {
     }
 }
 
-// ── Phase 67: Zyra memory (delegates to zyra::memory) ───────────────────────
+// ── Phase 67: AI memory (delegates to zyra::memory) ───────────────────────
 
 pub use crate::zyra::memory::{
     read_zyra_memory, write_zyra_memory_entry, MemoryKind, MemoryScope, ZyraMemoryEntry,
@@ -201,7 +201,7 @@ pub fn explain_policy_violations(
     })
 }
 
-// ── Phase 73: Zyra audit trail ─────────────────────────────────────────────
+// ── Phase 73: AI audit trail ─────────────────────────────────────────────
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ZyraAuditEntry {
@@ -307,7 +307,7 @@ pub fn build_zyra_rbac_scopes(role: Role) -> ZyraRbacScopesReport {
     }
 }
 
-// ── Zyra insights aggregator ──────────────────────────────────────────────────
+// ── AI insights aggregator ──────────────────────────────────────────────────
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ZyraInsightsReport {
@@ -358,7 +358,7 @@ pub async fn build_zyra_insights(state_path: &Path) -> anyhow::Result<ZyraInsigh
         actions.push(format!("Save ${savings:.0}/mo via FinOps recommendations"));
     }
     let summary = if actions.is_empty() {
-        "Fleet looks healthy — no urgent Zyra actions.".into()
+        "Fleet looks healthy — no urgent AI actions.".into()
     } else {
         actions.join(" · ")
     };

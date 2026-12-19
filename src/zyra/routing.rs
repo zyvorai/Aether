@@ -1,7 +1,7 @@
 // Copyright 2026 ZyvorAI Labs Private Limited
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
-//! Zyra intelligent routing — task classification and provider/agent selection.
+//! AI intelligent routing — task classification and provider/agent selection.
 
 use crate::zyra::providers::{ZyraProviderKind, ZyraProviderRegistry};
 use serde::{Deserialize, Serialize};

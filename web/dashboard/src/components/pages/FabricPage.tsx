@@ -39,7 +39,7 @@ function FabricPage() {
             className="text-primary hover:underline"
             data-testid="fabric-context-zyra-link"
           >
-            Zyra →
+            AI →
           </Link>
         </WorkloadContextBanner>
       ) : null}

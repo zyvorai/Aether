@@ -1680,7 +1680,7 @@ pub(crate) async fn ask_command(initial_message: Option<String>) -> Result<()> {
         return Ok(());
     }
 
-    output::info("Ask Zyra — Aether AI ops assistant. Type 'exit' or Ctrl+D to quit.");
+    output::info("Ask AI — Aether AI ops assistant. Type 'exit' or Ctrl+D to quit.");
     loop {
         print!("zyra> ");
         io::stdout().flush()?;

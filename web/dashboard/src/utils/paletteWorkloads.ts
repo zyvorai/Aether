@@ -77,7 +77,7 @@ export function workloadCommands(w: WorkloadResponse, { gitopsConfigured }: { gi
   more('policy', 'Policy check', 'policy opa validate', 'policy');
   more('cost', 'Cost estimate', 'cost chargeback', 'cost');
   more('intelligence', 'Intelligence', 'intelligence predictions threats', 'intelligence', { tab: 'predictions' });
-  more('zyra', 'Ask Zyra about', 'copilot ask health', 'zyra', { q: `What is the state of ${name}?` });
+  more('zyra', 'Ask AI about', 'copilot ask health', 'zyra', { q: `What is the state of ${name}?` });
   if (managed) {
     more('deps', 'Dependencies', 'dependencies graph startup', 'deps');
     more('editor', 'Visual editor', 'editor visual yaml spec', 'editor');

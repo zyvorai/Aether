@@ -46,7 +46,7 @@ export default function ZyraContextBar({ onAskZyra, refreshKey = 0 }: ZyraContex
         <div className="flex min-w-0 flex-1 items-center gap-3">
           <Sparkles className="h-4 w-4 shrink-0 text-primary" aria-hidden />
           <div className="min-w-0">
-            <p className="text-xs font-medium uppercase tracking-wider text-primary">Zyra</p>
+            <p className="text-xs font-medium uppercase tracking-wider text-primary">AI</p>
             <p className="truncate text-sm text-foreground">{insights.summary}</p>
           </div>
           {workload.trim() ? (
@@ -73,7 +73,7 @@ export default function ZyraContextBar({ onAskZyra, refreshKey = 0 }: ZyraContex
             data-testid="zyra-context-explain"
           >
             <Zap className="h-3 w-3" />
-            Ask Zyra
+            Ask AI
           </button>
         </div>
       </div>

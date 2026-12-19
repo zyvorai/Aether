@@ -136,7 +136,7 @@ export default function ZyraPlatformPanel() {
     <GlassSection
       accent="purple"
       testId="zyra-platform-panel"
-      title="Zyra Platform"
+      title="AI Platform"
       subtitle="Memory, multi-agent routing, LLM status, runbooks, policy explain, audit, RBAC"
       icon={<Bot className="h-5 w-5 text-lavender" />}
       actions={

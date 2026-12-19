@@ -118,7 +118,7 @@ export default function CommandPalette({
   const navigate = useNavigate();
   const { canMutate } = useAuth();
   const { capabilities, gitopsConfigured } = useServerCapabilities();
-  const { pinnedViews, density, sidebarCollapsed, setPreferences } = usePreferences();
+  const { pinnedViews, density, setPreferences } = usePreferences();
   const { theme, setTheme, toggleDarkLight } = useTheme();
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -272,14 +272,14 @@ export default function CommandPalette({
       },
       {
         id: 'action-zyra',
-        label: 'Open Zyra',
+        label: 'Open AI',
         category: 'action',
         searchText: 'zyra chat assistant natural language',
         view: 'zyra',
       },
       {
         id: 'action-zyra-health',
-        label: 'Ask Zyra about fleet health',
+        label: 'Ask AI about fleet health',
         category: 'action',
         searchText: 'copilot health unhealthy workloads fleet fleet health ask',
         run: () =>
@@ -639,13 +639,6 @@ export default function CommandPalette({
         run: () => setPreferences({ density: density === 'compact' ? 'comfortable' : 'compact' }),
       },
       {
-        id: 'action-sidebar',
-        label: sidebarCollapsed ? 'Expand the sidebar' : 'Collapse the sidebar',
-        category: 'action',
-        searchText: 'sidebar navigation rail collapse expand hide show',
-        run: () => setPreferences({ sidebarCollapsed: !sidebarCollapsed }),
-      },
-      {
         id: 'action-copy-link',
         label: 'Copy link to this view',
         category: 'action',
@@ -679,7 +672,7 @@ export default function CommandPalette({
     }));
 
     return [...visibleNav, ...setupCommands, ...workloadItems, ...actionItems, ...interfaceItems];
-  }, [workloads, runLifecycle, navigate, onSelectWorkload, onRefresh, onLogout, onOpenHelp, onNavigate, canMutate, capabilities, gitopsConfigured, theme, setTheme, toggleDarkLight, density, sidebarCollapsed, setPreferences]);
+  }, [workloads, runLifecycle, navigate, onSelectWorkload, onRefresh, onLogout, onOpenHelp, onNavigate, canMutate, capabilities, gitopsConfigured, theme, setTheme, toggleDarkLight, density, setPreferences]);
 
   const recentCommands = useMemo((): CommandAction[] => {
     const items: CommandAction[] = [];
