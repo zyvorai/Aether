@@ -14,8 +14,10 @@ import EmptyState from '../EmptyState';
 import PageLoading from '../PageLoading';
 import PageLoadError from '../PageLoadError';
 import { WorkloadContextBanner, WorkloadScopedCrossLinks } from '../QueryContextBanner';
-import DependencyGraphVisual from '../DependencyGraphVisual';
-import type { DependencyGraph, DependencyEdge } from '../../types/api';
+import TopologyGraph from '../viz/TopologyGraph';
+import Illustration from '../viz/Illustrations';
+import { workloadCondition } from '../../utils/workloadStatus';
+import type { DependencyGraph, DependencyEdge, WorkloadResponse } from '../../types/api';
 
 function toast(message: string, type: 'success' | 'error') {
   window.dispatchEvent(new CustomEvent('aether-toast', { detail: { message, type } }));
@@ -123,6 +125,7 @@ function DepsPage({ refreshKey }: { refreshKey?: number } = {}) {
   const [workloadQuery] = useQueryParam('workload', '');
   const highlightWorkload = workloadQuery.trim() || undefined;
   const [graph, setGraph] = useState<DependencyGraph | null>(null);
+  const [states, setStates] = useState<Map<string, WorkloadResponse>>(new Map());
   const [loading, setLoading] = useState(true);
   const [loadFailed, setLoadFailed] = useState(false);
   const [addWorkload, setAddWorkload] = useState('');
@@ -133,7 +136,8 @@ function DepsPage({ refreshKey }: { refreshKey?: number } = {}) {
   const load = useCallback(async () => {
     setLoading(true);
     setLoadFailed(false);
-    const result = await apiFetchSettled<DependencyGraph>('/dependencies');
+    const [result, wl] = await Promise.all([apiFetchSettled<DependencyGraph>('/dependencies'), apiFetchSettled<WorkloadResponse[]>('/workloads')]);
+    setStates(new Map(wl.ok ? wl.data.map((w) => [w.name, w]) : []));
     if (!result.ok) {
       setLoadFailed(true);
       setGraph(null);
@@ -320,7 +324,7 @@ function DepsPage({ refreshKey }: { refreshKey?: number } = {}) {
       </div>
 
       {!graph ? (
-        <EmptyState icon={<Inbox size={48} />} title="No dependency data" description="No dependency graph available" />
+        <EmptyState art={<Illustration name="graph" />} icon={<Inbox size={48} />} title="No dependency data" description="No dependency graph available" />
       ) : (
         <>
           <section className="mb-10" data-testid="deps-stats-panel">
@@ -338,13 +342,15 @@ function DepsPage({ refreshKey }: { refreshKey?: number } = {}) {
             <div className="glass lg:col-span-2" data-testid="deps-graph-panel">
               <h2 className="text-lg font-semibold text-foreground mb-4">Dependency graph</h2>
               {(graph.edges?.length ?? 0) > 0 && (graph.nodes?.length ?? 0) > 0 ? (
-                <DependencyGraphVisual
-                  nodes={graph.nodes ?? []}
+                <TopologyGraph
+                  nodes={(graph.nodes ?? []).map((id) => {
+                    const w = states.get(id);
+                    return { id, condition: w ? workloadCondition(w.status) : 'unknown', extra: w ? w.runtime : 'no live status' };
+                  })}
                   edges={graph.edges ?? []}
-                  highlightWorkload={highlightWorkload}
-                  onNodeClick={(name) =>
-                    navigate(pathWithQuery(viewToPath('workloads'), { workload: name }))
-                  }
+                  highlight={highlightWorkload}
+                  highlightTestId="deps-workload-highlight"
+                  onOpen={(name) => navigate(pathWithQuery(viewToPath('workloads'), { workload: name }))}
                 />
               ) : (
                 <GraphVisual

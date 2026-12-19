@@ -5,6 +5,9 @@ import type { ChangeFeed } from '../../types/operator';
 import { queryString } from '../../utils/operator';
 import { useQueryParam } from '../../utils/urlState';
 import { ChangeList, Loadable, Section, useApi } from './shared';
+import EventTimeline from '../viz/EventTimeline';
+import { BarList } from '../ui/Viz';
+import { tallyBy } from '../../utils/strips';
 
 const WINDOWS = ['1h', '24h', '7d', '30d'];
 
@@ -48,6 +51,18 @@ export default function ChangesTab({ refreshKey, workloads }: { refreshKey?: num
                 Incomplete: could not read {u}
               </p>
             ))}
+            {data.changes.length > 0 ? (
+              <div className="mb-5 grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]" data-testid="changes-charts">
+                <EventTimeline
+                  label="Changes in this window"
+                  items={data.changes.map((c) => ({ at: c.at, title: c.title, severity: c.level, kind: c.kind }))}
+                />
+                <div>
+                  <h3 className="mb-2 text-xs font-semibold text-muted">By kind</h3>
+                  <BarList rows={tallyBy(data.changes, (c) => c.kind)} />
+                </div>
+              </div>
+            ) : null}
             <ChangeList changes={data.changes} empty="Nothing was recorded in this window. Only changes made through Aether are recorded." />
             {data.truncated ? (
               <p className="mt-3 text-sm text-muted">

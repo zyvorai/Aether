@@ -20,8 +20,9 @@ import StatRibbon from '../StatRibbon';
 import { clockTime, groupByDay } from '../../utils/eventGroups';
 import { WorkloadContextBanner, WorkloadScopedCrossLinks } from '../QueryContextBanner';
 import type { Event, EventSummary } from '../../types/api';
-import { StatStrip, BucketBars } from '../ui/Viz';
-import { bucketByTime } from '../../utils/strips';
+import { StatStrip } from '../ui/Viz';
+import SeverityTrend from '../viz/SeverityTrend';
+import Illustration from '../viz/Illustrations';
 
 const PAGE_SIZE = 100;
 
@@ -127,7 +128,6 @@ function EventsPage({ refreshKey }: { refreshKey?: number } = {}) {
 
   // Plain computation: this sits after the early returns, where a hook would change the call order.
   const bySeverity = (level: string) => summary?.by_severity?.[level] ?? events.filter((e) => e.severity.toLowerCase() === level).length;
-  const eventsOverTime = bucketByTime(events.map((e) => e.timestamp));
 
   return (
     <div>
@@ -141,12 +141,7 @@ function EventsPage({ refreshKey }: { refreshKey?: number } = {}) {
             { label: 'Categories', value: Object.keys(summary?.by_category ?? {}).length || new Set(events.map((e) => e.category)).size },
           ]}
         >
-          {eventsOverTime ? (
-            <BucketBars
-              counts={eventsOverTime.counts}
-              caption={`Events from ${new Date(eventsOverTime.start).toLocaleString()} to ${new Date(eventsOverTime.end).toLocaleString()}`}
-            />
-          ) : null}
+          <SeverityTrend events={events} testId="events-severity-trend" />
         </StatStrip>
       ) : null}
       <WorkloadContextBanner
@@ -336,7 +331,7 @@ function EventsPage({ refreshKey }: { refreshKey?: number } = {}) {
       />
 
       {events.length === 0 ? (
-        <EmptyState icon={<Inbox size={48} />} title="No events" description="No events have been recorded" />
+        <EmptyState art={<Illustration name="quiet" />} icon={<Inbox size={48} />} title="No events" description="No events have been recorded" />
       ) : filtered.length === 0 ? (
         <EmptyState icon={<Inbox size={48} />} title="No matching events" description="Try adjusting search or severity filter" />
       ) : (

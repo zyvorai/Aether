@@ -1,0 +1,118 @@
+// Copyright 2026 ZyvorAI Labs Private Limited
+// SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
+
+import './viz.css';
+import { linePath, summarise } from '../../utils/viz';
+import { useCursor } from './useCursor';
+
+export type VizTone = 'primary' | 'success' | 'warning' | 'danger' | 'muted';
+
+interface SparklineProps {
+  /** What the series measures, e.g. "Deploys per day". Used in the accessible summary. */
+  label: string;
+  values: readonly (number | null)[];
+  /** One text per point, e.g. the day. Printed in the readout. */
+  pointLabels?: readonly string[];
+  /** Appended to numbers in the summary and readout, e.g. " min". */
+  unit?: string;
+  tone?: VizTone;
+  height?: number;
+  /** Fix the bottom of the scale (counts start at 0). */
+  floor?: number;
+  empty?: string;
+}
+
+/**
+ * A small line with an area and a marker on the latest point. The graphic is a
+ * single image with a text summary; arrow keys read each point into a caption.
+ */
+export default function Sparkline({ label, values, pointLabels, unit = '', tone = 'primary', height = 40, floor, empty = 'Not enough data yet.' }: SparklineProps) {
+  const cursor = useCursor(values.length);
+  const s = summarise(values);
+  if (s.points < 2) {
+    return (
+      <p className="viz-empty" data-testid="sparkline-empty">
+        {empty}
+      </p>
+    );
+  }
+  const W = 160;
+  const { line, area, points } = linePath(values, W, height, 4, floor);
+  const last = (() => {
+    for (let i = points.length - 1; i >= 0; i--) if (points[i]) return { p: points[i]!, i };
+    return null;
+  })();
+  const at = cursor.active;
+  const sel = at !== null ? points[at] : null;
+  const readout =
+    at !== null
+      ? `${pointLabels?.[at] ?? `Point ${at + 1}`}: ${values[at] === null ? 'no data' : `${values[at]}${unit}`}`
+      : `Latest ${s.latest}${unit}. Low ${s.min}${unit}, high ${s.max}${unit}. Use the arrow keys to read each point.`;
+  const summary = `${label}: ${s.points} points, latest ${s.latest}${unit}, low ${s.min}${unit}, high ${s.max}${unit}.`;
+  return (
+    <figure className="viz-spark" data-tone={tone}>
+      <div
+        style={{ height }}
+        role="img"
+        aria-label={summary}
+        tabIndex={0}
+        className="viz-focus"
+        onKeyDown={cursor.onKeyDown}
+        onBlur={cursor.clear}
+        onMouseLeave={cursor.clear}
+        onMouseMove={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          const i = Math.round(((e.clientX - r.left) / r.width) * (values.length - 1));
+          cursor.set(Math.max(0, Math.min(values.length - 1, i)));
+        }}
+      >
+        <svg viewBox={`0 0 ${W} ${height}`} preserveAspectRatio="none" style={{ width: '100%', height }} aria-hidden focusable="false">
+          {area ? <path d={area} className="viz-area" /> : null}
+          <path d={line} className="viz-line" vectorEffect="non-scaling-stroke" />
+        </svg>
+        {points.map((p, i) =>
+          p && values[i - 1] == null && values[i + 1] == null && i !== last?.i ? (
+            <i key={i} className="viz-dot viz-dot-lone" style={{ left: `${(p.x / W) * 100}%`, top: `${(p.y / height) * 100}%` }} aria-hidden />
+          ) : null,
+        )}
+        {last ? (
+          <i
+            className="viz-dot"
+            style={{ left: `${(last.p.x / W) * 100}%`, top: `${(last.p.y / height) * 100}%` }}
+            aria-hidden
+          />
+        ) : null}
+        {sel ? <i className="viz-dot viz-dot-active" style={{ left: `${(sel.x / W) * 100}%`, top: `${(sel.y / height) * 100}%` }} aria-hidden /> : null}
+      </div>
+      <figcaption className="viz-readout" aria-live="polite">
+        {readout}
+      </figcaption>
+    </figure>
+  );
+}
+
+/** A labelled number with a sparkline: one KPI that shows its own trend. */
+export function TrendTile({
+  title,
+  value,
+  note,
+  children,
+  testId,
+}: {
+  title: string;
+  value: string;
+  note?: string;
+  children: React.ReactNode;
+  testId?: string;
+}) {
+  return (
+    <section className="viz-tile" aria-label={title} data-testid={testId}>
+      <header>
+        <h3>{title}</h3>
+        <strong>{value}</strong>
+      </header>
+      {children}
+      {note ? <p className="viz-note">{note}</p> : null}
+    </section>
+  );
+}
