@@ -18,6 +18,7 @@ import PageLoading from '../PageLoading';
 import PageLoadError from '../PageLoadError';
 import { WorkloadContextBanner, WorkloadScopedCrossLinks } from '../QueryContextBanner';
 import type { AuditResponse, AuditVerifyResponse } from '../../types/api';
+import { StatStrip, BarList } from '../ui/Viz';
 
 function AuditPage({ refreshKey }: { refreshKey?: number } = {}) {
   const [audit, setAudit] = useState<AuditResponse | null>(null);
@@ -122,8 +123,26 @@ function AuditPage({ refreshKey }: { refreshKey?: number } = {}) {
     );
   }
 
+  const topActions = audit
+    ? Object.entries(audit.summary.events_by_action ?? {}).map(([key, count]) => ({ key, count })).sort((a, b) => b.count - a.count).slice(0, 4)
+    : [];
+
   return (
     <div>
+      <StatStrip
+        label="Audit summary"
+        testId="audit-strip"
+        stats={[
+          {
+            label: 'Success rate',
+            value: audit.summary.total_events > 0 ? `${Math.round((audit.summary.successes / audit.summary.total_events) * 100)}%` : '—',
+            tone: audit.summary.failures > 0 ? 'warning' : 'success',
+          },
+          { label: 'Action types', value: Object.keys(audit.summary.events_by_action ?? {}).length },
+        ]}
+      >
+        {topActions.length > 0 ? <BarList rows={topActions} /> : null}
+      </StatStrip>
       <WorkloadContextBanner
         testId="audit-workload-context"
         workload={workloadFilter}

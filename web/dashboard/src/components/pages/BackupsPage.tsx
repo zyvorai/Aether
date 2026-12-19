@@ -18,6 +18,8 @@ import PageLoadError from '../PageLoadError';
 import Modal from '../Modal';
 import { SearchQueryContextBanner, WorkloadScopedCrossLinks } from '../QueryContextBanner';
 import type { BackupInfo } from '../../types/api';
+import { StatStrip, BucketBars } from '../ui/Viz';
+import { bucketByTime } from '../../utils/strips';
 
 function toast(message: string, type: 'success' | 'error') {
   window.dispatchEvent(new CustomEvent('aether-toast', { detail: { message, type } }));
@@ -104,8 +106,26 @@ function BackupsPage({ refreshKey }: { refreshKey?: number } = {}) {
     return <PageLoadError title="Backups unavailable" onRetry={() => void load()} />;
   }
 
+  const backupsOverTime = bucketByTime(backups.map((b) => b.created_at));
+  const latestBackup = [...backups].sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))[0];
+
   return (
     <div>
+      {backups.length > 0 ? (
+        <StatStrip
+          label="Backups summary"
+          testId="backups-strip"
+          stats={[
+            { label: backups.length === 1 ? 'Backup' : 'Backups', value: backups.length },
+            { label: 'Workloads in latest', value: latestBackup?.workload_count ?? 0 },
+            { label: 'Latest', value: latestBackup ? new Date(latestBackup.created_at).toLocaleDateString() : '—' },
+          ]}
+        >
+          {backupsOverTime ? (
+            <BucketBars counts={backupsOverTime.counts} caption="Backups over time" tone="var(--tone-emerald)" />
+          ) : null}
+        </StatStrip>
+      ) : null}
       <div className="mb-6 glass-context-banner" data-testid="backups-hub-context">
         Backups hub
         {' · '}
