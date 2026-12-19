@@ -14,6 +14,8 @@
 /* The wordmark in the lockup; hidden on the narrowest screens. */
 .word { display: flex; }
 .envBadge {
+  /* Shown from the xl breakpoint (1280px) up: on a phone it pushes the account button off screen. */
+  display: none;
   align-items: center;
   max-width: 14rem;
   margin-right: 8px;
@@ -26,6 +28,9 @@
   color: var(--muted-foreground);
   border: 1px solid var(--border);
   cursor: default;
+}
+@media (min-width: 1280px) {
+  .envBadge { display: inline-flex; }
 }
 .utils { display: flex; align-items: center; gap: 2px; margin-left: auto; }
 .icon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; color: var(--muted-foreground); background: none; border: 0; cursor: pointer; }
@@ -95,7 +100,8 @@
 @media (max-width: 420px) {
   .accountChevron { display: none; }
 }
-@media (max-width: 359px) {
+@media (max-width: 479px) {
+  /* The bar's nine controls need the room on a phone: keep the mark, drop the wordmark. */
   .mark .word { display: none; }
 }
 
