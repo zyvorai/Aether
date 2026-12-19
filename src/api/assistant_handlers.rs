@@ -597,5 +597,28 @@ pub(crate) async fn api_mcp_status() -> impl IntoResponse {
         "path": "/api/mcp",
         "tools": mcp::mcp_tools(),
         "calls": mcp::recent_calls(),
+        "proposals": mcp::proposals(),
     }))
+}
+
+pub(crate) async fn api_mcp_approve(
+    AxumState(app_state): AxumState<AppState>,
+    Path(id): Path<String>,
+) -> impl IntoResponse {
+    let ctx = tool_context(
+        app_state.state.clone(),
+        app_state.state_path.clone(),
+        crate::rbac::Role::Operator,
+    );
+    match crate::assistant::mcp::approve(&id, &ctx).await {
+        Ok(p) => ok_json(p).into_response(),
+        Err(e) => err_bad_request::<serde_json::Value>(&e).into_response(),
+    }
+}
+
+pub(crate) async fn api_mcp_reject(Path(id): Path<String>) -> impl IntoResponse {
+    match crate::assistant::mcp::reject(&id) {
+        Ok(p) => ok_json(p).into_response(),
+        Err(e) => err_bad_request::<serde_json::Value>(&e).into_response(),
+    }
 }

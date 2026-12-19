@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The Zyra name is removed.** The assistant is "AI" in the interface. **Breaking:** `/api/zyra/*` is now `/api/assistant/*` and the `/zyra` page is `/assistant`.
 
 ### Added
-- **MCP server** at `POST /api/mcp` (Model Context Protocol, HTTP). Agents in Claude Code, Claude Desktop and editors can use Aether's 19 read-only tools. Tools that change a workload are not offered, and calls run with viewer permissions. New **AI → MCP** page shows connection snippets, the tools, and recent calls.
+- **MCP server** at `POST /api/mcp` (Model Context Protocol, HTTP). Agents in Claude Code, Claude Desktop and editors can use Aether's 19 read-only tools, which run with viewer permissions. Tools that change something (`restart_workload`, `deploy_spec`, `create_ticket`, `create_pull_request`) only create a **proposal**: nothing runs until an operator approves it on the new **AI → MCP** page, and each propose, approve and reject is written to the audit log. Agents check the outcome with `get_proposal`. `exec_command` is never offered. The page also shows connection snippets, the tools, and recent calls.
 
 ## [Unreleased]
 

@@ -9,12 +9,14 @@ import { Badge } from '../ui/Badge';
 import PageLoading from '../PageLoading';
 import PageLoadError from '../PageLoadError';
 import EmptyState from '../EmptyState';
-import { apiFetchSettled } from '../../utils/api';
+import { apiFetchSettled, apiPost } from '../../utils/api';
+import { useAuth } from '../../contexts/AuthContext';
 import { copyToClipboard } from '../../utils/clipboard';
 
 interface McpTool {
   name: string;
   description: string;
+  annotations?: { readOnlyHint?: boolean };
 }
 interface McpCall {
   at: string;
@@ -22,7 +24,16 @@ interface McpCall {
   ok: boolean;
   millis: number;
 }
+interface McpProposal {
+  id: string;
+  tool: string;
+  arguments: Record<string, unknown>;
+  status: 'pending' | 'approved' | 'rejected' | 'failed' | 'expired';
+  created_at: string;
+  result?: string | null;
+}
 interface McpStatus {
+  proposals: McpProposal[];
   protocol: string;
   path: string;
   tools: McpTool[];
@@ -56,6 +67,9 @@ function CopyBlock({ label, text }: { label: string; text: string }) {
 function McpPage({ refreshKey }: { refreshKey?: number } = {}) {
   const [status, setStatus] = useState<McpStatus | null>(null);
   const [failed, setFailed] = useState(false);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
+  const { canMutate } = useAuth();
 
   const load = useCallback(async () => {
     const result = await apiFetchSettled<McpStatus>('/mcp/status');
@@ -71,6 +85,15 @@ function McpPage({ refreshKey }: { refreshKey?: number } = {}) {
     void load();
   }, [load]);
 
+  const decide = async (id: string, verdict: 'approve' | 'reject') => {
+    setBusy(id);
+    setProblem(null);
+    const res = await apiPost(`/mcp/proposals/${id}/${verdict}`);
+    if (!res.success) setProblem(res.error ?? `Could not ${verdict} the proposal`);
+    setBusy(null);
+    await load();
+  };
+
   if (failed) return <PageLoadError title="MCP status unavailable" onRetry={() => void load()} />;
   if (!status) return <PageLoading rows={4} />;
 
@@ -85,7 +108,7 @@ function McpPage({ refreshKey }: { refreshKey?: number } = {}) {
           <h2 className="text-lg font-semibold">Connect an agent</h2>
           <p className="text-sm text-muted">
             Aether speaks the Model Context Protocol ({status.protocol}) over HTTP. An agent in Claude Code, Claude Desktop or your editor can then
-            ask about workloads, drift, cost and security. The tools are read-only: nothing here can change your fleet.
+            ask about workloads, drift, cost and security. Read tools answer at once. A tool that would change something only creates a proposal, which waits for you below.
           </p>
         </CardHeader>
         <CardBody className="space-y-4">
@@ -101,10 +124,48 @@ function McpPage({ refreshKey }: { refreshKey?: number } = {}) {
         </CardBody>
       </Card>
 
+      <Card data-testid="mcp-proposals">
+        <CardHeader>
+          <h2 className="text-lg font-semibold">Waiting for approval</h2>
+          <p className="text-sm text-muted">Nothing an agent proposes runs until someone with operator access approves it here.</p>
+        </CardHeader>
+        <CardBody>
+          {problem ? <p className="mb-3 text-sm text-danger" role="alert">{problem}</p> : null}
+          {status.proposals.length === 0 ? (
+            <EmptyState icon={<Plug className="h-5 w-5" />} title="Nothing to approve" description="Proposals from connected agents appear here." />
+          ) : (
+            <ul className="space-y-3">
+              {status.proposals.map((p) => (
+                <li key={p.id} className="rounded-xl border border-border p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <code className="text-[13px] font-medium">{p.tool}</code>
+                    <Badge variant={p.status === 'pending' ? 'warning' : p.status === 'approved' ? 'success' : p.status === 'rejected' || p.status === 'expired' ? 'default' : 'danger'}>
+                      {p.status}
+                    </Badge>
+                  </div>
+                  <pre className="mt-2 overflow-x-auto rounded-lg bg-surface p-2 text-xs">{JSON.stringify(p.arguments, null, 2)}</pre>
+                  {p.result ? <p className="mt-2 break-words text-xs text-muted">{p.result}</p> : null}
+                  {p.status === 'pending' ? (
+                    <div className="mt-3 flex gap-2">
+                      <button type="button" className="btn-primary" disabled={!canMutate || busy === p.id} onClick={() => void decide(p.id, 'approve')}>
+                        Approve and run
+                      </button>
+                      <button type="button" className="btn-secondary" disabled={!canMutate || busy === p.id} onClick={() => void decide(p.id, 'reject')}>
+                        Reject
+                      </button>
+                    </div>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          )}
+        </CardBody>
+      </Card>
+
       <Card>
         <CardHeader>
           <h2 className="text-lg font-semibold">Tools offered</h2>
-          <p className="text-sm text-muted">{status.tools.length} read-only tools, each run with viewer permissions.</p>
+          <p className="text-sm text-muted">{status.tools.length} tools. Read tools run with viewer permissions; the rest only propose.</p>
         </CardHeader>
         <CardBody>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -112,7 +173,7 @@ function McpPage({ refreshKey }: { refreshKey?: number } = {}) {
               <li key={tool.name} className="rounded-xl border border-border p-3">
                 <div className="flex items-center justify-between gap-2">
                   <code className="text-[13px] font-medium">{tool.name}</code>
-                  <Badge variant="success">read-only</Badge>
+                  {tool.annotations?.readOnlyHint ? <Badge variant="success">read-only</Badge> : <Badge variant="warning">needs approval</Badge>}
                 </div>
                 <p className="mt-1 text-sm text-muted">{tool.description}</p>
               </li>

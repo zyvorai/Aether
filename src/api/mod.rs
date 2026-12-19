@@ -1595,6 +1595,8 @@ pub async fn start_server(config: ApiConfig) -> anyhow::Result<()> {
         .route("/api/assistant/chat", post(api_assistant_chat))
         .route("/api/mcp", post(api_mcp))
         .route("/api/mcp/status", get(api_mcp_status))
+        .route("/api/mcp/proposals/{id}/approve", post(api_mcp_approve))
+        .route("/api/mcp/proposals/{id}/reject", post(api_mcp_reject))
         .route(
             "/api/assistant/troubleshoot",
             post(api_assistant_troubleshoot),
