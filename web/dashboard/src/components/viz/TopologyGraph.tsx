@@ -60,7 +60,7 @@ export default function TopologyGraph({ nodes, edges, onOpen, highlight, highlig
   void layer;
   return (
     <div className="topo" data-testid="topology-graph">
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ minWidth: Math.min(W, 340) }} role="group" aria-label={summary}>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ minWidth: Math.min(W, 340), maxWidth: W }} role="group" aria-label={summary}>
         <defs>
           <marker id="topo-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
             <path d="M0 0 L8 4 L0 8 Z" className="topo-arrowhead" />

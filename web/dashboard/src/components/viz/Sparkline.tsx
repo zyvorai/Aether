@@ -52,6 +52,7 @@ export default function Sparkline({ label, values, pointLabels, unit = '', tone 
   return (
     <figure className="viz-spark" data-tone={tone}>
       <div
+        style={{ height }}
         role="img"
         aria-label={summary}
         tabIndex={0}
@@ -65,10 +66,15 @@ export default function Sparkline({ label, values, pointLabels, unit = '', tone 
           cursor.set(Math.max(0, Math.min(values.length - 1, i)));
         }}
       >
-        <svg viewBox={`0 0 ${W} ${height}`} preserveAspectRatio="none" width="100%" height={height} aria-hidden focusable="false">
+        <svg viewBox={`0 0 ${W} ${height}`} preserveAspectRatio="none" style={{ width: '100%', height }} aria-hidden focusable="false">
           {area ? <path d={area} className="viz-area" /> : null}
           <path d={line} className="viz-line" vectorEffect="non-scaling-stroke" />
         </svg>
+        {points.map((p, i) =>
+          p && values[i - 1] == null && values[i + 1] == null && i !== last?.i ? (
+            <i key={i} className="viz-dot viz-dot-lone" style={{ left: `${(p.x / W) * 100}%`, top: `${(p.y / height) * 100}%` }} aria-hidden />
+          ) : null,
+        )}
         {last ? (
           <i
             className="viz-dot"
