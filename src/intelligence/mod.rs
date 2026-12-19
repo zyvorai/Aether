@@ -6,6 +6,7 @@
 pub mod actions;
 pub mod agents;
 pub mod anomaly;
+pub mod assistant_os;
 pub mod autonomy;
 pub mod briefing;
 pub mod capacity;
@@ -42,10 +43,19 @@ pub mod sre;
 pub mod sre_os;
 pub mod store;
 pub mod twin;
-pub mod zyra_os;
 
 pub use actions::{build_next_actions, NextAction, NextActionsReport};
 pub use agents::{build_agent_registry, AgentRegistryReport, AgentStatusEntry};
+pub use assistant_os::{
+    append_assistant_audit, author_runbook, build_assistant_insights, build_assistant_rbac_scopes,
+    build_llm_provider_status, build_voice_assistant_lab, explain_policy_violations,
+    read_assistant_audit, read_assistant_memory, route_assistant_agent,
+    write_assistant_memory_entry, AssistantAuditEntry, AssistantAuditReport,
+    AssistantInsightsReport, AssistantMemoryEntry, AssistantMemoryReport, AssistantMemorySettings,
+    AssistantRbacScopesReport, AssistantToolScope, BatchConfirmReport, LlmProviderStatusReport,
+    MultiAgentRouteReport, PolicyExplainerReport, PolicyExplainerRequest, RunbookAuthorReport,
+    RunbookAuthorRequest, VoiceAssistantLabReport,
+};
 pub use autonomy::{build_autonomy_status, AutonomyStatusReport};
 pub use briefing::{build_command_center_briefing, CommandCenterBriefing};
 pub use capacity::{
@@ -207,12 +217,3 @@ pub use sre_os::{
 };
 pub use store::IntelligenceStore;
 pub use twin::{DigitalTwinEngine, TwinSimulateReport, TwinSimulateRequest};
-pub use zyra_os::{
-    append_zyra_audit, author_runbook, build_llm_provider_status, build_voice_zyra_lab,
-    build_zyra_insights, build_zyra_rbac_scopes, explain_policy_violations, read_zyra_audit,
-    read_zyra_memory, route_zyra_agent, write_zyra_memory_entry, BatchConfirmReport,
-    LlmProviderStatusReport, MultiAgentRouteReport, PolicyExplainerReport, PolicyExplainerRequest,
-    RunbookAuthorReport, RunbookAuthorRequest, VoiceZyraLabReport, ZyraAuditEntry, ZyraAuditReport,
-    ZyraInsightsReport, ZyraMemoryEntry, ZyraMemoryReport, ZyraMemorySettings,
-    ZyraRbacScopesReport, ZyraToolScope,
-};

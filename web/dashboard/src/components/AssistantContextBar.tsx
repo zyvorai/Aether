@@ -6,7 +6,7 @@ import { Sparkles, Zap } from 'lucide-react';
 import { apiFetch } from '../utils/api';
 import { useQueryParam } from '../utils/urlState';
 
-export interface ZyraInsightsReport {
+export interface AssistantInsightsReport {
   generated_at: string;
   summary: string;
   drift_workloads: number;
@@ -16,18 +16,18 @@ export interface ZyraInsightsReport {
   suggested_actions: string[];
 }
 
-interface ZyraContextBarProps {
-  onAskZyra?: (prompt: string) => void;
+interface AssistantContextBarProps {
+  onAskAssistant?: (prompt: string) => void;
   refreshKey?: number;
 }
 
-export default function ZyraContextBar({ onAskZyra, refreshKey = 0 }: ZyraContextBarProps) {
+export default function AssistantContextBar({ onAskAssistant, refreshKey = 0 }: AssistantContextBarProps) {
   const [workload] = useQueryParam('workload', '');
-  const [insights, setInsights] = useState<ZyraInsightsReport | null>(null);
+  const [insights, setInsights] = useState<AssistantInsightsReport | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    apiFetch<ZyraInsightsReport>('/zyra/insights').then((data) => {
+    apiFetch<AssistantInsightsReport>('/assistant/insights').then((data) => {
       if (!cancelled) setInsights(data);
     });
     return () => {
@@ -40,7 +40,7 @@ export default function ZyraContextBar({ onAskZyra, refreshKey = 0 }: ZyraContex
   return (
     <div
       className="border-b border-primary/20 bg-primary/[0.06] px-4 py-2 backdrop-blur-md lg:px-6"
-      data-testid="zyra-context-bar"
+      data-testid="assistant-context-bar"
     >
       <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 flex-1 items-center gap-3">
@@ -60,7 +60,7 @@ export default function ZyraContextBar({ onAskZyra, refreshKey = 0 }: ZyraContex
             <button
               key={action}
               type="button"
-              onClick={() => onAskZyra?.(action)}
+              onClick={() => onAskAssistant?.(action)}
               className="btn-tint btn-tint-primary"
             >
               {action}
@@ -68,9 +68,9 @@ export default function ZyraContextBar({ onAskZyra, refreshKey = 0 }: ZyraContex
           ))}
           <button
             type="button"
-            onClick={() => onAskZyra?.('Summarize fleet health and recommend next actions')}
+            onClick={() => onAskAssistant?.('Summarize fleet health and recommend next actions')}
             className="inline-flex items-center gap-1 rounded-lg border border-border px-2.5 py-1 text-xs text-muted hover:border-primary/30 hover:text-foreground"
-            data-testid="zyra-context-explain"
+            data-testid="assistant-context-explain"
           >
             <Zap className="h-3 w-3" />
             Ask AI

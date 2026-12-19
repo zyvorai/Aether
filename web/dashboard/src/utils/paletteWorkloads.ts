@@ -57,7 +57,7 @@ export function workloadCommands(w: WorkloadResponse, { gitopsConfigured }: { gi
 
   if (managed || hasClusterLogs(w.kind ?? undefined)) add('primary', `workload-${name}-logs`, `View logs: ${name}`, 'logs workload', tab('logs'));
   if (needsAttention(w.status)) {
-    add('primary', `workload-${name}-why-failing`, `Why is ${name} failing?`, 'why failing troubleshoot diagnose', page('zyra', { q: `Why is ${name} failing?` }));
+    add('primary', `workload-${name}-why-failing`, `Why is ${name} failing?`, 'why failing troubleshoot diagnose', page('assistant', { q: `Why is ${name} failing?` }));
   }
   if (managed && condition !== 'running' && condition !== 'degraded') {
     add('primary', `workload-${name}-start`, `Start workload: ${name}`, 'start run', { action: 'start' });
@@ -77,7 +77,7 @@ export function workloadCommands(w: WorkloadResponse, { gitopsConfigured }: { gi
   more('policy', 'Policy check', 'policy opa validate', 'policy');
   more('cost', 'Cost estimate', 'cost chargeback', 'cost');
   more('intelligence', 'Intelligence', 'intelligence predictions threats', 'intelligence', { tab: 'predictions' });
-  more('zyra', 'Ask AI about', 'copilot ask health', 'zyra', { q: `What is the state of ${name}?` });
+  more('assistant', 'Ask AI about', 'copilot ask health', 'assistant', { q: `What is the state of ${name}?` });
   if (managed) {
     more('deps', 'Dependencies', 'dependencies graph startup', 'deps');
     more('editor', 'Visual editor', 'editor visual yaml spec', 'editor');

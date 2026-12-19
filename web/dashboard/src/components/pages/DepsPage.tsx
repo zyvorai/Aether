@@ -272,7 +272,7 @@ function DepsPage({ refreshKey }: { refreshKey?: number } = {}) {
           </Link>
           {' · '}
           <Link
-            to={pathWithQuery(viewToPath('zyra'), { workload: highlightWorkload, q: `Dependency graph for ${highlightWorkload}` })}
+            to={pathWithQuery(viewToPath('assistant'), { workload: highlightWorkload, q: `Dependency graph for ${highlightWorkload}` })}
             className="text-primary hover:underline"
             data-testid="deps-context-copilot-link"
           >

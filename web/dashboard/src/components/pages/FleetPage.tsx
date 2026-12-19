@@ -260,7 +260,7 @@ export function FleetStudio({ refreshKey, forcedTab }: { refreshKey?: number; fo
           </Link>
           {' · '}
           <Link
-            to={pathWithQuery(viewToPath('zyra'), { workload: focusedWorkload, q: `Fleet guidance for ${focusedWorkload}` })}
+            to={pathWithQuery(viewToPath('assistant'), { workload: focusedWorkload, q: `Fleet guidance for ${focusedWorkload}` })}
             className="text-primary hover:underline"
             data-testid="fleet-context-copilot-link"
           >

@@ -41,7 +41,7 @@ import WorkloadsPage from './components/pages/WorkloadsPage';
 import ClustersPage from './components/pages/ClustersPage';
 import ComposePage from './components/pages/ComposePage';
 import AIPage from './components/pages/AIPage';
-import ZyraPage from './components/pages/ZyraPage';
+import AssistantPage from './components/pages/AssistantPage';
 import AiProvidersPage from './components/pages/AiProvidersPage';
 import CostPage from './components/pages/CostPage';
 import AffinityPage from './components/pages/AffinityPage';
@@ -615,9 +615,9 @@ function AetherDashboard() {
         return <AiOptimizePage refreshKey={refreshKey} />;
       case 'ai-analyze':
         return <AiAnalyzePage refreshKey={refreshKey} />;
-      case 'zyra':
+      case 'assistant':
       case 'copilot':
-        return <ZyraPage />;
+        return <AssistantPage />;
       case 'ai-providers':
         return <AiProvidersPage refreshKey={refreshKey} />;
       case 'cost':

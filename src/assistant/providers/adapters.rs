@@ -3,7 +3,7 @@
 
 //! LLM provider adapters for AI.
 
-use crate::zyra::provider::{ChatMessage, LlmProvider, LlmResponse, ToolCallRequest};
+use crate::assistant::provider::{ChatMessage, LlmProvider, LlmResponse, ToolCallRequest};
 use anyhow::{Context, Result};
 use async_trait::async_trait;
 

@@ -3,6 +3,7 @@
 
 //! SRE & Reliability OS — runbook scheduler, incidents, on-call, postmortems, chaos, MTTR.
 
+use crate::assistant::diagnose::{diagnose_fleet, FleetRootCauseEntry};
 use crate::audit::{ActionResult, AuditLog};
 use crate::events::{ChannelType, EventBus};
 use crate::health::HealthHistory;
@@ -12,7 +13,6 @@ use crate::intelligence::remediation;
 use crate::intelligence::sre::build_sre_runbook;
 use crate::sla::{observation_from_health, ErrorBudget, SlaEngine, SlaReport, SlaTarget};
 use crate::state::StateStore;
-use crate::zyra::diagnose::{diagnose_fleet, FleetRootCauseEntry};
 use serde::{Deserialize, Serialize};
 use std::path::Path;
 

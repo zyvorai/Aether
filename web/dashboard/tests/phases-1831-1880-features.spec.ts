@@ -73,7 +73,7 @@ test.describe('Phases 1831–1880 features', () => {
     await expect(page.getByTestId('overview-workload-context')).toContainText('web', { timeout: 10_000 });
     await followContextLink(page, 'overview', 'overview-health-link');
     await followContextLink(page, 'health', 'health-copilot-link');
-    await expect(page).toHaveURL(/\/zyra\?workload=web/, { timeout: 10_000 });
+    await expect(page).toHaveURL(/\/assistant\?workload=web/, { timeout: 10_000 });
   });
 
   test('phase 1851: backups secrets link', async ({ page }) => {

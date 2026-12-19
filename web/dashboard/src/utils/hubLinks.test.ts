@@ -119,7 +119,7 @@ describe('redirects', () => {
   });
 
   it('never touch a page that is not a hub', () => {
-    const others: AppView[] = ['workloads', 'events', 'zyra', 'clusters-browse'];
+    const others: AppView[] = ['workloads', 'events', 'assistant', 'clusters-browse'];
     for (const view of others) expect(hubTarget(view, '?workload=web&tab=network')).toBeNull();
   });
 });

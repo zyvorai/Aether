@@ -8,7 +8,7 @@ import Breadcrumb from './Breadcrumb';
 import { useRouteChange } from '../hooks/useRouteChange';
 import { usePreferences } from '../hooks/usePreferences';
 import type { LiveStatusProps } from './layout/GlobalNav/LiveStatus';
-import ZyraRail from './ZyraRail';
+import AssistantRail from './AssistantRail';
 import CriticalIssueNotifier from './CriticalIssueNotifier';
 import SseReconnectBanner from './SseReconnectBanner';
 import VersionRefreshBanner from './VersionRefreshBanner';
@@ -63,7 +63,7 @@ export default function DashboardShell({
   toastContainer,
   refreshKey = 0,
 }: DashboardShellProps) {
-  const isZyraView = currentView === 'zyra' || currentView === 'copilot';
+  const isAssistantView = currentView === 'assistant' || currentView === 'copilot';
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const { density } = usePreferences();
   const announcement = useRouteChange(currentView);
@@ -130,8 +130,8 @@ export default function DashboardShell({
           <Breadcrumb currentView={currentView} onNavigate={onNavigate} workloadName={breadcrumbWorkload} />
           {children}
         </main>
-        {isZyraView ? (
-          <ZyraRail collapsed={false} onCollapsedChange={() => onNavigate('overview')} />
+        {isAssistantView ? (
+          <AssistantRail collapsed={false} onCollapsedChange={() => onNavigate('overview')} />
         ) : null}
       </div>
       {mobileSidebarOpen ? (

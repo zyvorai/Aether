@@ -36,8 +36,8 @@ test.describe('Phases 1781–1830 features', () => {
 
   test('phase 1786: copilot editor link', async ({ page }) => {
     await page.goto('/copilot?workload=web');
-    await expect(page.getByTestId('zyra-workload-context')).toContainText('web', { timeout: 10_000 });
-    await page.getByTestId('zyra-editor-link').click();
+    await expect(page.getByTestId('assistant-workload-context')).toContainText('web', { timeout: 10_000 });
+    await page.getByTestId('assistant-editor-link').click();
     await expect(page).toHaveURL(/\/editor\?workload=web/, { timeout: 10_000 });
   });
 

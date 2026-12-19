@@ -17,5 +17,5 @@ pub mod tools;
 
 pub mod provider;
 
-pub use agent::ZyraAgent;
-pub use session::ZyraSessionStore;
+pub use agent::AssistantAgent;
+pub use session::AssistantSessionStore;

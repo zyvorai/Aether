@@ -39,7 +39,7 @@ test.describe('AI Infrastructure OS v1', () => {
 
   test('copilot rail visible on wide viewport', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/zyra');
+    await page.goto('/assistant');
     await expect(page.getByTestId('copilot-rail')).toBeVisible({ timeout: 15_000 });
     await expect(page.getByTestId('copilot-rail-input')).toBeVisible();
   });

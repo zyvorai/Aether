@@ -208,7 +208,7 @@ export function AlertsStudio({ refreshKey, forcedSection }: { refreshKey?: numbe
             </Link>
             {' · '}
             <Link
-              to={pathWithQuery(viewToPath('zyra'), { workload: workloadFocus, q: `Explain alerts for ${workloadFocus}` })}
+              to={pathWithQuery(viewToPath('assistant'), { workload: workloadFocus, q: `Explain alerts for ${workloadFocus}` })}
               className="text-primary hover:underline"
               data-testid="alerts-context-copilot-link"
             >

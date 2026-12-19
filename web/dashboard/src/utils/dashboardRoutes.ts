@@ -17,6 +17,6 @@ export function viewToPath(view: AppView): string {
 
 export function pathToView(pathname: string): AppView | null {
   const normalized = pathname.replace(/\/+$/, '') || '/';
-  if (normalized === '/copilot') return 'zyra';
+  if (normalized === '/copilot') return 'assistant';
   return PATH_TO_VIEW.get(normalized) ?? null;
 }

@@ -6,7 +6,7 @@ import { Bot, Loader2, Mic, RefreshCw, Shield, Sparkles } from 'lucide-react';
 import { apiFetch, apiPost } from '../utils/api';
 import GlassSection from './GlassSection';
 
-interface ZyraMemoryReport {
+interface AssistantMemoryReport {
   entries: Array<{
     session_id: string;
     summary: string;
@@ -38,7 +38,7 @@ interface MultiAgentRoute {
   suggested_prompts: string[];
 }
 
-interface ZyraAuditReport {
+interface AssistantAuditReport {
   entries: Array<{
     timestamp: string;
     session_id: string;
@@ -49,7 +49,7 @@ interface ZyraAuditReport {
   }>;
 }
 
-interface ZyraRbacScopes {
+interface AssistantRbacScopes {
   role: string;
   can_execute_mutations: boolean;
   tools: Array<{ name: string; risk: string; allowed_roles: string[] }>;
@@ -65,16 +65,16 @@ interface RunbookAuthorReport {
   markdown: string;
 }
 
-export default function ZyraPlatformPanel() {
+export default function AssistantPlatformPanel() {
   const [tab, setTab] = useState<
     'memory' | 'route' | 'llm' | 'voice' | 'runbook' | 'policy' | 'audit' | 'rbac'
   >('memory');
   const [loading, setLoading] = useState(true);
-  const [memory, setMemory] = useState<ZyraMemoryReport | null>(null);
+  const [memory, setMemory] = useState<AssistantMemoryReport | null>(null);
   const [llm, setLlm] = useState<LlmProviderStatus | null>(null);
   const [voice, setVoice] = useState<VoiceLab | null>(null);
-  const [audit, setAudit] = useState<ZyraAuditReport | null>(null);
-  const [rbac, setRbac] = useState<ZyraRbacScopes | null>(null);
+  const [audit, setAudit] = useState<AssistantAuditReport | null>(null);
+  const [rbac, setRbac] = useState<AssistantRbacScopes | null>(null);
   const [routeMessage, setRouteMessage] = useState('Find cost savings across the fleet');
   const [route, setRoute] = useState<MultiAgentRoute | null>(null);
   const [runbookPrompt, setRunbookPrompt] = useState('Restart unhealthy pods safely');
@@ -84,11 +84,11 @@ export default function ZyraPlatformPanel() {
   const load = useCallback(async () => {
     setLoading(true);
     const [mem, llmStatus, voiceLab, auditTrail, scopes] = await Promise.all([
-      apiFetch<ZyraMemoryReport>('/intelligence/zyra/memory'),
-      apiFetch<LlmProviderStatus>('/intelligence/zyra/llm-status'),
-      apiFetch<VoiceLab>('/intelligence/zyra/voice-lab'),
-      apiFetch<ZyraAuditReport>('/intelligence/zyra/audit'),
-      apiFetch<ZyraRbacScopes>('/intelligence/zyra/rbac-scopes'),
+      apiFetch<AssistantMemoryReport>('/intelligence/assistant/memory'),
+      apiFetch<LlmProviderStatus>('/intelligence/assistant/llm-status'),
+      apiFetch<VoiceLab>('/intelligence/assistant/voice-lab'),
+      apiFetch<AssistantAuditReport>('/intelligence/assistant/audit'),
+      apiFetch<AssistantRbacScopes>('/intelligence/assistant/rbac-scopes'),
     ]);
     setMemory(mem);
     setLlm(llmStatus);
@@ -103,21 +103,21 @@ export default function ZyraPlatformPanel() {
   }, [load]);
 
   async function routeAgent() {
-    const res = await apiPost<MultiAgentRoute>('/intelligence/zyra/route', {
+    const res = await apiPost<MultiAgentRoute>('/intelligence/assistant/route', {
       message: routeMessage.trim(),
     });
     if (res.success) setRoute(res.data ?? null);
   }
 
   async function authorRunbook() {
-    const res = await apiPost<RunbookAuthorReport>('/intelligence/zyra/runbook', {
+    const res = await apiPost<RunbookAuthorReport>('/intelligence/assistant/runbook', {
       prompt: runbookPrompt.trim(),
     });
     if (res.success) setRunbook(res.data ?? null);
   }
 
   async function explainPolicy() {
-    const res = await apiPost<PolicyExplainerReport>('/intelligence/zyra/policy-explain', {});
+    const res = await apiPost<PolicyExplainerReport>('/intelligence/assistant/policy-explain', {});
     if (res.success) setPolicy(res.data ?? null);
   }
 
@@ -135,7 +135,7 @@ export default function ZyraPlatformPanel() {
   return (
     <GlassSection
       accent="purple"
-      testId="zyra-platform-panel"
+      testId="assistant-platform-panel"
       title="AI Platform"
       subtitle="Memory, multi-agent routing, LLM status, runbooks, policy explain, audit, RBAC"
       icon={<Bot className="h-5 w-5 text-lavender" />}
@@ -166,12 +166,12 @@ export default function ZyraPlatformPanel() {
       </div>
 
       {tab === 'memory' ? (
-        <div data-testid="zyra-memory-panel">
+        <div data-testid="assistant-memory-panel">
           <p className="mb-3 text-xs text-subtle">
             Persisted: {memory?.persisted ? 'yes' : 'no'} · {memory?.entries.length ?? 0} session(s)
           </p>
           {!memory?.entries.length ? (
-            <p className="text-sm text-subtle">No zyra memory yet — chat to populate session summaries.</p>
+            <p className="text-sm text-subtle">No assistant memory yet — chat to populate session summaries.</p>
           ) : (
             <ul className="space-y-2">
               {memory.entries.map((e) => (
@@ -187,19 +187,19 @@ export default function ZyraPlatformPanel() {
       ) : null}
 
       {tab === 'route' ? (
-        <div data-testid="zyra-route-panel">
+        <div data-testid="assistant-route-panel">
           <div className="mb-3 flex flex-wrap gap-2">
             <input
               value={routeMessage}
               onChange={(e) => setRouteMessage(e.target.value)}
               className="glass-input min-w-[240px] flex-1"
-              data-testid="zyra-route-input"
+              data-testid="assistant-route-input"
             />
             <button
               type="button"
               onClick={() => void routeAgent()}
               className="rounded-lg bg-violet-fill px-3 py-2 text-xs text-white hover:brightness-110"
-              data-testid="zyra-route-button"
+              data-testid="assistant-route-button"
             >
               Route agent
             </button>
@@ -223,7 +223,7 @@ export default function ZyraPlatformPanel() {
       ) : null}
 
       {tab === 'llm' ? (
-        <div data-testid="zyra-llm-panel" className="space-y-2 text-sm">
+        <div data-testid="assistant-llm-panel" className="space-y-2 text-sm">
           <p>
             Active provider: <span className="font-medium text-lavender">{llm?.active_provider ?? '—'}</span>
           </p>
@@ -239,10 +239,10 @@ export default function ZyraPlatformPanel() {
       ) : null}
 
       {tab === 'voice' ? (
-        <div data-testid="zyra-voice-lab-panel" className="space-y-2 text-sm">
+        <div data-testid="assistant-voice-lab-panel" className="space-y-2 text-sm">
           <div className="flex items-center gap-2 text-lavender">
             <Mic className="h-4 w-4" />
-            Voice zyra lab ({voice?.status ?? '—'})
+            Voice assistant lab ({voice?.status ?? '—'})
           </div>
           <p className="text-muted">{voice?.hint}</p>
           <p className="text-xs text-subtle">Sample: {voice?.sample_transcript}</p>
@@ -250,19 +250,19 @@ export default function ZyraPlatformPanel() {
       ) : null}
 
       {tab === 'runbook' ? (
-        <div data-testid="zyra-runbook-panel">
+        <div data-testid="assistant-runbook-panel">
           <div className="mb-3 flex flex-wrap gap-2">
             <input
               value={runbookPrompt}
               onChange={(e) => setRunbookPrompt(e.target.value)}
               className="glass-input min-w-[240px] flex-1"
-              data-testid="zyra-runbook-input"
+              data-testid="assistant-runbook-input"
             />
             <button
               type="button"
               onClick={() => void authorRunbook()}
               className="inline-flex items-center gap-1 rounded-lg bg-violet-fill px-3 py-2 text-xs text-white hover:brightness-110"
-              data-testid="zyra-runbook-button"
+              data-testid="assistant-runbook-button"
             >
               <Sparkles className="h-3.5 w-3.5" />
               Author
@@ -279,12 +279,12 @@ export default function ZyraPlatformPanel() {
       ) : null}
 
       {tab === 'policy' ? (
-        <div data-testid="zyra-policy-panel">
+        <div data-testid="assistant-policy-panel">
           <button
             type="button"
             onClick={() => void explainPolicy()}
             className="mb-3 inline-flex items-center gap-1 rounded-lg border glass-divider px-3 py-2 text-xs text-muted hover:border-lavender/40"
-            data-testid="zyra-policy-button"
+            data-testid="assistant-policy-button"
           >
             <Shield className="h-3.5 w-3.5" />
             Explain violations
@@ -309,9 +309,9 @@ export default function ZyraPlatformPanel() {
       ) : null}
 
       {tab === 'audit' ? (
-        <div data-testid="zyra-audit-panel">
+        <div data-testid="assistant-audit-panel">
           {!audit?.entries.length ? (
-            <p className="text-sm text-subtle">No zyra audit entries yet.</p>
+            <p className="text-sm text-subtle">No assistant audit entries yet.</p>
           ) : (
             <ul className="max-h-64 space-y-2 overflow-y-auto">
               {audit.entries.map((e, i) => (
@@ -328,7 +328,7 @@ export default function ZyraPlatformPanel() {
       ) : null}
 
       {tab === 'rbac' ? (
-        <div data-testid="zyra-rbac-panel">
+        <div data-testid="assistant-rbac-panel">
           <p className="mb-2 text-sm text-muted">
             Role: {rbac?.role ?? '—'} · Mutations: {rbac?.can_execute_mutations ? 'allowed' : 'denied'}
           </p>

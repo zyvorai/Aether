@@ -162,7 +162,7 @@ function PluginsPage({ refreshKey }: { refreshKey?: number } = {}) {
             </Link>
             {' · '}
             <Link
-              to={pathWithQuery(viewToPath('zyra'), { workload: search.trim(), q: `Plugin guidance for ${search.trim()}` })}
+              to={pathWithQuery(viewToPath('assistant'), { workload: search.trim(), q: `Plugin guidance for ${search.trim()}` })}
               className="text-primary hover:underline"
               data-testid="plugins-context-copilot-link"
             >

@@ -3,11 +3,11 @@
 
 //! AI specialist agent personas.
 
-use crate::zyra::routing::TaskClass;
+use crate::assistant::routing::TaskClass;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ZyraAgentPersona {
+pub struct AssistantAgentPersona {
     pub id: String,
     pub label: String,
     pub description: String,
@@ -17,7 +17,7 @@ pub struct ZyraAgentPersona {
     pub tools: Vec<String>,
 }
 
-pub fn all_agents() -> Vec<ZyraAgentPersona> {
+pub fn all_agents() -> Vec<AssistantAgentPersona> {
     vec![
         persona(
             "auto",
@@ -150,8 +150,8 @@ fn persona(
     system_prompt: &str,
     suggested_prompts: Vec<String>,
     tools: Vec<&str>,
-) -> ZyraAgentPersona {
-    ZyraAgentPersona {
+) -> AssistantAgentPersona {
+    AssistantAgentPersona {
         id: id.into(),
         label: label.into(),
         description: description.into(),
@@ -162,7 +162,7 @@ fn persona(
     }
 }
 
-pub fn get_agent(id: &str) -> ZyraAgentPersona {
+pub fn get_agent(id: &str) -> AssistantAgentPersona {
     all_agents()
         .into_iter()
         .find(|a| a.id == id)

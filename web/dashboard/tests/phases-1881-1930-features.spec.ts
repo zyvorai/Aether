@@ -43,7 +43,7 @@ test.describe('Phases 1881–1930 features', () => {
     await page.goto('/health-monitor?workload=web');
     await expect(page.getByTestId('health-workload-context')).toContainText('web', { timeout: 10_000 });
     await page.getByTestId('health-copilot-link').click();
-    await expect(page).toHaveURL(/\/zyra\?workload=web/, { timeout: 10_000 });
+    await expect(page).toHaveURL(/\/assistant\?workload=web/, { timeout: 10_000 });
   });
 
   test('phase 1906: workloads list openapi link', async ({ page }) => {

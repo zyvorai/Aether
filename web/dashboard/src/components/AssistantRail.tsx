@@ -18,10 +18,10 @@ import {
 import { apiFetch } from '../utils/api';
 import { isMacOSShell } from '../utils/macosBridge';
 import { useQueryParam } from '../utils/urlState';
-import { useZyraChat } from '../hooks/useZyraChat';
+import { useAssistantChat } from '../hooks/useAssistantChat';
 import type { AgentStatusEntry } from '../types/api';
 
-interface ZyraRailProps {
+interface AssistantRailProps {
   collapsed?: boolean;
   onCollapsedChange?: (collapsed: boolean) => void;
 }
@@ -88,7 +88,7 @@ function agentStatusDot(status: string): string {
   return 'glass-status-dot-muted';
 }
 
-export default function ZyraRail({ collapsed: controlledCollapsed, onCollapsedChange }: ZyraRailProps) {
+export default function AssistantRail({ collapsed: controlledCollapsed, onCollapsedChange }: AssistantRailProps) {
   const location = useLocation();
   const [workloadParam] = useQueryParam('workload', '');
   const [internalCollapsed, setInternalCollapsed] = useState(false);
@@ -106,7 +106,7 @@ export default function ZyraRail({ collapsed: controlledCollapsed, onCollapsedCh
     send,
     confirmAction,
     clearChat,
-  } = useZyraChat({
+  } = useAssistantChat({
     route: location.pathname,
     workload: workloadParam,
     agentFocus: selectedAgent,
@@ -140,7 +140,7 @@ export default function ZyraRail({ collapsed: controlledCollapsed, onCollapsedCh
   if (collapsed) {
     return (
       <aside
-        className={`zyra-rail-glass relative ${railVisibility} w-12 shrink-0 flex-col items-center border-l py-4`}
+        className={`assistant-rail-glass relative ${railVisibility} w-12 shrink-0 flex-col items-center border-l py-4`}
         data-testid="copilot-rail-collapsed"
       >
         <button
@@ -158,7 +158,7 @@ export default function ZyraRail({ collapsed: controlledCollapsed, onCollapsedCh
 
   return (
     <aside
-      className={`zyra-rail-glass relative ${railVisibility} w-[min(380px,30vw)] shrink-0 flex-col border-l`}
+      className={`assistant-rail-glass relative ${railVisibility} w-[min(380px,30vw)] shrink-0 flex-col border-l`}
       data-testid="copilot-rail"
     >
       <div className="relative z-[1] flex items-center gap-3 glass-table-row px-4 py-4">
@@ -184,8 +184,8 @@ export default function ZyraRail({ collapsed: controlledCollapsed, onCollapsedCh
           type="button"
           onClick={() => setCollapsed(true)}
           className="rounded-lg p-1.5 text-subtle transition glass-inset-hover hover:text-foreground"
-          title="Collapse zyra"
-          aria-label="Collapse zyra"
+          title="Collapse assistant"
+          aria-label="Collapse assistant"
         >
           <ChevronRight className="h-4 w-4" />
         </button>
@@ -205,8 +205,8 @@ export default function ZyraRail({ collapsed: controlledCollapsed, onCollapsedCh
                   key={agent.id}
                   type="button"
                   onClick={() => setSelectedAgent(active ? null : agent.id)}
-                  className={`zyra-agent-chip ${active ? 'zyra-agent-chip-active' : ''}`}
-                  data-testid={`zyra-agent-${agent.id}`}
+                  className={`assistant-agent-chip ${active ? 'assistant-agent-chip-active' : ''}`}
+                  data-testid={`assistant-agent-${agent.id}`}
                 >
                   <div className="flex items-center gap-2">
                     <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${agentStatusDot(agent.status)}`} />
@@ -244,8 +244,8 @@ export default function ZyraRail({ collapsed: controlledCollapsed, onCollapsedCh
                     key={prompt}
                     type="button"
                     onClick={() => void send(prompt)}
-                    className="zyra-prompt-chip"
-                    data-testid={`zyra-prompt-${prompt.slice(0, 20).replace(/\s+/g, '-').toLowerCase()}`}
+                    className="assistant-prompt-chip"
+                    data-testid={`assistant-prompt-${prompt.slice(0, 20).replace(/\s+/g, '-').toLowerCase()}`}
                   >
                     {prompt}
                   </button>
@@ -326,13 +326,13 @@ export default function ZyraRail({ collapsed: controlledCollapsed, onCollapsedCh
 }
 
 /** Mobile/tablet toggle button shown below xl breakpoint */
-export function ZyraRailToggle({ onClick }: { onClick: () => void }) {
+export function AssistantRailToggle({ onClick }: { onClick: () => void }) {
   return (
     <button
       type="button"
       onClick={onClick}
       className="fixed bottom-6 right-6 z-30 flex items-center gap-2 rounded-full border border-primary/40 bg-accent-fill px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-primary/25 backdrop-blur-xl xl:hidden"
-      data-testid="zyra-rail-mobile-toggle"
+      data-testid="assistant-rail-mobile-toggle"
     >
       <Bot className="h-4 w-4" />
       Ask Aether

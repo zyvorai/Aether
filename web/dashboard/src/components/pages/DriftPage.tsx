@@ -237,7 +237,7 @@ function DriftPage({ refreshKey }: { refreshKey?: number } = {}) {
               { label: 'Secrets →', view: 'secrets', testId: 'drift-context-secrets-link', query: { workload: workloadFocus } },
               { label: 'Editor →', view: 'editor', testId: 'drift-context-editor-link', query: { workload: workloadFocus } },
               { label: 'OpenAPI →', view: 'openapi', testId: 'drift-context-openapi-link', query: { workload: workloadFocus } },
-              { label: 'Copilot →', view: 'zyra', testId: 'drift-context-copilot-link', query: { workload: workloadFocus, q: `Explain drift for ${workloadFocus}` } },
+              { label: 'Copilot →', view: 'assistant', testId: 'drift-context-copilot-link', query: { workload: workloadFocus, q: `Explain drift for ${workloadFocus}` } },
             ]}
           />
         </WorkloadContextBanner>

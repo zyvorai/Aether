@@ -271,20 +271,20 @@ export default function CommandPalette({
         view: 'intelligence',
       },
       {
-        id: 'action-zyra',
+        id: 'action-assistant',
         label: 'Open AI',
         category: 'action',
-        searchText: 'zyra chat assistant natural language',
-        view: 'zyra',
+        searchText: 'assistant chat assistant natural language',
+        view: 'assistant',
       },
       {
-        id: 'action-zyra-health',
+        id: 'action-assistant-health',
         label: 'Ask AI about fleet health',
         category: 'action',
         searchText: 'copilot health unhealthy workloads fleet fleet health ask',
         run: () =>
           navigate(
-            pathWithQuery(viewToPath('zyra'), {
+            pathWithQuery(viewToPath('assistant'), {
               q: 'Why is my workload unhealthy?',
             }),
           ),
@@ -346,7 +346,7 @@ export default function CommandPalette({
         view: 'fabric',
       },
       {
-        id: 'action-ai-os-security-zyra',
+        id: 'action-ai-os-security-assistant',
         label: 'Generate security policies',
         category: 'action',
         searchText: 'security copilot policy least privilege network hardening',
@@ -764,7 +764,7 @@ export default function CommandPalette({
           searchText: q,
           run: () =>
             navigate(
-              pathWithQuery(viewToPath('zyra'), {
+              pathWithQuery(viewToPath('assistant'), {
                 workload: match,
                 q: `Why is ${match} failing?`,
               }),

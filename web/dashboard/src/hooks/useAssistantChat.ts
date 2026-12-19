@@ -4,23 +4,23 @@
 import { useCallback, useState } from 'react';
 import { apiPost } from '../utils/api';
 
-export interface ZyraChatMessage {
+export interface AssistantChatMessage {
   role: 'user' | 'assistant';
   content: string;
 }
 
-export interface ZyraPendingAction {
+export interface AssistantPendingAction {
   id: string;
   tool: string;
   description: string;
 }
 
-export interface ZyraToolResult {
+export interface AssistantToolResult {
   tool: string;
   summary: string;
 }
 
-export interface ZyraChatContext {
+export interface AssistantChatContext {
   route?: string;
   workload?: string;
   agentFocus?: string | null;
@@ -34,7 +34,7 @@ const QUICK_PROMPTS = [
   'Predict cost next month',
 ];
 
-function buildContextualMessage(text: string, context?: ZyraChatContext): string {
+function buildContextualMessage(text: string, context?: AssistantChatContext): string {
   const parts: string[] = [];
   if (context?.route) parts.push(`[Route: ${context.route}]`);
   if (context?.workload?.trim()) parts.push(`[Workload: ${context.workload.trim()}]`);
@@ -43,12 +43,12 @@ function buildContextualMessage(text: string, context?: ZyraChatContext): string
   return `${parts.join(' ')}\n\n${text}`;
 }
 
-export function useZyraChat(context?: ZyraChatContext) {
-  const [messages, setMessages] = useState<ZyraChatMessage[]>([]);
+export function useAssistantChat(context?: AssistantChatContext) {
+  const [messages, setMessages] = useState<AssistantChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [sessionId, setSessionId] = useState<string | null>(null);
-  const [pending, setPending] = useState<ZyraPendingAction[]>([]);
+  const [pending, setPending] = useState<AssistantPendingAction[]>([]);
 
   const send = useCallback(
     async (text: string, confirmActionId?: string) => {
@@ -63,9 +63,9 @@ export function useZyraChat(context?: ZyraChatContext) {
         const res = await apiPost<{
           session_id: string;
           reply: string;
-          tool_results: ZyraToolResult[];
-          pending_actions: ZyraPendingAction[];
-        }>('/zyra/chat', {
+          tool_results: AssistantToolResult[];
+          pending_actions: AssistantPendingAction[];
+        }>('/assistant/chat', {
           message: buildContextualMessage(trimmed, context),
           session_id: sessionId,
           confirm_action_id: confirmActionId,
@@ -118,7 +118,7 @@ export function useZyraChat(context?: ZyraChatContext) {
         confirmed: string[];
         skipped: string[];
         errors: string[];
-      }>('/zyra/confirm-batch', {
+      }>('/assistant/confirm-batch', {
         session_id: sessionId,
         action_ids: pending.map((a) => a.id),
       });

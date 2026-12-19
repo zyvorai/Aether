@@ -199,7 +199,7 @@ function BackupsPage({ refreshKey }: { refreshKey?: number } = {}) {
             </Link>
             {' · '}
             <Link
-              to={pathWithQuery(viewToPath('zyra'), { workload: search.trim(), q: `Backup guidance for ${search.trim()}` })}
+              to={pathWithQuery(viewToPath('assistant'), { workload: search.trim(), q: `Backup guidance for ${search.trim()}` })}
               className="text-primary hover:underline"
               data-testid="backups-context-copilot-link"
             >

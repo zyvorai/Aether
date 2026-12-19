@@ -40,8 +40,8 @@ export const AI_OS_NAV: AiOsNavSection[] = [
   {
     id: 'ai-studio',
     label: 'AI Studio',
-    primaryView: 'zyra',
-    views: ['ai', 'zyra', 'copilot', 'affinity'],
+    primaryView: 'assistant',
+    views: ['ai', 'assistant', 'copilot', 'affinity'],
   },
   {
     id: 'migrations',

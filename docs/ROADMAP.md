@@ -228,7 +228,7 @@ AI OS command-center navigation and intelligence panels ship in the dashboard; t
 | Voice copilot lab | `GET /api/intelligence/copilot/voice-lab` | Lab |
 | Runbook author | `POST /api/intelligence/copilot/runbook` | Ship |
 | Policy explainer | `POST /api/intelligence/copilot/policy-explain` | Ship |
-| Ask Zyra (terminal) | `aether ask` CLI REPL (alias `copilot`) | Ship |
+| Ask AI (terminal) | `aether ask` CLI REPL (alias `copilot`) | Ship |
 | Copilot audit trail | `GET /api/intelligence/copilot/audit` | Ship |
 | Copilot RBAC scopes | `GET /api/intelligence/copilot/rbac-scopes` | Ship |
 | Copilot platform panel | `/copilot` `CopilotPlatformPanel` | Ship |

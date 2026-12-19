@@ -200,7 +200,7 @@ export function IntelligenceStudio({ refreshKey, forcedTab }: { refreshKey?: num
           </Link>
           {' · '}
           <Link
-            to={pathWithQuery(viewToPath('zyra'), { workload: workloadFocus, q: `Risk summary for ${workloadFocus}` })}
+            to={pathWithQuery(viewToPath('assistant'), { workload: workloadFocus, q: `Risk summary for ${workloadFocus}` })}
             className="text-primary hover:underline"
             data-testid="intelligence-copilot-link"
           >
@@ -592,7 +592,7 @@ function IntelligenceHubPage() {
     <SectionHubPage
       links={[
         { view: 'ai', title: 'AI Engine', description: 'Runtime advisor, intent studio, and optimization.', icon: <Brain className="h-5 w-5" /> },
-        { view: 'zyra', title: 'AI', description: 'Multi-agent infrastructure chat.', icon: <Sparkles className="h-5 w-5" /> },
+        { view: 'assistant', title: 'AI', description: 'Multi-agent infrastructure chat.', icon: <Sparkles className="h-5 w-5" /> },
         { view: 'intel-predictions', title: 'Predictions', description: 'Fleet failure predictions.', icon: <TrendingUp className="h-5 w-5" /> },
         { view: 'intel-threats', title: 'Threats', description: 'Threat intelligence.', icon: <AlertTriangle className="h-5 w-5" /> },
         { view: 'intel-cost', title: 'Cost optimize', description: 'Cost optimization recommendations.', icon: <DollarSign className="h-5 w-5" /> },

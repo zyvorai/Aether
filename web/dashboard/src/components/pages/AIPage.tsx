@@ -444,7 +444,7 @@ export function AIStudio({ refreshKey, forcedTab }: { refreshKey?: number; force
           </Link>
           {' · '}
           <Link
-            to={pathWithQuery(viewToPath('zyra'), { workload: workloadQuery.trim(), q: `Analyze ${workloadQuery.trim()}` })}
+            to={pathWithQuery(viewToPath('assistant'), { workload: workloadQuery.trim(), q: `Analyze ${workloadQuery.trim()}` })}
             className="text-primary hover:underline"
             data-testid="ai-context-copilot-link"
           >

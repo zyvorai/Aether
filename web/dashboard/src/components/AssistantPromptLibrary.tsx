@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { Download, Play, Store } from 'lucide-react';
 import { apiFetch, apiPost } from '../utils/api';
 
-interface ZyraPrompt {
+interface AssistantPrompt {
   id: string;
   title: string;
   category: string;
@@ -19,31 +19,31 @@ interface MarketplaceAgent {
   installed: boolean;
 }
 
-export default function ZyraPromptLibrary() {
-  const [prompts, setPrompts] = useState<ZyraPrompt[]>([]);
+export default function AssistantPromptLibrary() {
+  const [prompts, setPrompts] = useState<AssistantPrompt[]>([]);
   const [marketplace, setMarketplace] = useState<MarketplaceAgent[]>([]);
 
   useEffect(() => {
-    void apiFetch<{ prompts: ZyraPrompt[] }>('/zyra/prompts').then((lib) => {
+    void apiFetch<{ prompts: AssistantPrompt[] }>('/assistant/prompts').then((lib) => {
       if (lib?.prompts) setPrompts(lib.prompts);
     });
-    void apiFetch<{ agents: MarketplaceAgent[] }>('/zyra/marketplace').then((m) => {
+    void apiFetch<{ agents: MarketplaceAgent[] }>('/assistant/marketplace').then((m) => {
       if (m?.agents) setMarketplace(m.agents);
     });
   }, []);
 
   const runPrompt = (body: string) => {
-    window.dispatchEvent(new CustomEvent('zyra-send', { detail: { message: body } }));
+    window.dispatchEvent(new CustomEvent('assistant-send', { detail: { message: body } }));
   };
 
   const install = async (id: string) => {
-    await apiPost('/zyra/marketplace/install', { agent_id: id });
-    const m = await apiFetch<{ agents: MarketplaceAgent[] }>('/zyra/marketplace');
+    await apiPost('/assistant/marketplace/install', { agent_id: id });
+    const m = await apiFetch<{ agents: MarketplaceAgent[] }>('/assistant/marketplace');
     if (m?.agents) setMarketplace(m.agents);
   };
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2" data-testid="zyra-prompt-library">
+    <div className="grid gap-6 lg:grid-cols-2" data-testid="assistant-prompt-library">
       <div>
         <h3 className="mb-3 text-sm font-semibold text-foreground">Prompt Library</h3>
         <div className="space-y-2">

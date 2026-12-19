@@ -71,7 +71,7 @@ export function GlobalNav({
               <Search size={17} aria-hidden />
             </button>
           ) : null}
-          <button type="button" className={styles.aiBtn} onClick={() => onNavigate('zyra')} data-testid="ai-entry">
+          <button type="button" className={styles.aiBtn} onClick={() => onNavigate('assistant')} data-testid="ai-entry">
             <Sparkles size={14} aria-hidden />AI
           </button>
           {live ? <LiveStatus {...live} /> : null}

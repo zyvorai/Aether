@@ -55,8 +55,8 @@
       "legacy": false
     },
     {
-      "label": "Zyra",
-      "path": "/zyra",
+      "label": "AI",
+      "path": "/assistant",
       "category": "Intelligence",
       "legacy": false
     },

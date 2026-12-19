@@ -764,7 +764,7 @@ export type AppView =
   | 'clusters'
   | 'compose'
   | 'ai'
-  | 'zyra'
+  | 'assistant'
   | 'copilot'
   | 'ai-providers'
   | 'cost'
