@@ -60,7 +60,7 @@ export function GlobalNav({
         <div className={styles.utils}>
         {health ? (
           <span
-            className={`hidden xl:inline-flex ${styles.envBadge}`}
+            className={styles.envBadge}
             title={`Host: ${health.hostname}${health.environment ? ` · Environment: ${health.environment}` : ''}`}
           >
             {health.environment ?? health.hostname}
