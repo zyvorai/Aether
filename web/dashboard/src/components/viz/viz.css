@@ -21,6 +21,9 @@
 .viz-takeaway { margin: 0 0 0.5rem; font-size: 0.8125rem; line-height: 1.4; font-weight: 500; color: var(--foreground); }
 
 /* sparkline */
+.viz-marker { position: absolute; bottom: -9px; margin-left: -5px; font-size: 8px; line-height: 1; font-style: normal; color: var(--foreground); pointer-events: none; }
+.viz-spark[data-marked] .viz-axis { margin-top: 0.7rem; }
+.viz-key { margin: 0.75rem 0 0; font-size: 0.6875rem; color: var(--muted-foreground); }
 .viz-spark { margin: 0; min-width: 0; }
 .viz-spark [role='img'] { position: relative; }
 .viz-spark svg { display: block; overflow: visible; }

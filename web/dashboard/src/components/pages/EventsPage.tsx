@@ -12,6 +12,7 @@ import { viewToPath } from '../../utils/dashboardRoutes';
 import { pathWithQuery, useQueryParam } from '../../utils/urlState';
 import { useBufferedValue } from '../../hooks/useBufferedValue';
 import PageToolbar from '../PageToolbar';
+import CopyLinkButton from '../CopyLinkButton';
 import Badge, { SeverityBadge } from '../Badge';
 import EmptyState from '../EmptyState';
 import PageLoading from '../PageLoading';
@@ -242,6 +243,7 @@ function EventsPage({ refreshKey }: { refreshKey?: number } = {}) {
         refreshTestId="events-refresh"
         onRefresh={() => void load()}
         refreshing={loading}
+        actions={<CopyLinkButton testId="events-copy-link" />}
         filters={
           <>
             <select

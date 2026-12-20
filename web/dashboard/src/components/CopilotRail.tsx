@@ -20,6 +20,7 @@ import { isMacOSShell } from '../utils/macosBridge';
 import { useQueryParam } from '../utils/urlState';
 import { useCopilotChat } from '../hooks/useCopilotChat';
 import type { AgentStatusEntry } from '../types/api';
+import { scrollBehavior } from '../utils/motion';
 
 interface CopilotRailProps {
   collapsed?: boolean;
@@ -132,7 +133,7 @@ export default function CopilotRail({ collapsed: controlledCollapsed, onCollapse
   }, [selectedAgent]);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    bottomRef.current?.scrollIntoView({ behavior: scrollBehavior() });
   }, [messages, loading]);
 
   const railVisibility = isMacOSShell() ? 'flex' : 'hidden xl:flex';

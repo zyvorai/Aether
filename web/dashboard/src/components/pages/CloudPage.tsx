@@ -20,7 +20,6 @@ import {
   KIND_LABEL,
   NO_ZONE,
   PROVIDER_META,
-  SOURCE_LABEL,
   allNodes,
   archMix,
   byProvider,
@@ -351,7 +350,7 @@ function CloudPage({ refreshKey }: { refreshKey?: number }) {
     <div className="cloud-root space-y-6" data-testid="cloud-page">
       <p className="flex flex-wrap items-center gap-2 text-sm text-muted" data-testid="cloud-source">
         <span className="cloud-source">{inv.source === 'demo' ? 'Demo data' : 'From Kubernetes node metadata'}</span>
-        <span>{inv.source === 'demo' ? 'A synthetic multi-provider fleet, not read from any cluster.' : SOURCE_LABEL}</span>
+        <span>{inv.source === 'demo' ? 'A synthetic multi-provider fleet, not read from any cluster.' : 'No cloud-provider API or credentials, and no prices.'}</span>
         {demo ? (
           <button type="button" className="btn-secondary" onClick={() => setDemo('')}>Leave demo</button>
         ) : null}

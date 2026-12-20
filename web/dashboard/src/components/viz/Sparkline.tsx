@@ -20,13 +20,17 @@ interface SparklineProps {
   /** Fix the bottom of the scale (counts start at 0). */
   floor?: number;
   empty?: string;
+  /** Per point, how many of something happened (e.g. deploys). Points with a count above 0 get a marker. */
+  markers?: readonly number[];
+  /** What a marker stands for, singular: "deploy". */
+  markerLabel?: string;
 }
 
 /**
  * A small line with an area and a marker on the latest point. The graphic is a
  * single image with a text summary; arrow keys read each point into a caption.
  */
-export default function Sparkline({ label, values, pointLabels, unit = '', tone = 'primary', height = 40, floor, empty = 'Not enough data yet.' }: SparklineProps) {
+export default function Sparkline({ label, values, pointLabels, unit = '', tone = 'primary', height = 40, floor, empty = 'Not enough data yet.', markers, markerLabel = 'event' }: SparklineProps) {
   const cursor = useCursor(values.length);
   const s = summarise(values);
   if (s.points < 2) {
@@ -46,13 +50,15 @@ export default function Sparkline({ label, values, pointLabels, unit = '', tone 
   const sel = at !== null ? points[at] : null;
   const readout =
     at !== null
-      ? `${pointLabels?.[at] ?? `Point ${at + 1}`}: ${values[at] === null ? 'no data' : `${values[at]}${unit}`}`
+      ? `${pointLabels?.[at] ?? `Point ${at + 1}`}: ${values[at] === null ? 'no data' : `${values[at]}${unit}`}${markers && markers[at] > 0 ? `; ${markers[at]} ${markerLabel}${markers[at] === 1 ? '' : 's'}` : ''}`
       : `Latest ${s.latest}${unit}. Low ${s.min}${unit}, high ${s.max}${unit}. Use the arrow keys to read each point.`;
-  const summary = `${label}: ${s.points} points, latest ${s.latest}${unit}, low ${s.min}${unit}, high ${s.max}${unit}.`;
+  const marked = markers ? markers.map((m, i) => (m > 0 ? i : -1)).filter((i) => i >= 0) : [];
+  const markNote = marked.length ? ` ${marked.length} ${marked.length === 1 ? 'day' : 'days'} had a ${markerLabel}.` : '';
+  const summary = `${label}: ${s.points} points, latest ${s.latest}${unit}, low ${s.min}${unit}, high ${s.max}${unit}.${markNote}`;
   const first = pointLabels?.[0];
   const lastLabel = pointLabels?.[values.length - 1];
   return (
-    <figure className="viz-spark" data-tone={tone}>
+    <figure className="viz-spark" data-tone={tone} data-marked={marked.length ? true : undefined}>
       <div
         style={{ height }}
         role="img"
@@ -84,6 +90,7 @@ export default function Sparkline({ label, values, pointLabels, unit = '', tone 
             aria-hidden
           />
         ) : null}
+        {marked.map((i) => (points[i] ? <i key={`m${i}`} className="viz-marker" style={{ left: `${(points[i]!.x / W) * 100}%` }} aria-hidden>▲</i> : null))}
         {sel ? <i className="viz-dot viz-dot-active" style={{ left: `${(sel.x / W) * 100}%`, top: `${(sel.y / height) * 100}%` }} aria-hidden /> : null}
       </div>
       {first && lastLabel ? (
@@ -95,6 +102,7 @@ export default function Sparkline({ label, values, pointLabels, unit = '', tone 
           <span>{lastLabel}</span>
         </div>
       ) : null}
+      {marked.length ? <p className="viz-key">▲ a day with a {markerLabel}</p> : null}
       <figcaption className="viz-readout" aria-live="polite">
         {readout}
       </figcaption>
