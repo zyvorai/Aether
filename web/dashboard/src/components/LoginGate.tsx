@@ -187,7 +187,7 @@ export default function LoginGate({ onAuthenticated, notice }: LoginGateProps) {
         <div className="login-aurora" aria-hidden />
         <div className="relative z-10 flex flex-col items-center">
           <div className="flex flex-col items-center">
-            <AetherIcon size={76} className="login-hero-extra mb-5 hidden drop-shadow-xl lg:block" />
+            <AetherIcon size={76} className="login-hero-icon mb-5 hidden drop-shadow-xl lg:block" />
             <AetherWordmark height={32} title="Aether" className="text-foreground" />
             <div className="mt-2 text-[11px] uppercase tracking-[0.14em] text-muted">Universal runtime control plane</div>
           </div>

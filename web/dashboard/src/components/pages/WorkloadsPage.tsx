@@ -7,6 +7,8 @@ import { useNavigate, useSearchParams } from 'react-router';
 import { Play, Square, Trash2, FileText, ClipboardCheck, Inbox, Plus, Rocket, FileCode2, Layers, Terminal, Info, Star, Download, LayoutGrid, List, ChevronDown, FilePen } from 'lucide-react';
 import { apiFetch, apiFetchSettled, apiPost, apiDelete, apiPut } from '../../utils/api';
 import { useQueryParam } from '../../utils/urlState';
+import { formatAge } from '../../utils/age';
+import CopyLinkButton from '../CopyLinkButton';
 import { viewToPath } from '../../utils/dashboardRoutes';
 import { markSpecValidated, markFirstDeploy, syncDeployFromWorkloads } from '../../utils/onboardingState';
 import { useAuth } from '../../contexts/AuthContext';
@@ -15,7 +17,9 @@ import {
   countAetherManaged,
   isAetherManaged,
   parseCreatedWorkloadName,
-  sortWorkloadsForDisplay,
+  sortWorkloads,
+  parseWorkloadSort,
+  WORKLOAD_SORTS,
 } from '../../utils/workloadFilters';
 import { clusterResourceName, hasClusterLogs, isShellableClusterKind } from '../../utils/clusterExec';
 import { getPinnedWorkloads, togglePinnedWorkload } from '../../utils/pinnedWorkloads';
@@ -77,6 +81,8 @@ function WorkloadsPage({ initialSelectedName, onClearInitialSelection, refreshKe
   const [clusterFilter, setClusterFilter] = useQueryParam('cluster', 'all');
   const [namespaceFilter, setNamespaceFilter] = useQueryParam('namespace', 'all');
   const [statusFilter, setStatusFilter] = useQueryParam('status', 'all');
+  const [sortParam, setSortParam] = useQueryParam('sort', 'problems');
+  const sortMode = parseWorkloadSort(sortParam);
   const [workloadParam, setWorkloadParam] = useQueryParam('workload');
   const [tabParam, setTabParam] = useQueryParam('tab');
   const [, setSearchParams] = useSearchParams();
@@ -537,7 +543,7 @@ function WorkloadsPage({ initialSelectedName, onClearInitialSelection, refreshKe
 
   const sourceFilterVal = sourceFilter as 'all' | 'aether' | 'cluster';
 
-  const filteredWorkloads = sortWorkloadsForDisplay(
+  const filteredWorkloads = sortWorkloads(
     workloads.filter((workload) => {
     const matchesSearch = !search || [
       workload.name,
@@ -560,6 +566,7 @@ function WorkloadsPage({ initialSelectedName, onClearInitialSelection, refreshKe
     const matchesPinned = !pinnedOnly || pinnedNames.includes(workload.name);
     return matchesSearch && matchesSource && matchesKind && matchesCluster && matchesNamespace && matchesStatus && matchesPinned;
     }),
+    sortMode,
   );
   const pinnedSet = new Set(pinnedNames);
   const displayWorkloads = [...filteredWorkloads].sort((a, b) => {
@@ -638,7 +645,7 @@ function WorkloadsPage({ initialSelectedName, onClearInitialSelection, refreshKe
       render: (w) => {
         const shortName = clusterResourceName(w.name);
         const locationLabel = [w.cluster, w.namespace].filter(Boolean).join('/');
-        const metaLabel = [w.kind, locationLabel || null].filter(Boolean).join(' · ');
+        const metaLabel = [w.kind, locationLabel || null, w.image].filter(Boolean).join(' · ');
         const pinned = pinnedSet.has(w.name);
         return (
           <div className="flex min-w-0 items-start gap-1.5">
@@ -680,13 +687,14 @@ function WorkloadsPage({ initialSelectedName, onClearInitialSelection, refreshKe
       render: (w) => <RuntimeBadge runtime={w.runtime} />,
     },
     {
-      key: 'image',
-      header: 'Image',
-      width: 220,
+      key: 'age',
+      header: 'Age',
+      width: 84,
+      sortValue: (w) => Date.parse(w.created_at) || 0,
       render: (w) => (
-        <code className="block w-fit max-w-full truncate rounded-md bg-surface px-2 py-1 text-xs text-muted" title={w.image}>
-          {w.image}
-        </code>
+        <span className="tabular-nums text-muted" title={w.created_at}>
+          {formatAge(w.created_at)}
+        </span>
       ),
     },
     {
@@ -785,10 +793,17 @@ function WorkloadsPage({ initialSelectedName, onClearInitialSelection, refreshKe
               <option value="attention">Needs attention</option>
               <option value="unknown">Status unknown</option>
             </select>
+            <select value={sortMode} onChange={(e) => setSortParam(e.target.value)} className={filterSelectClass} style={filterSelectStyle} data-testid="workloads-sort"
+              aria-label="Sort workloads">
+              {WORKLOAD_SORTS.map((o) => (
+                <option key={o.value} value={o.value}>{`Sort: ${o.label}`}</option>
+              ))}
+            </select>
           </>
         }
         actions={
           <>
+            <CopyLinkButton testId="workloads-copy-link" />
             <button
               type="button"
               data-testid="workloads-export-csv"

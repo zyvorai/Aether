@@ -20,6 +20,7 @@ import { isMacOSShell } from '../utils/macosBridge';
 import { useQueryParam } from '../utils/urlState';
 import { useAssistantChat } from '../hooks/useAssistantChat';
 import type { AgentStatusEntry } from '../types/api';
+import { scrollBehavior } from '../utils/motion';
 
 interface AssistantRailProps {
   collapsed?: boolean;
@@ -132,7 +133,7 @@ export default function AssistantRail({ collapsed: controlledCollapsed, onCollap
   }, [selectedAgent]);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    bottomRef.current?.scrollIntoView({ behavior: scrollBehavior() });
   }, [messages, loading]);
 
   const railVisibility = isMacOSShell() ? 'flex' : 'hidden xl:flex';

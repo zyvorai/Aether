@@ -11,6 +11,7 @@ import { WorkloadContextBanner, WorkloadScopedCrossLinks } from '../QueryContext
 import { apiPost } from '../../utils/api';
 import AssistantPlatformPanel from '../AssistantPlatformPanel';
 import AssistantPromptLibrary from '../AssistantPromptLibrary';
+import { scrollBehavior } from '../../utils/motion';
 
 interface ToolResult {
   tool: string;
@@ -108,7 +109,7 @@ function AssistantPage() {
         ]);
       } finally {
         setLoading(false);
-        setTimeout(() => bottomRef.current?.scrollIntoView({ behavior: 'smooth' }), 50);
+        setTimeout(() => bottomRef.current?.scrollIntoView({ behavior: scrollBehavior() }), 50);
       }
     },
     [loading, sessionId],

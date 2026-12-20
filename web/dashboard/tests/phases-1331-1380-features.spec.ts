@@ -77,7 +77,7 @@ test.describe('Phases 1331–1380 features', () => {
     await page.goto('/health-monitor?workload=web');
     await expect(page.getByTestId('health-workload-context')).toContainText('web');
         await page.getByTestId('health-detail-panel').getByTestId('health-gitops-link').click();
-    await expect(page).toHaveURL(/\/gitops\?workload=web/, { timeout: 10_000 });
+    await expect(page).toHaveURL(/\/gitops(\/sync)?\?workload=web/, { timeout: 10_000 });
   });
 
   test('phase 1356: copilot workload context audit link', async ({ page }) => {

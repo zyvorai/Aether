@@ -9,27 +9,25 @@ import {
   Boxes,
   ChevronDown,
   ChevronRight,
-  CircleCheck,
   CircleHelp,
   ClipboardCheck,
   FileCode2,
   RefreshCw,
   Rocket,
   Server,
-  Siren,
   Wrench,
   type LucideIcon,
 } from 'lucide-react';
 import { apiFetchSettled } from '../../utils/api';
 import { formatRelativeTime, formatTimestamp } from '../../utils/formatters';
-import { countByCondition, needsAttention } from '../../utils/workloadStatus';
+import { countByCondition } from '../../utils/workloadStatus';
 import type { AttentionSources } from '../../utils/attention';
 import AttentionPanel from '../overview/AttentionPanel';
 import type { AttentionQueue } from '../../types/operator';
 import WelcomeCard from '../overview/WelcomeCard';
-import FleetShape from '../overview/FleetShape';
 import FleetHero from '../overview/FleetHero';
 import FleetCharts from '../overview/FleetCharts';
+import SinceLastVisit from '../overview/SinceLastVisit';
 import Integrations from '../viz/Integrations';
 import Illustration from '../viz/Illustrations';
 import type { Tone } from '../layout/PageHero';
@@ -64,6 +62,8 @@ import type {
   Environment,
   ApiKeySummary,
 } from '../../types/api';
+import { modKeyLabel } from '../../utils/platformKeys';
+import { scrollBehavior } from '../../utils/motion';
 
 interface OverviewPageProps {
   username?: string;
@@ -114,7 +114,7 @@ function OverviewPage({ username = '', onNavigate, sseConnected = false, refresh
 
   const goFiltered = (view: AppView, params?: Record<string, string>) => {
     navigate(pathWithQuery(viewToPath(view), params ?? {}));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: scrollBehavior() });
   };
 
   const [workloads, setWorkloads] = useState<WorkloadResponse[]>([]);
@@ -334,24 +334,6 @@ function OverviewPage({ username = '', onNavigate, sseConnected = false, refresh
   const counts = sources.workloads ? countByCondition(sources.workloads) : null;
   const kpis: Array<{ label: string; value: number | null; tone?: 'danger' | 'success'; icon: LucideIcon; iconTone: Tone; testId: string; onClick: () => void }> = [
     { label: 'Workloads', value: sources.workloads?.length ?? null, icon: Boxes, iconTone: 'sky', testId: 'overview-kpi-workloads', onClick: () => onNavigate('workloads') },
-    {
-      icon: CircleCheck,
-      iconTone: 'emerald',
-      label: 'Running',
-      value: counts?.running ?? null,
-      tone: 'success',
-      testId: 'overview-kpi-running',
-      onClick: () => goFiltered('workloads', { status: 'running' }),
-    },
-    {
-      icon: Siren,
-      iconTone: 'pink',
-      label: 'Workloads needing attention',
-      value: sources.workloads?.filter((w) => needsAttention(w.status)).length ?? null,
-      tone: 'danger',
-      testId: 'overview-kpi-attention',
-      onClick: () => goFiltered('workloads', { status: 'attention' }),
-    },
     ...(counts && counts.unknown > 0
       ? [{ label: 'Status unknown', value: counts.unknown, icon: CircleHelp, iconTone: 'slate' as const, testId: 'overview-kpi-unknown', onClick: () => goFiltered('workloads', { status: 'unknown' }) }]
       : []),
@@ -420,6 +402,8 @@ function OverviewPage({ username = '', onNavigate, sseConnected = false, refresh
         <>
           <FleetHero workloads={sources.workloads} onRuntime={(runtime) => goFiltered('workloads', { q: runtime })} onWorkload={(name) => goFiltered('workloads', { q: name })} />
 
+          <SinceLastVisit events={sources.events} onChanges={() => goFiltered('operations', { tab: 'changes' })} onEvents={() => goFiltered('events')} />
+
           <AttentionPanel sources={sources} checkedAt={loadedAt} refreshing={loading} onRefresh={() => void load()} />
 
           <div className="kpi-grid" data-testid="overview-apple-highlights">
@@ -436,8 +420,6 @@ function OverviewPage({ username = '', onNavigate, sseConnected = false, refresh
             ))}
           </div>
 
-          <FleetShape workloads={sources.workloads} onRuntime={(runtime) => goFiltered('workloads', { q: runtime })} />
-
           <FleetCharts workloads={sources.workloads} events={sources.events} refreshKey={refreshKey} />
 
           <QuickActions
@@ -449,7 +431,11 @@ function OverviewPage({ username = '', onNavigate, sseConnected = false, refresh
 
           <WelcomeCard />
 
-          <CommandCenterBriefing onNavigate={onNavigate} refreshKey={refreshKey} clusterContext={clusterContext} />
+          <p className="kbd-hint" data-testid="overview-kbd-hint">
+            <kbd>?</kbd> all shortcuts · <kbd>{modKeyLabel}</kbd><kbd>K</kbd> search · <kbd>j</kbd> <kbd>k</kbd> move in tables
+          </p>
+
+          <CommandCenterBriefing onNavigate={onNavigate} refreshKey={refreshKey} clusterContext={clusterContext} listedWorkloads={sources.workloads?.length ?? 0} />
 
           <div className="grid items-start gap-5 xl:grid-cols-2">
             <RecentEvents events={sources.events} onRetry={() => void load()} goFiltered={goFiltered} />

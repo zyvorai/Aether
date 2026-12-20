@@ -154,6 +154,7 @@ import AlertsRulesPage from './components/pages/AlertsRulesPage';
 import AlertsTestPage from './components/pages/AlertsTestPage';
 import AlertsQueuePage from './components/pages/AlertsQueuePage';
 import BoardPage from './components/board/BoardPage';
+import { scrollBehavior } from './utils/motion';
 
 function AetherDashboard() {
   const navigate = useNavigate();
@@ -355,7 +356,7 @@ function AetherDashboard() {
   useEffect(() => {
     return subscribeMacOSNavigate((path) => {
       navigate(path);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: scrollBehavior() });
     });
   }, [navigate]);
 
@@ -421,7 +422,7 @@ function AetherDashboard() {
   const handleNavigate = useCallback(
     (view: AppView) => {
       navigate(viewToPath(view));
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: scrollBehavior() });
     },
     [navigate],
   );

@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Shorter Overview.** The fleet is counted once: the state and runtime bars and the Running and Needs-attention tiles are gone (the hero ring and chips say the same). New "Since you last looked" strip (changes and events newer than this browser's last visit; nothing on a first visit), deploy markers on the incidents chart, and a standing shortcut hint.
+- **Workloads**: sort control (problems first by default, name, newest, oldest; kept in the URL), an Age column, the image shown under the name, and a **Copy link** button (also on Events) that copies the address with its filters.
+- **Command Center briefing** no longer says "Connect workloads" when the page lists workloads the server has no health check for. Cloud no longer repeats its source line.
+- **Reduced motion** is honoured by every animation and transition and by scripted scrolling. The sign-in page no longer clips its app icon on a 900 px tall window.
 - **Overview hero names what to fix first**: when something is failing or degraded, up to three workloads appear as "Start with" chips that open the workload list. Heat tiles also differ by shape (cross for failing, exclamation mark for degraded, outline for stopped), not only colour.
 - **Charts state their takeaway.** The deploy and incident trend tiles say what the period showed ("9 deploys in 14 days; the last 7 days had 5, up from 4 ...") and print the first and last date and the scale; the severity chart says how many events were critical and the height of its tallest bar. `docs/design/UX-RESEARCH.md` lists what else was found weak and what was not built.
 - **Top bar fits a 320px phone** with every control still in it (tighter padding and 32px targets below 400px), so no page scrolls sideways.
