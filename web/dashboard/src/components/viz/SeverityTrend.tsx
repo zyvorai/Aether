@@ -48,6 +48,12 @@ export default function SeverityTrend({ events, buckets = 24, now = Date.now(), 
   const span = end - start;
   const totals = SEVS.map((s) => ({ ...s, n: cols.reduce((sum, c) => sum + c.counts[s.key], 0) }));
   const summary = `Events over time, ${fmt(start, span)} to ${fmt(end, span)}: ${totals.map((t) => `${t.n} ${t.label.toLowerCase()}`).join(', ')}. Busiest period had ${max}.`;
+  const total = totals.reduce((t, x) => t + x.n, 0);
+  const crit = totals[0].n;
+  const takeaway =
+    crit === 0
+      ? `${total} events, none critical.`
+      : `${crit} of ${total} events (${Math.round((crit / total) * 100)}%) were critical.`;
   const a = cursor.active;
   const readout =
     a === null
@@ -55,6 +61,7 @@ export default function SeverityTrend({ events, buckets = 24, now = Date.now(), 
       : `${fmt(cols[a].from, span)} to ${fmt(cols[a].to, span)}: ${SEVS.map((s) => `${cols[a].counts[s.key]} ${s.label.toLowerCase()}`).join(', ')}`;
   return (
     <figure className="viz-trend" data-testid={testId}>
+      <p className="viz-takeaway" data-testid="severity-takeaway">{takeaway}</p>
       <div role="img" aria-label={summary} tabIndex={0} className="viz-focus viz-trend-cols" onKeyDown={cursor.onKeyDown} onBlur={cursor.clear} onMouseLeave={cursor.clear}>
         {cols.map((c, i) => (
           <span key={i} className="viz-trend-col" data-active={a === i || undefined} onMouseEnter={() => cursor.set(i)} aria-hidden>
@@ -67,6 +74,7 @@ export default function SeverityTrend({ events, buckets = 24, now = Date.now(), 
       </div>
       <div className="viz-axis" aria-hidden>
         <span>{fmt(start, span)}</span>
+        <span>tallest bar: {max} {max === 1 ? 'event' : 'events'}</span>
         <span>{fmt(end, span)}</span>
       </div>
       <ul className="viz-legend" aria-label="Legend">

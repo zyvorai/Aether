@@ -6,7 +6,7 @@ import type { Event, WorkloadResponse } from '../../types/api';
 import type { ChangeFeed, IncidentList } from '../../types/operator';
 import { apiFetchSettled } from '../../utils/api';
 import { workloadCondition } from '../../utils/workloadStatus';
-import { bucketIndexes, heatGrid, meanPerBucket } from '../../utils/viz';
+import { bucketIndexes, countTakeaway, heatGrid, meanPerBucket } from '../../utils/viz';
 import Sparkline, { TrendTile } from '../viz/Sparkline';
 import SeverityTrend from '../viz/SeverityTrend';
 import HeatTable from '../viz/HeatTable';
@@ -65,10 +65,10 @@ export default function FleetCharts({ workloads, events, refreshKey = 0 }: { wor
   return (
     <section className="space-y-3" aria-label="Trends" data-testid="overview-trends">
       <div className="viz-tiles">
-        <TrendTile title={`Deploys per day, ${DAYS} days`} value={loading ? '…' : deploys ? String(sum(deploys)) : '—'} note="Only deploys made through Aether are recorded." testId="trend-deploys">
+        <TrendTile title={`Deploys per day, ${DAYS} days`} value={loading ? '…' : deploys ? String(sum(deploys)) : '—'} note="Only deploys made through Aether are recorded." takeaway={deploys ? countTakeaway(deploys, 'deploys') : undefined} testId="trend-deploys">
           {loading ? <p className="viz-empty">Loading…</p> : deploys ? <Sparkline label="Deploys per day" values={deploys} pointLabels={labels} floor={0} empty="No deploys recorded in this period." /> : <p className="viz-empty">The change feed could not be loaded.</p>}
         </TrendTile>
-        <TrendTile title={`Incidents opened per day`} value={loading ? '…' : opened ? String(sum(opened)) : '—'} testId="trend-incidents">
+        <TrendTile title={`Incidents opened per day`} value={loading ? '…' : opened ? String(sum(opened)) : '—'} takeaway={opened ? countTakeaway(opened, 'incidents') : undefined} testId="trend-incidents">
           {loading ? <p className="viz-empty">Loading…</p> : opened ? <Sparkline label="Incidents opened per day" values={opened} pointLabels={labels} floor={0} tone="danger" empty="No incidents in this period." /> : <p className="viz-empty">The incident log could not be loaded.</p>}
         </TrendTile>
         <TrendTile title="Time to recover (mean, minutes)" value={loading ? '…' : incidents && incidents !== 'failed' && incidents.recovery.mean_minutes !== null ? `${Math.round(incidents.recovery.mean_minutes)} min` : '—'} note="Days without a recovery are gaps, not zeros." testId="trend-mttr">

@@ -418,7 +418,7 @@ function OverviewPage({ username = '', onNavigate, sseConnected = false, refresh
 
       {!isEmptyPlatform || workloads.length > 0 ? (
         <>
-          <FleetHero workloads={sources.workloads} onRuntime={(runtime) => goFiltered('workloads', { q: runtime })} />
+          <FleetHero workloads={sources.workloads} onRuntime={(runtime) => goFiltered('workloads', { q: runtime })} onWorkload={(name) => goFiltered('workloads', { q: name })} />
 
           <AttentionPanel sources={sources} checkedAt={loadedAt} refreshing={loading} onRefresh={() => void load()} />
 

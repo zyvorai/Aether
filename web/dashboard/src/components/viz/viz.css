@@ -18,6 +18,8 @@
 [data-sev='info'] { --sev: var(--primary); }
 .viz-legend [data-sev] > span { color: var(--sev); }
 
+.viz-takeaway { margin: 0 0 0.5rem; font-size: 0.8125rem; line-height: 1.4; font-weight: 500; color: var(--foreground); }
+
 /* sparkline */
 .viz-spark { margin: 0; min-width: 0; }
 .viz-spark [role='img'] { position: relative; }

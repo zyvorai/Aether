@@ -32,14 +32,22 @@ const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
 export default function FleetHero({
   workloads,
   onRuntime,
+  onWorkload,
 }: {
   /** null when the workload list could not be loaded. */
   workloads: WorkloadResponse[] | null;
   onRuntime: (runtime: string) => void;
+  /** Open the workload list filtered to one workload name. */
+  onWorkload?: (name: string) => void;
 }) {
   if (workloads === null || workloads.length === 0) return null;
   const health = fleetHealth(workloads);
   const groups = groupByRuntime(workloads);
+  const problems = groups
+    .flatMap((g) => g.tiles)
+    .filter((t) => t.condition === 'failing' || t.condition === 'degraded')
+    .sort((a, b) => (a.condition === b.condition ? a.name.localeCompare(b.name) : a.condition === 'failing' ? -1 : 1));
+  const shown = problems.slice(0, 3);
   const present = new Set(groups.flatMap((g) => g.tiles.map((t) => t.condition)));
 
   return (
@@ -68,6 +76,20 @@ export default function FleetHero({
         <p className="fleet-hero-sub">
           {health.running} of {health.total} workloads running across {groups.length} {groups.length === 1 ? 'runtime' : 'runtimes'}.
         </p>
+
+        {problems.length > 0 ? (
+          <p className="fleet-hero-problems" data-testid="fleet-hero-problems">
+            <span>Start with</span>
+            {shown.map((t) => (
+              <button key={t.name} type="button" data-condition={t.condition} onClick={() => onWorkload?.(t.name)} disabled={!onWorkload} title={`${t.name}: ${t.status}`}>
+                <i aria-hidden />
+                {t.name}
+                <small>{CONDITION_LABEL[t.condition].toLowerCase()}</small>
+              </button>
+            ))}
+            {problems.length > shown.length ? <span>and {problems.length - shown.length} more</span> : null}
+          </p>
+        ) : null}
 
         <div className="fleet-heat">
           {groups.map((group) => (

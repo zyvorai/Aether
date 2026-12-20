@@ -49,6 +49,8 @@ export default function Sparkline({ label, values, pointLabels, unit = '', tone 
       ? `${pointLabels?.[at] ?? `Point ${at + 1}`}: ${values[at] === null ? 'no data' : `${values[at]}${unit}`}`
       : `Latest ${s.latest}${unit}. Low ${s.min}${unit}, high ${s.max}${unit}. Use the arrow keys to read each point.`;
   const summary = `${label}: ${s.points} points, latest ${s.latest}${unit}, low ${s.min}${unit}, high ${s.max}${unit}.`;
+  const first = pointLabels?.[0];
+  const lastLabel = pointLabels?.[values.length - 1];
   return (
     <figure className="viz-spark" data-tone={tone}>
       <div
@@ -84,6 +86,15 @@ export default function Sparkline({ label, values, pointLabels, unit = '', tone 
         ) : null}
         {sel ? <i className="viz-dot viz-dot-active" style={{ left: `${(sel.x / W) * 100}%`, top: `${(sel.y / height) * 100}%` }} aria-hidden /> : null}
       </div>
+      {first && lastLabel ? (
+        <div className="viz-axis" aria-hidden>
+          <span>{first}</span>
+          <span>
+            {floor === undefined ? `low ${s.min}${unit}` : `0 to ${s.max}${unit}`}
+          </span>
+          <span>{lastLabel}</span>
+        </div>
+      ) : null}
       <figcaption className="viz-readout" aria-live="polite">
         {readout}
       </figcaption>
@@ -96,12 +107,15 @@ export function TrendTile({
   title,
   value,
   note,
+  takeaway,
   children,
   testId,
 }: {
   title: string;
   value: string;
   note?: string;
+  /** One sentence that says what the chart shows; printed above it. */
+  takeaway?: string;
   children: React.ReactNode;
   testId?: string;
 }) {
@@ -111,6 +125,7 @@ export function TrendTile({
         <h3>{title}</h3>
         <strong>{value}</strong>
       </header>
+      {takeaway ? <p className="viz-takeaway">{takeaway}</p> : null}
       {children}
       {note ? <p className="viz-note">{note}</p> : null}
     </section>

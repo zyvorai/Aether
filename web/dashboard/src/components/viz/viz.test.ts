@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { createElement } from 'react';
+import { countTakeaway, halfCompare } from '../../utils/viz';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -178,5 +179,35 @@ describe('viz.css', () => {
     expect(css).toMatch(/\.integration-chip\s*\{[^}]*max-width: 100%/);
     expect(css).toMatch(/\.viz-heat-wrap\s*\{[^}]*overflow-x: auto/);
     expect(css).toMatch(/\.topo\s*\{[^}]*overflow-x: auto/);
+  });
+});
+
+describe('takeaways and axes', () => {
+  it('compares the newer half of a series with the older half', () => {
+    expect(halfCompare([1, 1, 3, 3])).toEqual({ older: 2, newer: 6, direction: 'up' });
+    expect(halfCompare([4, 4, 1, 0])?.direction).toBe('down');
+    expect(halfCompare([2, 2, 2, 2])?.direction).toBe('flat');
+    expect(halfCompare([1, 2, 3])).toBeNull();
+  });
+
+  it('says what a count series shows, and says so when there is nothing', () => {
+    expect(countTakeaway([0, 0, 0, 0], 'deploys')).toBe('No deploys in 4 days.');
+    expect(countTakeaway([1, 0, 2, 3], 'deploys')).toBe('6 deploys in 4 days; the last 2 days had 5, up from 1 in the 2 before.');
+    expect(countTakeaway([2, 2], 'incidents')).toBe('4 incidents in 2 days.');
+  });
+
+  it('prints the first and last label under a sparkline and a takeaway over a severity chart', () => {
+    const spark = renderToStaticMarkup(createElement(Sparkline, { label: 'x', values: [1, 2, 3], pointLabels: ['Dec 1', 'Dec 2', 'Dec 3'], floor: 0 }));
+    expect(spark).toContain('Dec 1');
+    expect(spark).toContain('Dec 3');
+    expect(spark).toContain('0 to 3');
+    const t = Date.now();
+    const events = [
+      { timestamp: new Date(t - 3600_000).toISOString(), severity: 'critical' },
+      { timestamp: new Date(t).toISOString(), severity: 'info' },
+    ];
+    const sev = renderToStaticMarkup(createElement(SeverityTrend, { events, now: t }));
+    expect(sev).toContain('1 of 2 events (50%) were critical.');
+    expect(sev).toContain('tallest bar');
   });
 });
