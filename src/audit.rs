@@ -83,11 +83,73 @@ impl std::fmt::Display for ActionResult {
     }
 }
 
-/// Audit log store
-#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+/// Audit log store.
+///
+/// Entries this build cannot read (an action or result written by a newer or
+/// different build, a missing field, ...) are not an error: they are counted in
+/// [`AuditLog::unreadable_entries`] and kept verbatim, so saving the log never
+/// drops them. They are never counted as verified.
+#[derive(Debug, Clone, Default)]
 pub struct AuditLog {
     events: Vec<AuditEvent>,
     next_id: u64,
+    /// Unreadable entries as `(position in the stored array, raw JSON)`.
+    unreadable: Vec<(usize, serde_json::Value)>,
+}
+
+#[derive(Serialize)]
+struct AuditLogOut {
+    events: Vec<serde_json::Value>,
+    next_id: u64,
+}
+
+#[derive(Deserialize)]
+struct AuditLogIn {
+    #[serde(default)]
+    events: Vec<serde_json::Value>,
+    #[serde(default)]
+    next_id: u64,
+}
+
+impl Serialize for AuditLog {
+    fn serialize<S: serde::Serializer>(&self, ser: S) -> Result<S::Ok, S::Error> {
+        let mut rows: Vec<serde_json::Value> = Vec::with_capacity(self.events.len());
+        for e in &self.events {
+            rows.push(serde_json::to_value(e).map_err(serde::ser::Error::custom)?);
+        }
+        // Put unreadable entries back where they were found.
+        for (idx, raw) in &self.unreadable {
+            let at = (*idx).min(rows.len());
+            rows.insert(at, raw.clone());
+        }
+        AuditLogOut {
+            events: rows,
+            next_id: self.next_id,
+        }
+        .serialize(ser)
+    }
+}
+
+impl<'de> Deserialize<'de> for AuditLog {
+    fn deserialize<D: serde::Deserializer<'de>>(de: D) -> Result<Self, D::Error> {
+        let raw = AuditLogIn::deserialize(de)?;
+        let mut events = Vec::with_capacity(raw.events.len());
+        let mut unreadable = Vec::new();
+        for (idx, value) in raw.events.into_iter().enumerate() {
+            match serde_json::from_value::<AuditEvent>(value.clone()) {
+                Ok(ev) => events.push(ev),
+                Err(e) => {
+                    tracing::warn!(index = idx, error = %e, "audit: unreadable entry kept as-is");
+                    unreadable.push((idx, value));
+                }
+            }
+        }
+        Ok(AuditLog {
+            events,
+            next_id: raw.next_id,
+            unreadable,
+        })
+    }
 }
 
 impl AuditLog {
@@ -98,7 +160,14 @@ impl AuditLog {
         Self {
             events: Vec::new(),
             next_id: 1,
+            unreadable: Vec::new(),
         }
+    }
+
+    /// Number of stored entries this build could not read (written by a newer
+    /// or different build). They are preserved on save but cannot be verified.
+    pub fn unreadable_entries(&self) -> usize {
+        self.unreadable.len()
     }
 
     /// Compute HMAC-SHA256 integrity hash for an event.
@@ -473,5 +542,67 @@ mod tests {
         let report = format_audit_report(&log, 10);
         assert!(report.contains("Audit Trail"));
         assert!(report.contains("DEPLOY"));
+    }
+
+    const MIXED: &str = r#"{
+  "events": [
+    {"id":1,"timestamp":"2026-01-01T00:00:00+00:00","action":"Deploy","workload":"web","runtime":null,"result":"Success","message":"ok","details":null},
+    {"id":2,"timestamp":"2026-01-01T00:01:00+00:00","action":"LicenseValid","workload":"-","runtime":null,"result":"Success","message":"newer build","details":null},
+    {"id":3,"timestamp":"2026-01-01T00:02:00+00:00","action":"Stop","workload":"web","runtime":null,"result":"Success","message":"ok","details":null}
+  ],
+  "next_id": 4
+}"#;
+
+    #[test]
+    fn unknown_variant_is_skipped_and_counted() {
+        let log: AuditLog = serde_json::from_str(MIXED).unwrap();
+        assert_eq!(log.events().len(), 2);
+        assert_eq!(log.unreadable_entries(), 1);
+        assert_eq!(log.summary().total_events, 2);
+        assert!(log.events().iter().all(AuditLog::verify_event_integrity));
+    }
+
+    #[test]
+    fn fully_known_file_has_no_unreadable_entries() {
+        let mut log = AuditLog::new();
+        log.record(
+            AuditAction::Deploy,
+            "a",
+            None,
+            ActionResult::Success,
+            "m",
+            None,
+        );
+        let json = serde_json::to_string(&log).unwrap();
+        let back: AuditLog = serde_json::from_str(&json).unwrap();
+        assert_eq!(back.unreadable_entries(), 0);
+        assert_eq!(back.events().len(), 1);
+    }
+
+    #[test]
+    fn unreadable_entries_survive_a_save_in_place() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("audit.json");
+        std::fs::write(&path, MIXED).unwrap();
+        let mut log = AuditLog::load(&path).unwrap();
+        log.record(
+            AuditAction::Start,
+            "web",
+            None,
+            ActionResult::Success,
+            "new",
+            None,
+        );
+        log.save(&path).unwrap();
+
+        let v: serde_json::Value =
+            serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+        let rows = v["events"].as_array().unwrap();
+        assert_eq!(rows.len(), 4);
+        assert_eq!(rows[1]["action"], "LicenseValid");
+        assert_eq!(rows[1]["message"], "newer build");
+        let again = AuditLog::load(&path).unwrap();
+        assert_eq!(again.unreadable_entries(), 1);
+        assert_eq!(again.events().len(), 3);
     }
 }

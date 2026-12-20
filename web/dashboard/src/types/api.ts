@@ -452,12 +452,16 @@ export interface AuditEvent {
 export interface AuditResponse {
   summary: AuditSummary;
   recent_events: AuditEvent[];
+  /** Entries written by a newer or different build that this server could not read. */
+  unreadable_entries?: number;
 }
 
 export interface AuditVerifyResponse {
   total: number;
   verified: number;
   tampered: number;
+  /** Stored entries this server could not read; they are not counted as verified. */
+  unreadable_entries?: number;
   integrity: string;
   tampered_events: Array<{
     id: number;

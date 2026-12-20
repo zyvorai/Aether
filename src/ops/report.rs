@@ -37,6 +37,8 @@ pub struct AuditCheck {
     pub events_in_window: usize,
     pub events_total: usize,
     pub failed_integrity: usize,
+    /// Entries written by a newer or different build, kept but not verified.
+    pub unreadable_entries: usize,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -187,6 +189,7 @@ pub fn build(dir: &Path, state: &StateStore, since: DateTime<Utc>) -> Result<Rep
                 .filter(|e| in_window(&e.timestamp))
                 .count(),
             events_total: audit.events().len(),
+            unreadable_entries: audit.unreadable_entries(),
             failed_integrity: audit
                 .events()
                 .iter()

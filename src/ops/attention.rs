@@ -213,6 +213,19 @@ pub fn build(dir: &Path, state: &StateStore) -> Result<Queue> {
             next: Some("aether audit".to_string()),
         });
     }
+    let unreadable = audit.unreadable_entries();
+    if unreadable > 0 {
+        items.push(Item {
+            level: Level::Warning,
+            workload: None,
+            kind: "audit-unreadable",
+            title: format!(
+                "{unreadable} audit entries written by a newer or different build could not be read"
+            ),
+            detail: "they are kept in the file but cannot be verified by this build".to_string(),
+            next: Some("aether audit".to_string()),
+        });
+    }
     sort(&mut items);
     Ok(Queue {
         generated_at: now.to_rfc3339(),
@@ -260,6 +273,24 @@ pub fn format_queue(q: &Queue) -> String {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn unreadable_audit_entries_are_reported_not_hidden() {
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::write(
+            dir.path().join("audit.json"),
+            r#"{"events":[{"id":1,"timestamp":"2026-01-01T00:00:00+00:00","action":"LicenseValid","workload":"-","runtime":null,"result":"Success","message":"x","details":null}],"next_id":2}"#,
+        )
+        .unwrap();
+        let queue = build(dir.path(), &StateStore::new()).unwrap();
+        let item = queue
+            .items
+            .iter()
+            .find(|i| i.kind == "audit-unreadable")
+            .unwrap();
+        assert!(item.title.starts_with("1 audit entries"));
+        assert!(queue.items.iter().all(|i| i.kind != "audit-integrity"));
+    }
+
     use super::*;
     use crate::ops::revisions::tests::{instance, spec};
     use crate::runtime::RuntimeKind;

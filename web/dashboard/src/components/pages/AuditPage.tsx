@@ -134,8 +134,16 @@ function AuditPage({ refreshKey }: { refreshKey?: number } = {}) {
       ? ''
       : `${leader.key} is ${Math.round((leader.count / auditTotal) * 100)}% of ${auditTotal} entries; ${auditFailures === 0 ? 'none failed' : `${auditFailures} failed (${Math.round((auditFailures / auditTotal) * 100)}%)`}.`;
 
+  const unreadable = Math.max(audit.unreadable_entries ?? 0, verify?.unreadable_entries ?? 0);
+
   return (
     <div>
+      {unreadable > 0 ? (
+        <div role="status" className="glass mb-4 text-sm text-warning" data-testid="audit-unreadable-notice">
+          {unreadable} {unreadable === 1 ? 'entry' : 'entries'} written by a newer or different build could not be read.
+          {' '}They are kept in the audit file untouched but are not shown or verified here.
+        </div>
+      ) : null}
       <StatStrip
         label="Audit summary"
         testId="audit-strip"
@@ -313,16 +321,22 @@ function AuditPage({ refreshKey }: { refreshKey?: number } = {}) {
         <div className="glass mb-6" data-testid="audit-verify-panel">
           <div className="text-xs uppercase tracking-wider text-subtle mb-2">Integrity verification</div>
           <div className="flex items-center gap-3 flex-wrap">
-            {verify.total === 0 ? (
+            {verify.total === 0 && unreadable === 0 ? (
               <>
                 <Badge text="NOTHING TO VERIFY" variant="muted" />
                 <span className="text-sm text-muted">No audit entries yet, so there is no chain to check.</span>
               </>
             ) : (
               <>
-                <Badge text={verify.integrity} variant={verify.integrity === 'VERIFIED' ? 'green' : 'red'} />
+                <Badge
+                  text={verify.integrity === 'VERIFIED' && unreadable > 0 ? 'INCOMPLETE' : verify.integrity}
+                  variant={
+                    verify.integrity === 'TAMPERED' ? 'red' : verify.integrity === 'VERIFIED' && unreadable === 0 ? 'green' : 'yellow'
+                  }
+                />
                 <span className="text-sm text-muted">
-                  {verify.verified} of {verify.total} events verified successfully
+                  {verify.verified} of {verify.total} readable events verified successfully
+                  {unreadable > 0 ? `; ${unreadable} unreadable ${unreadable === 1 ? 'entry was' : 'entries were'} not checked` : ''}
                 </span>
               </>
             )}

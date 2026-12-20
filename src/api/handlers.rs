@@ -2566,6 +2566,7 @@ pub(crate) async fn api_audit_list(Query(query): Query<AuditListQuery>) -> impl 
             let response = serde_json::json!({
                 "summary": summary,
                 "recent_events": recent,
+                "unreadable_entries": log.unreadable_entries(),
             });
             if use_page || query.workload.is_some() {
                 let json = match serde_json::to_string(&ApiResponse::success(response)) {
@@ -4759,11 +4760,22 @@ pub(crate) async fn api_audit_verify() -> impl IntoResponse {
                 }
             }
 
+            // Entries this build could not read were never checked, so a clean
+            // result over the rest must not claim the whole log is verified.
+            let unreadable = log.unreadable_entries();
+            let integrity = if !tampered.is_empty() {
+                "TAMPERED"
+            } else if unreadable > 0 {
+                "INCOMPLETE"
+            } else {
+                "VERIFIED"
+            };
             let result = serde_json::json!({
                 "total": total,
                 "verified": verified,
                 "tampered": tampered.len(),
-                "integrity": if tampered.is_empty() { "VERIFIED" } else { "TAMPERED" },
+                "unreadable_entries": unreadable,
+                "integrity": integrity,
                 "tampered_events": tampered,
             });
 
