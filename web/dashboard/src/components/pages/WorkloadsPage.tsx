@@ -794,7 +794,8 @@ function WorkloadsPage({ initialSelectedName, onClearInitialSelection, refreshKe
               <option value="unknown">Status unknown</option>
             </select>
             <select value={sortMode} onChange={(e) => setSortParam(e.target.value)} className={filterSelectClass} style={filterSelectStyle} data-testid="workloads-sort"
-              aria-label="Sort workloads">
+              aria-label={`Sort: ${WORKLOAD_SORTS.find((o) => o.value === sortMode)?.label ?? ""}`}
+              title="Sort workloads">
               {WORKLOAD_SORTS.map((o) => (
                 <option key={o.value} value={o.value}>{`Sort: ${o.label}`}</option>
               ))}

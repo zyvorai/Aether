@@ -65,27 +65,27 @@ export function BucketBars({
  * Horizontal bars for a short ranked list. Every row prints its label and count; the list has a
  * text summary, and the arrow keys move a highlight over the rows with a readout, as hover does.
  */
-export function BarList({ rows, label, tone = 'var(--tone-sky)' }: { rows: Array<{ key: string; count: number }>; label: string; tone?: string }) {
+export function BarList({ rows, label, tone = 'var(--tone-sky)', format = String }: { rows: Array<{ key: string; count: number }>; label: string; tone?: string; format?: (n: number) => string }) {
   const max = Math.max(1, ...rows.map((r) => r.count));
   const total = rows.reduce((a, r) => a + r.count, 0);
   const cur = useCursor(rows.length);
   const a = cur.active !== null ? rows[cur.active] : null;
-  const summary = `${label}: ${rows.map((r) => `${r.key} ${r.count}`).join(', ')}. Total ${total}.`;
+  const summary = `${label}: ${rows.map((r) => `${r.key} ${format(r.count)}`).join(', ')}. Total ${format(total)}.`;
   return (
     <div className="bar-list-wrap">
       <ul className="bar-list viz-focus" aria-label={summary} tabIndex={0} onKeyDown={cur.onKeyDown} onBlur={cur.clear} onMouseLeave={cur.clear}>
         {rows.map((r, i) => (
-          <li key={r.key} data-active={cur.active === i ? '' : undefined} title={`${r.key}: ${r.count}`} onMouseEnter={() => cur.set(i)}>
+          <li key={r.key} data-active={cur.active === i ? '' : undefined} title={`${r.key}: ${format(r.count)}`} onMouseEnter={() => cur.set(i)}>
             <span>{r.key}</span>
             <span className="bar-list-track" aria-hidden>
               <i style={{ width: `${(r.count / max) * 100}%`, background: tone }} />
             </span>
-            <span>{r.count}</span>
+            <span>{format(r.count)}</span>
           </li>
         ))}
       </ul>
       <p className="viz-readout" aria-hidden>
-        {a ? `${a.key}: ${a.count} of ${total} (${Math.round((a.count / Math.max(1, total)) * 100)}%)` : 'Arrow keys or hover for a value.'}
+        {a ? `${a.key}: ${format(a.count)} of ${format(total)} (${Math.round((a.count / Math.max(1, total)) * 100)}%)` : 'Arrow keys or hover for a value.'}
       </p>
     </div>
   );

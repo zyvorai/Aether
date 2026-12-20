@@ -252,12 +252,12 @@ export default function LoginGate({ onAuthenticated, notice }: LoginGateProps) {
 
       <section id="login-sign-in-chapter" className="login-chapter login-panel" aria-label="Sign in">
         <div className="w-full max-w-md">
-          <div className="mb-8 text-center">
+          <div className="login-panel-head mb-8 text-center">
             {/* Narrow screens put sign-in first, so the app icon leads here. */}
-            <AetherIcon size={56} className="mx-auto mb-5 lg:hidden" />
+            <AetherIcon size={56} className="login-panel-icon mx-auto mb-5 lg:hidden" />
             <p className="text-xs font-semibold uppercase tracking-[0.04em] text-primary">Aether console</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground">Welcome back</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
+            <p className="login-panel-lede mt-2 text-sm leading-relaxed text-muted">
               Sign in to manage workloads across every connected runtime.
             </p>
           </div>

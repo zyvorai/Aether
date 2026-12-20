@@ -127,6 +127,13 @@ function AuditPage({ refreshKey }: { refreshKey?: number } = {}) {
     ? Object.entries(audit.summary.events_by_action ?? {}).map(([key, count]) => ({ key, count })).sort((a, b) => b.count - a.count).slice(0, 4)
     : [];
 
+  const { total_events: auditTotal, failures: auditFailures } = audit.summary;
+  const leader = topActions[0];
+  const auditTakeaway =
+    auditTotal === 0 || !leader
+      ? ''
+      : `${leader.key} is ${Math.round((leader.count / auditTotal) * 100)}% of ${auditTotal} entries; ${auditFailures === 0 ? 'none failed' : `${auditFailures} failed (${Math.round((auditFailures / auditTotal) * 100)}%)`}.`;
+
   return (
     <div>
       <StatStrip
@@ -136,12 +143,17 @@ function AuditPage({ refreshKey }: { refreshKey?: number } = {}) {
           {
             label: 'Success rate',
             value: audit.summary.total_events > 0 ? `${Math.round((audit.summary.successes / audit.summary.total_events) * 100)}%` : '—',
-            tone: audit.summary.failures > 0 ? 'warning' : 'success',
+            tone: audit.summary.total_events === 0 ? undefined : audit.summary.failures > 0 ? 'warning' : 'success',
           },
           { label: 'Action types', value: Object.keys(audit.summary.events_by_action ?? {}).length },
         ]}
       >
-        {topActions.length > 0 ? <BarList label="Audit entries by action" rows={topActions} /> : null}
+        {topActions.length > 0 ? (
+          <>
+            <p className="viz-takeaway" data-testid="audit-takeaway">{auditTakeaway}</p>
+            <BarList label="Audit entries by action" rows={topActions} />
+          </>
+        ) : null}
       </StatStrip>
       <WorkloadContextBanner
         testId="audit-workload-context"
@@ -301,10 +313,19 @@ function AuditPage({ refreshKey }: { refreshKey?: number } = {}) {
         <div className="glass mb-6" data-testid="audit-verify-panel">
           <div className="text-xs uppercase tracking-wider text-subtle mb-2">Integrity verification</div>
           <div className="flex items-center gap-3 flex-wrap">
-            <Badge text={verify.integrity} variant={verify.integrity === 'VERIFIED' ? 'green' : 'red'} />
-            <span className="text-sm text-muted">
-              {verify.verified} of {verify.total} events verified successfully
-            </span>
+            {verify.total === 0 ? (
+              <>
+                <Badge text="NOTHING TO VERIFY" variant="muted" />
+                <span className="text-sm text-muted">No audit entries yet, so there is no chain to check.</span>
+              </>
+            ) : (
+              <>
+                <Badge text={verify.integrity} variant={verify.integrity === 'VERIFIED' ? 'green' : 'red'} />
+                <span className="text-sm text-muted">
+                  {verify.verified} of {verify.total} events verified successfully
+                </span>
+              </>
+            )}
             <button
               type="button"
               data-testid="audit-reverify"
