@@ -190,8 +190,8 @@ function ApplicationsPage({ refreshKey }: { refreshKey?: number } = {}) {
             </button>
           ))}
         </div>
-        <div className="flex items-center gap-2">
-          <div className="relative">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="relative max-w-full">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-subtle" />
             <input
               type="search"

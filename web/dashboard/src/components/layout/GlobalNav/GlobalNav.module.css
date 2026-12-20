@@ -76,7 +76,7 @@
 .inboxBtn { position: relative; }
 .inboxCount { position: absolute; top: 2px; right: 0; min-width: 16px; height: 16px; padding: 0 4px; display: grid; place-items: center; border-radius: var(--radius-pill); font-size: 10px; font-weight: 700; line-height: 1; color: var(--primary-foreground); background: var(--danger-fill); }
 
-.burger { display: none; }
+.burger { display: none; flex-shrink: 0; }
 
 @media (max-width: 1180px) {
   .searchText { display: none; }
@@ -99,6 +99,15 @@
 }
 @media (max-width: 420px) {
   .accountChevron { display: none; }
+}
+@media (max-width: 400px) {
+  /* Every control stays in the bar at 320px: tighter padding and 32px targets instead of an overflow. */
+  .gnavInner { padding: 0 4px; gap: 0; }
+  .mark { padding: 0 2px; }
+  .icon, .utils [data-testid='theme-toggle'] { width: 32px; height: 32px; }
+  .aiBtn { margin-right: 0; padding: 0 9px; }
+  .live { padding: 0 6px; }
+  .accountBtn { padding: 0 3px; }
 }
 @media (max-width: 479px) {
   /* The bar's nine controls need the room on a phone: keep the mark, drop the wordmark. */

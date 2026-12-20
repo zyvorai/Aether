@@ -59,10 +59,15 @@ export default function ChangesTab({ refreshKey, workloads }: { refreshKey?: num
                 />
                 <div>
                   <h3 className="mb-2 text-xs font-semibold text-muted">By kind</h3>
-                  <BarList rows={tallyBy(data.changes, (c) => c.kind)} />
+                  <BarList label="Changes by kind" rows={tallyBy(data.changes, (c) => c.kind)} />
                 </div>
               </div>
-            ) : null}
+            ) : (
+              // The feed is empty, so there is nothing to plot: say so instead of leaving a gap where the timeline belongs.
+              <p className="mb-3 text-sm text-muted" data-testid="changes-timeline-empty">
+                No timeline for this window: no changes were recorded in the last {since}.
+              </p>
+            )}
             <ChangeList changes={data.changes} empty="Nothing was recorded in this window. Only changes made through Aether are recorded." />
             {data.truncated ? (
               <p className="mt-3 text-sm text-muted">

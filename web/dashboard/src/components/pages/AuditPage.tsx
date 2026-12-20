@@ -141,7 +141,7 @@ function AuditPage({ refreshKey }: { refreshKey?: number } = {}) {
           { label: 'Action types', value: Object.keys(audit.summary.events_by_action ?? {}).length },
         ]}
       >
-        {topActions.length > 0 ? <BarList rows={topActions} /> : null}
+        {topActions.length > 0 ? <BarList label="Audit entries by action" rows={topActions} /> : null}
       </StatStrip>
       <WorkloadContextBanner
         testId="audit-workload-context"

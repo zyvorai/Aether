@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Top bar fits a 320px phone** with every control still in it (tighter padding and 32px targets below 400px), so no page scrolls sideways.
+- **Ranked bar lists** (changes by kind, audit actions, MCP calls per tool) print every label and count, carry a text summary, and read with the arrow keys. The Operations "What changed" tab says why there is no timeline when nothing was recorded.
 - **Top navigation replaces the sidebar.** Seven sections (Workspace, Deploy, Observe, Infrastructure, AI, Security, Platform) open full-width panels; phones get a section list. Pinned pages show at the top of each panel. The `[` shortcut and the sidebar width setting are gone.
 - **Shorter page names** (Status, Operations, Insights, Engine, Editor, Clusters, Fleet, Cost, Affinity, Drift, Health, Activity, Policy, Access, Audit).
 - **The Zyra name is removed.** The assistant is "AI" in the interface. **Breaking:** `/api/zyra/*` is now `/api/assistant/*` and the `/zyra` page is `/assistant`.
