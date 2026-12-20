@@ -243,3 +243,16 @@ export function countTakeaway(values: readonly (number | null)[], noun: string, 
   if (c.direction === 'flat') return `${base}; the last ${span} days matched the ${span} before (${c.newer}).`;
   return `${base}; the last ${span} days had ${c.newer}, ${c.direction === 'up' ? 'up' : 'down'} from ${c.older} in the ${span} before.`;
 }
+
+/** One sentence for the top of the health page, from the orchestrator summary. */
+export function healthTakeaway(s: { healthy: number; degraded: number; unhealthy: number; unknown: number; circuits_open: number }): string {
+  const total = s.healthy + s.degraded + s.unhealthy + s.unknown;
+  if (total === 0) return 'No workloads are under health checks yet.';
+  const rest = [
+    s.degraded ? `${s.degraded} degraded` : '',
+    s.unhealthy ? `${s.unhealthy} unhealthy` : '',
+    s.unknown ? `${s.unknown} unknown` : '',
+    s.circuits_open ? `${s.circuits_open} ${s.circuits_open === 1 ? 'circuit' : 'circuits'} open` : '',
+  ].filter(Boolean);
+  return `${s.healthy} of ${total} workloads healthy${rest.length ? `; ${rest.join(', ')}` : ''}.`;
+}

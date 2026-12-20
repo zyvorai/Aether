@@ -20,7 +20,8 @@ import PageLoading from '../PageLoading';
 import PageLoadError from '../PageLoadError';
 import { WorkloadContextBanner, WorkloadScopedCrossLinks } from '../QueryContextBanner';
 import type { HealthSummary, ManagedWorkload, HealthHistorySummary } from '../../types/api';
-import { SectionHeader } from '../layout/SectionHeader';
+import { BarList } from '../ui/Viz';
+import { healthTakeaway } from '../../utils/viz';
 
 function getHealthVariant(health: string): 'green' | 'yellow' | 'red' | 'muted' {
   const h = health.toLowerCase();
@@ -197,6 +198,12 @@ function HealthPage({ refreshKey }: { refreshKey?: number } = {}) {
     );
   }
 
+  const restartRows = [...workloads]
+    .filter((w) => w.restart_count > 0)
+    .sort((a, b) => b.restart_count - a.restart_count)
+    .slice(0, 5)
+    .map((w) => ({ key: w.name, count: w.restart_count }));
+
   return (
     <div>
       {hubBanner}
@@ -267,11 +274,7 @@ function HealthPage({ refreshKey }: { refreshKey?: number } = {}) {
       </WorkloadContextBanner>
       {summary && (
         <section className="mb-6">
-          <SectionHeader
-            label="Health"
-            title="Fleet status"
-            description="Orchestrator health checks and circuit breaker state"
-          />
+          <p className="viz-takeaway" data-testid="health-takeaway">{healthTakeaway(summary)}</p>
         <StatRibbon
           columns={5}
           items={[
@@ -282,6 +285,14 @@ function HealthPage({ refreshKey }: { refreshKey?: number } = {}) {
             { label: 'Circuits open', value: summary.circuits_open, tone: 'aether' },
           ]}
         />
+        {restartRows.length > 0 ? (
+          <div className="mt-4" data-testid="health-restarts">
+            <p className="viz-takeaway">
+              {restartRows[0].key} has restarted {restartRows[0].count} {restartRows[0].count === 1 ? 'time' : 'times'}, the most of {workloads.length} workloads.
+            </p>
+            <BarList label="Restart count by workload, as reported now" rows={restartRows} tone="var(--tone-amber)" />
+          </div>
+        ) : null}
         </section>
       )}
 
@@ -358,7 +369,7 @@ function HealthPage({ refreshKey }: { refreshKey?: number } = {}) {
                     <div className="flex flex-wrap items-center gap-1.5">
                       <RuntimeBadge runtime={w.runtime} />
                       <Badge text={w.circuit ?? 'unknown'} variant={getCircuitVariant(w.circuit ?? 'unknown')} />
-                      <span className="rounded-md glass-inset-surface border glass-divider px-2 py-0.5 text-[11px] text-muted">{w.restart_count} restarts</span>
+                      <span className="rounded-md glass-inset-surface border glass-divider px-2 py-0.5 text-[11px] text-muted">{w.restart_count} {w.restart_count === 1 ? 'restart' : 'restarts'}</span>
                     </div>
                   }
                 />

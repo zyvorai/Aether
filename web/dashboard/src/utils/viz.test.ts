@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { describe, expect, it } from 'vitest';
-import { approvalFunnel, bucketIndexes, heatGrid, layerGraph, linePath, meanPerBucket, nextCursor, severityOf, summarise } from './viz';
+import { healthTakeaway, approvalFunnel, bucketIndexes, heatGrid, layerGraph, linePath, meanPerBucket, nextCursor, severityOf, summarise } from './viz';
 
 describe('severityOf', () => {
   it('folds API words into three levels', () => {
@@ -94,5 +94,15 @@ describe('heatGrid', () => {
     expect(g.rows).toEqual(['podman', 'prod']);
     expect(g.cells.get('prod\u0000pay')).toMatchObject({ total: 2, running: 1, failing: 1 });
     expect(g.cols).toContain('no namespace');
+  });
+});
+
+describe('healthTakeaway', () => {
+  it('says so when nothing is checked', () => {
+    expect(healthTakeaway({ healthy: 0, degraded: 0, unhealthy: 0, unknown: 0, circuits_open: 0 })).toBe('No workloads are under health checks yet.');
+  });
+  it('counts only the states that are present', () => {
+    expect(healthTakeaway({ healthy: 3, degraded: 1, unhealthy: 0, unknown: 0, circuits_open: 1 })).toBe('3 of 4 workloads healthy; 1 degraded, 1 circuit open.');
+    expect(healthTakeaway({ healthy: 2, degraded: 0, unhealthy: 0, unknown: 0, circuits_open: 0 })).toBe('2 of 2 workloads healthy.');
   });
 });

@@ -137,6 +137,7 @@ function EventsPage({ refreshKey }: { refreshKey?: number } = {}) {
           label="Events summary"
           testId="events-strip"
           stats={[
+            { label: 'Critical', value: bySeverity('critical'), tone: bySeverity('critical') > 0 ? 'danger' : undefined },
             { label: 'Warnings', value: bySeverity('warning'), tone: bySeverity('warning') > 0 ? 'warning' : undefined },
             { label: 'Info', value: bySeverity('info') },
             { label: 'Categories', value: Object.keys(summary?.by_category ?? {}).length || new Set(events.map((e) => e.category)).size },
@@ -333,7 +334,7 @@ function EventsPage({ refreshKey }: { refreshKey?: number } = {}) {
       />
 
       {events.length === 0 ? (
-        <EmptyState art={<Illustration name="quiet" />} icon={<Inbox size={48} />} title="No events" description="No events have been recorded" />
+        <EmptyState art={<Illustration name="quiet" />} icon={<Inbox size={48} />} title="No events" description="Nothing has been recorded yet. Events appear when drift, policy, SLA or health checks find something." />
       ) : filtered.length === 0 ? (
         <EmptyState icon={<Inbox size={48} />} title="No matching events" description="Try adjusting search or severity filter" />
       ) : (

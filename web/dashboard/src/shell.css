@@ -507,6 +507,14 @@
 .login-scroll > .login-chapter { min-height: auto; flex-shrink: 0; scroll-snap-align: none; }
 .login-scroll > .login-panel { order: -1; padding-top: 4.5rem; }
 .login-scroll .login-scroll-cue { display: none; }
+/* Short phones and landscape: keep the Sign in button on the first screen. */
+@media (max-width: 1023px) and (max-height: 760px) {
+  .login-scroll > .login-panel { padding-top: 3.25rem; padding-bottom: 1.5rem; }
+  .login-panel-head { margin-bottom: 1rem; }
+  .login-panel-icon { width: 40px; height: 40px; margin-bottom: 0.75rem; }
+  .login-panel-head h2 { margin-top: 0.25rem; font-size: 1.5rem; }
+  .login-panel-lede { display: none; }
+}
 @media (min-width: 1024px) {
   .login-scroll { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-content: start; }
   .login-scroll > .login-chapter { min-height: 100dvh; }

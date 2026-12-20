@@ -8,6 +8,7 @@ import { apiFetch, apiPost } from '../utils/api';
 import { formatUSD } from '../utils/formatters';
 import { viewToPath } from '../utils/dashboardRoutes';
 import Badge from './Badge';
+import { BarList } from './ui/Viz';
 import type { CostApplyReport, CostOptimizeReport } from '../types/api';
 import GlassSection from './GlassSection';
 
@@ -36,6 +37,15 @@ export default function CostIntelligencePanel() {
 
   const totalSavings =
     report?.recommendations.reduce((sum, r) => sum + r.savings_monthly_usd, 0) ?? 0;
+
+  const savingsRows = [...(report?.recommendations ?? [])]
+    .sort((a, b) => b.savings_monthly_usd - a.savings_monthly_usd)
+    .slice(0, 5)
+    .map((r) => ({ key: r.workload, count: r.savings_monthly_usd }));
+  const savingsTakeaway =
+    savingsRows.length === 0 || totalSavings <= 0
+      ? ''
+      : `${savingsRows[0].key} accounts for ${formatUSD(savingsRows[0].count)} of ${formatUSD(totalSavings)} (${Math.round((savingsRows[0].count / totalSavings) * 100)}%) in potential monthly savings.`;
 
   async function applyPatches(dryRun: boolean) {
     setApplying(true);
@@ -130,8 +140,13 @@ export default function CostIntelligencePanel() {
       </div>
 
       {!report?.recommendations.length ? (
-        <p className="text-sm text-subtle">No cost optimizations identified — fleet placement looks efficient.</p>
+        <p className="text-sm text-subtle">No cost optimizations identified from the data available.</p>
       ) : (
+        <>
+        <div className="mb-4" data-testid="cost-savings-chart">
+          <p className="viz-takeaway">{savingsTakeaway}</p>
+          <BarList label="Potential monthly savings by workload, in US dollars" rows={savingsRows} tone="var(--tone-emerald)" format={formatUSD} />
+        </div>
         <ul className="space-y-3">
           {report.recommendations.slice(0, 5).map((rec) => (
             <li
@@ -165,6 +180,7 @@ export default function CostIntelligencePanel() {
             </li>
           ))}
         </ul>
+        </>
       )}
     </GlassSection>
   );
