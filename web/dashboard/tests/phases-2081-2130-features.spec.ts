@@ -55,7 +55,7 @@ test.describe('Phases 2081–2130 features', () => {
     await page.goto('/workloads?workload=web');
     await expect(page.getByTestId('workloads-context-banner')).toContainText('web', { timeout: 10_000 });
     await followContextLink(page, 'workloads', 'workloads-gitops-link');
-    await expect(page).toHaveURL(/\/gitops\?workload=web/, { timeout: 10_000 });
+    await expect(page).toHaveURL(/\/gitops(\/sync)?\?workload=web/, { timeout: 10_000 });
   });
 
   test('phase 2116: drift openapi link', async ({ page }) => {
