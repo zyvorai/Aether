@@ -1022,6 +1022,17 @@
   [data-condition='failing'] { --cond: var(--danger); }
   [data-condition='stopped'] { --cond: var(--border-strong); }
   [data-condition='unknown'] { --cond: color-mix(in srgb, var(--subtle) 55%, transparent); }
+  .fleet-hero-problems { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.5rem; margin: 1rem 0 0; font-size: 0.8125rem; color: var(--muted-foreground); }
+  .fleet-hero-problems button { display: inline-flex; align-items: center; gap: 0.4rem; max-width: 100%; padding: 0.25rem 0.7rem; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); background: var(--surface-elevated); color: var(--foreground); font-size: 0.8125rem; cursor: pointer; }
+  .fleet-hero-problems button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+  .fleet-hero-problems button i { width: 8px; height: 8px; border-radius: 2px; background: var(--cond); flex: none; }
+  .fleet-hero-problems button small { color: var(--muted-foreground); font-size: 0.75rem; }
+  /* shape cues so state is not carried by colour alone */
+  .fleet-heat-tile { display: grid; place-items: center; font-size: 12px; font-weight: 700; line-height: 1; color: var(--surface-elevated); }
+  .fleet-heat-tile[data-condition='failing']::after { content: '\00d7'; }
+  .fleet-heat-tile[data-condition='degraded']::after { content: '!'; }
+  .fleet-heat-tile[data-condition='stopped'] { background: transparent; box-shadow: inset 0 0 0 2px var(--border-strong); }
+  .fleet-heat-legend [data-condition='stopped'] i { background: transparent; box-shadow: inset 0 0 0 2px var(--border-strong); }
   .fleet-heat-legend { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-size: 0.75rem; color: var(--muted-foreground); }
   .fleet-heat-legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
   .fleet-heat-legend i { width: 10px; height: 10px; border-radius: 3px; background: var(--cond); }

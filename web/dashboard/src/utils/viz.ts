@@ -210,3 +210,36 @@ export function heatGrid(workloads: readonly HeatSource[], classify: (status: st
   }
   return { rows: [...rows].sort(), cols: [...cols].sort(), cells };
 }
+
+export interface HalfCompare {
+  /** Sum over the older half and the newer half (a middle point of an odd series is left out). */
+  older: number;
+  newer: number;
+  direction: 'up' | 'down' | 'flat';
+}
+
+/** Compares the newer half of a series with the older half. Null points count as nothing. Null when there are fewer than 4 points. */
+export function halfCompare(values: readonly (number | null)[]): HalfCompare | null {
+  if (values.length < 4) return null;
+  const h = Math.floor(values.length / 2);
+  const add = (a: readonly (number | null)[]) => a.reduce<number>((t, v) => t + (v ?? 0), 0);
+  const older = add(values.slice(0, h));
+  const newer = add(values.slice(values.length - h));
+  return { older, newer, direction: newer > older ? 'up' : newer < older ? 'down' : 'flat' };
+}
+
+/**
+ * One sentence that says what a count series shows, e.g. "9 in 14 days; the last 7 days had 3, up from 1 in the 7 before."
+ * `noun` is what is counted ("deploys"); `unitDays` the length of one point in days.
+ */
+export function countTakeaway(values: readonly (number | null)[], noun: string, unitDays = 1): string {
+  const total = values.reduce<number>((t, v) => t + (v ?? 0), 0);
+  const days = values.length * unitDays;
+  if (total === 0) return `No ${noun} in ${days} days.`;
+  const base = `${total} ${noun} in ${days} days`;
+  const c = halfCompare(values);
+  if (!c) return `${base}.`;
+  const span = Math.floor(values.length / 2) * unitDays;
+  if (c.direction === 'flat') return `${base}; the last ${span} days matched the ${span} before (${c.newer}).`;
+  return `${base}; the last ${span} days had ${c.newer}, ${c.direction === 'up' ? 'up' : 'down'} from ${c.older} in the ${span} before.`;
+}
