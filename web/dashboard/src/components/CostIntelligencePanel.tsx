@@ -80,7 +80,7 @@ export default function CostIntelligencePanel() {
       title="Cost Intelligence"
       subtitle="FinOps recommendations from utilization profiles and runtime placement."
       icon={<Sparkles className="h-5 w-5 text-success" />}
-      actions={<div className="flex items-center gap-3">
+      actions={<div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={() => void enforceBudget(true)}

@@ -85,9 +85,9 @@ export default function PlatformRecommendations({ items, loading }: PlatformReco
                     </span>
                   </div>
                   {item.detail ? (
-                    <p className="mt-1 text-xs text-muted leading-relaxed">{item.detail}</p>
+                    <p className="mt-1 text-xs text-muted leading-relaxed [overflow-wrap:anywhere]">{item.detail}</p>
                   ) : null}
-                  <p className="mt-2 text-sm text-foreground leading-relaxed">{item.action}</p>
+                  <p className="mt-2 text-sm text-foreground leading-relaxed [overflow-wrap:anywhere]">{item.action}</p>
                 </div>
                 <button
                   type="button"

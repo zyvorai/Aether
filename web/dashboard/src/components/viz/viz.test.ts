@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import Sparkline from './Sparkline';
 import SeverityTrend from './SeverityTrend';
 import EventTimeline from './EventTimeline';
+import { BarList } from '../ui/Viz';
 import Funnel from './Funnel';
 import HeatTable from './HeatTable';
 import TopologyGraph from './TopologyGraph';
@@ -68,6 +69,15 @@ describe('EventTimeline', () => {
   });
   it('says so when empty', () => {
     expect(html(createElement(EventTimeline, { label: 'x', items: [] }))).toContain('timeline-empty');
+  });
+});
+
+describe('BarList', () => {
+  it('prints each row and a text summary, and is one keyboard stop', () => {
+    const out = html(createElement(BarList, { label: 'Changes by kind', rows: [{ key: 'deploy', count: 3 }, { key: 'incident', count: 1 }] }));
+    expect(out).toContain('aria-label="Changes by kind: deploy 3, incident 1. Total 4."');
+    expect(out).toContain('tabindex="0"');
+    expect(out).toContain('Arrow keys or hover for a value.');
   });
 });
 

@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import type { ReactNode } from 'react';
+import '../viz/viz.css';
+import { useCursor } from '../viz/useCursor';
 
 export interface StripStat {
   label: string;
@@ -59,20 +61,32 @@ export function BucketBars({
   );
 }
 
-/** Horizontal bars for a short ranked list. */
-export function BarList({ rows, tone = 'var(--tone-sky)' }: { rows: Array<{ key: string; count: number }>; tone?: string }) {
+/**
+ * Horizontal bars for a short ranked list. Every row prints its label and count; the list has a
+ * text summary, and the arrow keys move a highlight over the rows with a readout, as hover does.
+ */
+export function BarList({ rows, label, tone = 'var(--tone-sky)' }: { rows: Array<{ key: string; count: number }>; label: string; tone?: string }) {
   const max = Math.max(1, ...rows.map((r) => r.count));
+  const total = rows.reduce((a, r) => a + r.count, 0);
+  const cur = useCursor(rows.length);
+  const a = cur.active !== null ? rows[cur.active] : null;
+  const summary = `${label}: ${rows.map((r) => `${r.key} ${r.count}`).join(', ')}. Total ${total}.`;
   return (
-    <ul className="bar-list">
-      {rows.map((r) => (
-        <li key={r.key}>
-          <span>{r.key}</span>
-          <span className="bar-list-track">
-            <i style={{ width: `${(r.count / max) * 100}%`, background: tone }} />
-          </span>
-          <span>{r.count}</span>
-        </li>
-      ))}
-    </ul>
+    <div className="bar-list-wrap">
+      <ul className="bar-list viz-focus" aria-label={summary} tabIndex={0} onKeyDown={cur.onKeyDown} onBlur={cur.clear} onMouseLeave={cur.clear}>
+        {rows.map((r, i) => (
+          <li key={r.key} data-active={cur.active === i ? '' : undefined} title={`${r.key}: ${r.count}`} onMouseEnter={() => cur.set(i)}>
+            <span>{r.key}</span>
+            <span className="bar-list-track" aria-hidden>
+              <i style={{ width: `${(r.count / max) * 100}%`, background: tone }} />
+            </span>
+            <span>{r.count}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="viz-readout" aria-hidden>
+        {a ? `${a.key}: ${a.count} of ${total} (${Math.round((a.count / Math.max(1, total)) * 100)}%)` : 'Arrow keys or hover for a value.'}
+      </p>
+    </div>
   );
 }

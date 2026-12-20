@@ -97,7 +97,7 @@ function McpCharts({ status }: { status: McpStatus }) {
       </section>
       <section className="viz-tile" aria-label="Calls per tool" data-testid="mcp-per-tool">
         <header><h3>Calls per tool</h3></header>
-        {perTool.length === 0 ? <p className="viz-empty">No calls yet.</p> : <BarList rows={perTool} />}
+        {perTool.length === 0 ? <p className="viz-empty">No calls yet.</p> : <BarList label="Calls per tool" rows={perTool} />}
       </section>
     </div>
   );
@@ -217,9 +217,9 @@ function McpPage({ refreshKey }: { refreshKey?: number } = {}) {
           <p className="text-sm text-muted">{status.tools.length} tools. Read tools run with viewer permissions; the rest only propose.</p>
         </CardHeader>
         <CardBody>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {status.tools.map((tool) => (
-              <li key={tool.name} className="rounded-xl border border-border p-3">
+              <li key={tool.name} className="min-w-0 rounded-xl border border-border p-3 [overflow-wrap:anywhere]">
                 <div className="flex items-center justify-between gap-2">
                   <code className="text-[13px] font-medium">{tool.name}</code>
                   {tool.annotations?.readOnlyHint ? <Badge variant="success">read-only</Badge> : <Badge variant="warning">needs approval</Badge>}
