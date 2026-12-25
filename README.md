@@ -1,9 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/social/aether-banner-dark.png">
-  <img src="docs/social/aether-banner-light.png" width="840" alt="Aether: one workload spec for Podman, Kubernetes and KubeVirt.">
-</picture>
+<img src="docs/assets/hero.svg" width="100%" alt="Aether: one workload spec for Podman, Kubernetes and KubeVirt.">
 
 [![CI](https://github.com/zyvorai/Aether/actions/workflows/ci.yml/badge.svg)](https://github.com/zyvorai/Aether/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/zyvorai/Aether?label=release&color=0071e3)](https://github.com/zyvorai/Aether/releases)
