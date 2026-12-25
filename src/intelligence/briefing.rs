@@ -83,7 +83,7 @@ impl FleetHealth {
     /// has a current check.
     pub fn pct(&self) -> Option<f64> {
         let checked = self.running + self.unhealthy;
-        (checked > 0).then(|| self.running as f64 * 100.0 / checked as f64)
+        (checked > 0).then_some(self.running as f64 * 100.0 / checked as f64)
     }
 }
 

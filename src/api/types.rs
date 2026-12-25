@@ -715,6 +715,15 @@ pub(crate) struct ApiKeySummary {
     pub(crate) created_at: String,
 }
 
+/// Query for `GET /api/cluster/cloud`.
+#[derive(Debug, serde::Deserialize)]
+pub(crate) struct ClusterCloudQuery {
+    /// Limit to one cluster context.
+    pub cluster: Option<String>,
+    /// `1`/`true` returns the deterministic demo fleet instead of reading clusters.
+    pub demo: Option<String>,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2145,13 +2154,4 @@ mod tests {
         assert!(json["data"].is_null());
         assert_eq!(json["error"], "unavailable");
     }
-}
-
-/// Query for `GET /api/cluster/cloud`.
-#[derive(Debug, serde::Deserialize)]
-pub(crate) struct ClusterCloudQuery {
-    /// Limit to one cluster context.
-    pub cluster: Option<String>,
-    /// `1`/`true` returns the deterministic demo fleet instead of reading clusters.
-    pub demo: Option<String>,
 }
