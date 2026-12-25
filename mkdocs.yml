@@ -9,6 +9,7 @@ site_dir: site
 exclude_docs: |
   /README.md
   /overrides/
+  /OVERVIEW.md
 copyright: Aether is a Zyvor product. &copy; 2026 Zyvor AI Labs Private Limited.
 theme:
   name: material
