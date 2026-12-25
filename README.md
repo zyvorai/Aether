@@ -21,7 +21,7 @@
 Aether takes one workload file, deploys it, shows what each runtime would ignore, moves it between runtimes and watches it afterwards. The screenshot is the real dashboard with sample data.
 
 > [!IMPORTANT]
-> Aether is **source-available, not open source**. Under the [Zyvor Production Licence v2.0](LICENSE), a paid Order is required before you copy, build, install, run, modify or deploy it, whatever the purpose. A 30-day trial is available on request from [sales@zyvor.dev](mailto:sales@zyvor.dev) (a paid evaluation Order at no charge). See [Licence and pricing](#licence-and-pricing).
+> Aether is **source-available, not open source**. Under the [Zyvor Production Licence v2.0](LICENSE), the [Free Use Addendum](FREE-USE-ADDENDUM.md) lets you evaluate for 60 days and use up to 3 nodes, production included, without an Order; beyond that a paid Order is required. Under the [Free Use Addendum](FREE-USE-ADDENDUM.md), evaluation is free for 60 days on any number of nodes (no production use), and use on up to 3 nodes for your own internal operations, production included, is free; beyond that a paid Order is needed. See [Licence and pricing](#licence-and-pricing).
 
 <a id="quick-start"></a>
 
@@ -95,7 +95,7 @@ Migration strategies are `immediate`, `blue-green` (default), `rolling` and `can
 
 **Free, with no order** ([Aether Free Use Addendum](FREE-USE-ADDENDUM.md)): evaluate on any number of nodes for 60 days (no production use), or run up to 3 nodes, production included. This applies where other text here says a paid order is needed.
 
-Aether is source-available under the [Zyvor Production Licence v2.0](LICENSE) (see [NOTICE](NOTICE)). A 30-day trial is available on request from sales@zyvor.dev (a paid evaluation Order at no charge); production and any other use needs a paid Order under the Zyvor Production Licence v2.0. Buy: [zyvor.dev/buy](https://zyvor.dev/buy).
+Aether is source-available under the [Zyvor Production Licence v2.0](LICENSE) (see [NOTICE](NOTICE)). Under the [Free Use Addendum](FREE-USE-ADDENDUM.md), evaluation is free for 60 days on any number of nodes (no production use), and use on up to 3 nodes for your own internal operations, production included, is free; beyond that a paid Order is needed. Buy: [zyvor.dev/buy](https://zyvor.dev/buy).
 
 **Price:** INR 59,999 per node per year incl. 18% GST in India; US$605 per node per year excl. tax elsewhere. Buy: [zyvor.dev/buy](https://zyvor.dev/buy#aether). Orders of USD 5,000 or more and quotes are invoiced in USD through Skydo.
 

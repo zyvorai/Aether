@@ -79,7 +79,7 @@ flowchart TB
 
 The image `ghcr.io/zyvorai/aether` is private to the Zyvor organisation. To
 request access, write to sales@zyvor.dev; the commands below assume access. Using
-it needs an Order under the
+it needs an Order beyond the free grants of the [Free Use Addendum](https://github.com/zyvorai/Aether/blob/main/FREE-USE-ADDENDUM.md) under the
 [Zyvor Production Licence v2.0](https://github.com/zyvorai/Aether/blob/main/LICENSE).
 
 ```bash
