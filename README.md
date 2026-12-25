@@ -2,6 +2,8 @@
 
 <img src="docs/assets/hero.svg" width="100%" alt="Aether: one workload spec for Podman, Kubernetes and KubeVirt.">
 
+<p align="center"><b>Write the workload once. See what each runtime would ignore <em>before</em> you move it.</b></p>
+
 [![CI](https://github.com/zyvorai/Aether/actions/workflows/ci.yml/badge.svg)](https://github.com/zyvorai/Aether/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/zyvorai/Aether?label=release&color=0071e3)](https://github.com/zyvorai/Aether/releases)
 [![License: Zyvor Production Licence v2.0](https://img.shields.io/badge/license-Zyvor_Production_Licence_v2.0-0071e3)](LICENSE)
@@ -39,15 +41,58 @@ Deploying, the dashboard (change its demo login first), migrating and uninstalli
 
 ## What you get
 
-| Feature | What it does |
-|---|---|
-| **One spec** | An `aether/v1` Workload file describes build, resources, network and allowed runtimes. [Schema](docs/reference/SCHEMA.md) |
-| **Portability check** | `aether portability` shows which fields each runtime honours, honours partly or ignores |
-| **Explained placement** | `aether decide --explain` scores the allowed runtimes, with reasons |
-| **Migration** | Immediate, blue-green, rolling or canary moves with health checks, and KubeVirt live migration |
-| **Status board** | A live tile per workload with uptime, incidents and holds. [Guide](docs/guides/operations/STATUS-BOARD.md) |
-| **Operations desk** | Incidents, change feed, previews, holds, revisions with rollback. [Guide](docs/guides/operations/OPERATIONS-DESK.md) |
-| **Governance** | Roles, OIDC / SAML / LDAP sign-in, hash-checked audit trail, encrypted secrets |
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**One spec**<br>
+An `aether/v1` Workload file describes build, resources, network and allowed runtimes. [Schema](docs/reference/SCHEMA.md)
+
+</td>
+<td width="50%" valign="top">
+
+**Portability check**<br>
+`aether portability` shows which fields each runtime honours, honours partly or ignores
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**Explained placement**<br>
+`aether decide --explain` scores the allowed runtimes, with reasons
+
+</td>
+<td width="50%" valign="top">
+
+**Migration**<br>
+Immediate, blue-green, rolling or canary moves with health checks, and KubeVirt live migration
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**Status board**<br>
+A live tile per workload with uptime, incidents and holds. [Guide](docs/guides/operations/STATUS-BOARD.md)
+
+</td>
+<td width="50%" valign="top">
+
+**Operations desk**<br>
+Incidents, change feed, previews, holds, revisions with rollback. [Guide](docs/guides/operations/OPERATIONS-DESK.md)
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+**Governance**<br>
+Roles, OIDC / SAML / LDAP sign-in, hash-checked audit trail, encrypted secrets
+
+</td>
+</tr>
+</table>
 
 ## Runtime support and limits
 
@@ -70,6 +115,18 @@ Migration strategies are `immediate`, `blue-green` (default), `rolling` and `can
 - Audit hash checks catch careless edits, not an attacker who can rewrite the file and recompute them.
 - Some "apply" actions behind the intelligence panels are not implemented; they are reported as skipped.
 - Runtime scores are rule-based estimates from the spec, not benchmarks.
+
+## How it works
+
+```mermaid
+flowchart LR
+  W["workload.yaml<br/>aether/v1"] --> V["validate +<br/>portability"]
+  V --> D["decide --explain<br/>scores allowed runtimes"]
+  D --> P["Podman"]
+  D --> K["Kubernetes"]
+  D --> KV["KubeVirt"]
+  P & K & KV --> B["status board<br/>incidents, revisions, holds"]
+```
 
 ## Documentation
 
