@@ -226,7 +226,7 @@ async function main() {
   // —— Close ——
   await gotoPath(page, '/');
   await caption(page, 'Aether — one spec, any runtime, zero lock-in.', 3200);
-  await caption(page, 'zyvor.dev  ·  Book a demo', 3600);
+  await caption(page, 'zyvor.dev', 3600);
   await page.screenshot({ path: join(SHOTS, '10-close.png') });
 
   await page.close();

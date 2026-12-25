@@ -278,8 +278,6 @@ If Aether helps you, you can donate any amount you like: <https://zyvor.dev/dona
 <div align="center">
 
 **[Product page](https://zyvorai.github.io/Aether/)** ·
-**[Book a demo](https://zyvor.dev/schedule)** ·
-**[30-day PoC](https://zyvor.dev/poc)** ·
 **[zyvor.dev](https://zyvor.dev)**
 
 <sub>By Zyvor AI Labs Private Limited. Podman, Docker, Kubernetes and KubeVirt are trademarks of their respective owners.</sub>
