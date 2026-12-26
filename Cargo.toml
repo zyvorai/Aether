@@ -36,7 +36,7 @@ reqwest = { version = "0.13", features = ["json", "blocking", "form", "query"] }
 # API Server
 axum = { version = "0.8", features = ["ws"] }
 axum-server = { version = "0.9", features = ["tls-rustls"] }
-rustls = { version = "0.23", default-features = false, features = ["ring", "logging", "std", "tls12"] }
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "logging", "std", "tls12"] }
 tower = { version = "0.5", features = ["util", "limit"] }
 tower-http = { version = "0.7", features = ["fs", "cors"] }
 
@@ -93,7 +93,7 @@ ed25519-dalek = "3"
 flate2 = "1.1"
 rsa = { version = "0.10", features = ["pkcs1v15"] }
 x509-parser = "0.18"
-ldap3 = { version = "0.12", default-features = false, features = ["sync", "tls-rustls-ring"] }
+ldap3 = { version = "0.12", default-features = false, features = ["sync", "tls-rustls-aws-lc-rs"] }
 
 [dev-dependencies]
 tempfile = "3.27"
