@@ -7,6 +7,7 @@ use crate::assistant::provider::{LlmProvider, RuleBasedProvider};
 use crate::assistant::providers::adapters::{
     AnthropicProvider, GeminiProvider, OllamaProvider, OpenAiCompatibleProvider,
 };
+use crate::assistant::providers::models;
 use crate::secrets::SecretStore;
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
@@ -179,7 +180,7 @@ fn bootstrap_from_env() -> AssistantProviderRegistry {
             organization_id: std::env::var("OPENAI_ORG_ID").ok(),
             deployment_name: None,
             default_model: std::env::var("AETHER_LLM_MODEL")
-                .unwrap_or_else(|_| "gpt-4o-mini".into()),
+                .unwrap_or_else(|_| models::OPENAI_DEFAULT.into()),
             enabled: true,
             priority: 10,
             api_key_configured: true,
@@ -199,7 +200,7 @@ fn bootstrap_from_env() -> AssistantProviderRegistry {
             organization_id: None,
             deployment_name: None,
             default_model: std::env::var("AETHER_LLM_MODEL")
-                .unwrap_or_else(|_| "claude-sonnet-4-20250514".into()),
+                .unwrap_or_else(|_| models::ANTHROPIC_DEFAULT.into()),
             enabled: true,
             priority: 20,
             api_key_configured: true,
@@ -317,6 +318,21 @@ pub fn build_provider(config: &AssistantProviderConfig) -> Option<Box<dyn LlmPro
             .unwrap_or_else(|| config.default_model.clone())
     } else {
         config.default_model.clone()
+    };
+    let vendors_own = matches!(
+        config.kind,
+        AssistantProviderKind::Openai
+            | AssistantProviderKind::Anthropic
+            | AssistantProviderKind::Gemini
+    ) && config
+        .kind
+        .default_base_url()
+        .map(|u| u.trim_end_matches('/'))
+        == Some(base.trim_end_matches('/'));
+    let model = if vendors_own {
+        models::current(&model).to_string()
+    } else {
+        model
     };
 
     match config.kind {

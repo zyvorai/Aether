@@ -62,7 +62,7 @@ const EMPTY: AssistantProviderConfig = {
   id: '',
   kind: 'openai',
   display_name: '',
-  default_model: 'gpt-4o-mini',
+  default_model: 'gpt-6-luna',
   enabled: true,
   priority: 10,
 };

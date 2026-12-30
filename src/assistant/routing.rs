@@ -3,6 +3,7 @@
 
 //! AI intelligent routing — task classification and provider/agent selection.
 
+use crate::assistant::providers::models;
 use crate::assistant::providers::{AssistantProviderKind, AssistantProviderRegistry};
 use serde::{Deserialize, Serialize};
 
@@ -144,10 +145,10 @@ pub fn route_message(message: &str, agent_override: Option<&str>) -> RoutingDeci
         route_agent(message, agent_override);
     let provider_kind = preferred_provider_kind(task);
     let model_hint = match provider_kind {
-        AssistantProviderKind::Anthropic => "claude-sonnet-4-20250514".into(),
-        AssistantProviderKind::Openai => "gpt-4o-mini".into(),
-        AssistantProviderKind::Gemini => "gemini-2.0-flash".into(),
-        AssistantProviderKind::Xai => "grok-2".into(),
+        AssistantProviderKind::Anthropic => models::ANTHROPIC_DEFAULT.into(),
+        AssistantProviderKind::Openai => models::OPENAI_DEFAULT.into(),
+        AssistantProviderKind::Gemini => models::GEMINI_DEFAULT.into(),
+        AssistantProviderKind::Xai => models::XAI_DEFAULT.into(),
         AssistantProviderKind::Ollama => "llama3.2".into(),
         _ => "default".into(),
     };

@@ -3,6 +3,7 @@
 
 //! Pluggable LLM providers for the copilot.
 
+use crate::assistant::providers::models;
 use anyhow::{Context, Result};
 use async_trait::async_trait;
 use serde::{Deserialize, Serialize};
@@ -60,7 +61,7 @@ impl OpenAiProvider {
     pub fn from_env() -> Self {
         Self {
             api_key: std::env::var("OPENAI_API_KEY").unwrap_or_default(),
-            model: std::env::var("AETHER_LLM_MODEL").unwrap_or_else(|_| "gpt-4o-mini".into()),
+            model: std::env::var("AETHER_LLM_MODEL").unwrap_or_else(|_| models::OPENAI_DEFAULT.into()),
             base_url: std::env::var("AETHER_OPENAI_BASE_URL")
                 .unwrap_or_else(|_| "https://api.openai.com/v1".into()),
         }
@@ -71,11 +72,21 @@ impl OpenAiProvider {
 impl LlmProvider for OpenAiProvider {
     async fn chat(&self, messages: &[ChatMessage], tools_json: &serde_json::Value) -> Result<LlmResponse> {
         let client = reqwest::Client::new();
-        let body = serde_json::json!({
-            "model": self.model,
+        // A model named in the environment may have been retired since.
+        let official = self.base_url.trim_end_matches('/') == "https://api.openai.com/v1";
+        let model = if official {
+            models::current(&self.model)
+        } else {
+            &self.model
+        };
+        let mut body = serde_json::json!({
+            "model": model,
             "messages": messages,
             "tools": tools_json,
         });
+        if let Some(effort) = models::chat_reasoning_effort(model) {
+            body["reasoning_effort"] = effort.into();
+        }
         let url = format!("{}/chat/completions", self.base_url.trim_end_matches('/'));
         let resp: serde_json::Value = client
             .post(&url)
