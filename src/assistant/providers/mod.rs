@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 pub mod adapters;
+pub mod models;
 pub mod registry;
 
 pub use registry::{
