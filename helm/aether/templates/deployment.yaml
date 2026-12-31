@@ -52,6 +52,8 @@ spec:
           {{- toYaml .Values.apiServer.args | nindent 10 }}
         {{- end }}
         env:
+        - name: AETHER_DEMO_AUTH
+          value: {{ ternary "1" "0" .Values.auth.demoLogin | quote }}
         - name: AETHER_NAMESPACE
           value: {{ .Values.aether.namespace | quote }}
         - name: RUST_LOG
