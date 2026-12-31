@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#232936"/><stop offset="1" stop-color="#0b0d12"/>
+    </linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb067"/><stop offset="1" stop-color="#f26a0f"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <rect x="101.5" y="101.5" width="821" height="821" rx="183.5" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="3"/>
+  <!-- an A-shaped apex joining two linked nodes: one spec, running workload -->
+  <path d="M292 700 L512 292 L732 700" fill="none" stroke="url(#a)" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M512 510 L512 700" stroke="#fb923c" stroke-opacity="0.45" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="512" cy="510" r="44" fill="#ffd2a8"/>
+  <circle cx="512" cy="700" r="52" fill="url(#a)"/>
+</svg>
