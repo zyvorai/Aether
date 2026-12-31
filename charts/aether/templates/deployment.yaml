@@ -33,6 +33,11 @@ spec:
           env:
             - name: RUST_LOG
               value: "info"
+            - name: AETHER_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.auth.existingSecret | default .Values.auth.secretName }}
+                  key: api-key
             {{- if or .Values.license.key .Values.license.existingSecret }}
             - name: AETHER_LICENSE_KEY
               valueFrom:

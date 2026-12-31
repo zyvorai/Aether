@@ -8,6 +8,9 @@ Access the API:
   http://localhost:8080
 {{- end }}
 
+The API requires a key. Read it with:
+  kubectl -n {{ .Release.Namespace }} get secret {{ .Values.auth.existingSecret | default .Values.auth.secretName }} -o jsonpath='{.data.api-key}' | base64 -d; echo
+
 Check health:
   kubectl -n {{ .Release.Namespace }} logs deployment/{{ include "aether.fullname" . }} | head -5
 

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- `charts/aether` now sets an API key. It did not pass `auth.apiKey` to the server, so the API it exposed on a NodePort accepted unauthenticated requests. Upgrading generates a key (or set `auth.apiKey` / `auth.existingSecret`); clients must then send it as a bearer token.
+
 ### Changed
 - **Shorter Overview.** The fleet is counted once: the state and runtime bars and the Running and Needs-attention tiles are gone (the hero ring and chips say the same). New "Since you last looked" strip (changes and events newer than this browser's last visit; nothing on a first visit), deploy markers on the incidents chart, and a standing shortcut hint.
 - **Workloads**: sort control (problems first by default, name, newest, oldest; kept in the URL), an Age column, the image shown under the name, and a **Copy link** button (also on Events) that copies the address with its filters.

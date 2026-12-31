@@ -27,8 +27,13 @@ tls:
   enabled: false
 
 auth:
+  # API key clients send as "Authorization: Bearer <key>". Left empty, a random
+  # key is generated on the first install and kept on upgrades. Set it if you
+  # deploy with `helm template` or a GitOps tool that cannot read the cluster.
   apiKey: ""
   secretName: "aether-api-key"
+  # Name of a Secret you manage, with the key "api-key". No Secret is created.
+  existingSecret: ""
 
 license:
   key: ""           # licence key received from sales@zyvor.dev
