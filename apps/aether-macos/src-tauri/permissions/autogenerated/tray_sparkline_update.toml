@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-tray-sparkline-update"
+description = "Enables the tray_sparkline_update command without any pre-configured scope."
+commands.allow = ["tray_sparkline_update"]
+
+[[permission]]
+identifier = "deny-tray-sparkline-update"
+description = "Denies the tray_sparkline_update command without any pre-configured scope."
+commands.deny = ["tray_sparkline_update"]
