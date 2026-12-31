@@ -9,6 +9,7 @@ import { viewToPath } from '../utils/dashboardRoutes';
 import Badge from './Badge';
 import GlassSection from './GlassSection';
 import type { HealerExecuteReport, HealerPreviewReport, RemediationPlan } from '../types/api';
+import { askConfirm } from '../utils/macosBridge';
 
 export default function SelfHealingPanel() {
   const [preview, setPreview] = useState<HealerPreviewReport | null>(null);
@@ -55,7 +56,7 @@ export default function SelfHealingPanel() {
 
   async function runHealer(dryRun: boolean) {
     if (!dryRun) {
-      const ok = window.confirm(
+      const ok = await askConfirm(
         'Execute self-healing actions now? Live restarts require autonomy policy approval.',
       );
       if (!ok) return;

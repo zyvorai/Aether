@@ -7,6 +7,7 @@ import { apiFetch, apiPost } from '../utils/api';
 import Badge from './Badge';
 import type { GitOpsAgentExecuteReport, GitOpsAgentSyncReport } from '../types/api';
 import GlassSection from './GlassSection';
+import { askConfirm } from '../utils/macosBridge';
 
 export default function GitOpsAgentPanel() {
   const [plan, setPlan] = useState<GitOpsAgentSyncReport | null>(null);
@@ -26,7 +27,7 @@ export default function GitOpsAgentPanel() {
 
   async function sync(dryRun: boolean) {
     if (!dryRun) {
-      const ok = window.confirm('Execute GitOps agent sync? Drift reconcile requires autonomy policy.');
+      const ok = await askConfirm('Execute GitOps agent sync? Drift reconcile requires autonomy policy.');
       if (!ok) return;
     }
     setExecuting(true);

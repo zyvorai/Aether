@@ -4,6 +4,7 @@
 import type { ApiResponse, AuthStatus } from '../types/api';
 import { getActiveTenantId } from './tenantContext';
 import { describeFetchFailure } from './fetchFailure';
+import { askConfirm } from './macosBridge';
 
 const BASE = '/api';
 export const DEFAULT_DASHBOARD_USERNAME = 'admin';
@@ -277,7 +278,7 @@ export async function confirmDestructive(label: string): Promise<boolean> {
   if (!safety?.mutation_confirm_required) {
     return true;
   }
-  return window.confirm(
+  return askConfirm(
     `${label}\n\nThe server requires explicit confirmation for this action. Continue?`,
   );
 }

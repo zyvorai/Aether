@@ -11,6 +11,7 @@ import { pathWithQuery } from '../utils/urlState';
 import Badge from './Badge';
 import type { EvolutionExecuteReport, EvolutionStatus } from '../types/api';
 import GlassSection from './GlassSection';
+import { askConfirm } from '../utils/macosBridge';
 
 export default function AutonomousPlacementPanel() {
   const [status, setStatus] = useState<EvolutionStatus | null>(null);
@@ -32,7 +33,7 @@ export default function AutonomousPlacementPanel() {
 
   async function runEvolution(dryRun: boolean) {
     if (!dryRun) {
-      const ok = window.confirm('Execute autonomous migrations? Requires evolution autonomy policy.');
+      const ok = await askConfirm('Execute autonomous migrations? Requires evolution autonomy policy.');
       if (!ok) return;
     }
     setExecuting(true);
