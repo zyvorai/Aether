@@ -1,3 +1,5 @@
+// No release binaries are published: host your own build and set AETHER_BINARY_URL
+// (see docs/getting-started/01-Installation.md).
 // Jenkins Pipeline for Aether Deployment
 // Demonstrates declarative pipeline with parallel stages and deployment strategies
 
@@ -59,7 +61,7 @@ pipeline {
                 script {
                     sh '''
                         if ! command -v aether &> /dev/null; then
-                            curl -LO https://github.com/ssahani/aether/releases/download/v${AETHER_VERSION}/aether-linux-amd64
+                            curl -fL "${AETHER_BINARY_URL:?set it to your own aether build}" -o aether-linux-amd64
                             chmod +x aether-linux-amd64
                             sudo mv aether-linux-amd64 /usr/local/bin/aether
                         fi

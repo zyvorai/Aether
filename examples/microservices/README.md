@@ -97,9 +97,10 @@ Complete e-commerce application demonstrating Aether multi-runtime deployment wi
 
 ```bash
 # Install Aether
-curl -LO https://github.com/zyvorai/Aether/releases/latest/download/aether-linux-amd64
-chmod +x aether-linux-amd64
-sudo mv aether-linux-amd64 /usr/local/bin/aether
+# No release binaries are published: build from a clone of the repository root
+(cd web/dashboard && npm ci && npm run build)
+cargo build --release
+sudo install -m 0755 target/release/aether /usr/local/bin/aether
 
 # Configure Kubernetes access
 export KUBECONFIG=~/.kube/config

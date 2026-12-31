@@ -26,7 +26,7 @@ Aether can be deployed in multiple ways:
 
 ### Quick Start
 
-> The `ghcr.io/zyvorai/aether` container image and Helm chart are not publicly available. To request access, write to sales@zyvor.dev. Release binaries are on the [Releases](https://github.com/zyvorai/Aether/releases) page.
+> The `ghcr.io/zyvorai/aether` container image and Helm chart are not publicly available. To request access, write to sales@zyvor.dev. No release binaries are published either; see [Installation](../getting-started/01-Installation.md) to build from source.
 
 ```bash
 # Pull latest image
@@ -77,23 +77,17 @@ volumes:
 
 ## 2. Binary Installation
 
-### Download from GitHub Releases
+### Build from source
+
+No release binaries are published. Build from a clone; see
+[Installation](../getting-started/01-Installation.md) for the prerequisites.
 
 ```bash
-# Linux (amd64)
-curl -L https://github.com/zyvorai/Aether/releases/latest/download/aether-linux-amd64 -o aether
-
-# macOS (amd64)
-curl -L https://github.com/zyvorai/Aether/releases/latest/download/aether-macos-amd64 -o aether
-
-# macOS (ARM64)
-curl -L https://github.com/zyvorai/Aether/releases/latest/download/aether-macos-arm64 -o aether
-
-# Make executable
-chmod +x aether
-
-# Move to PATH
-sudo mv aether /usr/local/bin/
+git clone https://github.com/zyvorai/Aether.git
+cd Aether
+(cd web/dashboard && npm ci && npm run build)
+cargo build --release
+sudo install -m 0755 target/release/aether /usr/local/bin/aether
 ```
 
 ### Verify Installation
@@ -109,11 +103,10 @@ aether --help
 
 ### Debian/Ubuntu (DEB)
 
-#### Download and Install
+#### Install a package you built
 
 ```bash
-# Download package
-wget https://github.com/zyvorai/Aether/releases/download/v0.5.0/aether_0.5.0-1_amd64.deb
+# No deb is published: build one first (see packaging/README.md)
 
 # Install
 sudo apt install ./aether_0.5.0-1_amd64.deb
@@ -139,11 +132,10 @@ Automatically installed to:
 
 ### Fedora/RHEL/CentOS (RPM)
 
-#### Download and Install
+#### Install a package you built
 
 ```bash
-# Download package
-wget https://github.com/zyvorai/Aether/releases/download/v0.5.0/aether-0.5.0-1.fc44.x86_64.rpm
+# No rpm is published: build one first (see packaging/README.md)
 
 # Install with DNF (Fedora/RHEL 8+)
 sudo dnf install aether-0.5.0-1.fc44.x86_64.rpm
@@ -165,8 +157,7 @@ rpm -ql aether  # List installed files
 ### openSUSE (RPM)
 
 ```bash
-# Download package
-wget https://github.com/zyvorai/Aether/releases/download/v0.5.0/aether-0.5.0-1.fc44.x86_64.rpm
+# No rpm is published: build one first (see packaging/README.md)
 
 # Install
 sudo zypper install aether-0.5.0-1.fc44.x86_64.rpm

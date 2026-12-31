@@ -42,19 +42,14 @@ ENDSSH
 
 echo "==> [2/2] Packaging and pushing Helm charts to oci://ghcr.io/${ORG}/charts"
 
-ssh "$REMOTE" bash -s <<ENDSSH
-set -euo pipefail
-cd ~/Aether 2>/dev/null || cd ~/aether || cd ~/tt/Aether || true
-if [[ ! -d helm/aether ]]; then
-  echo "helm/aether not found on remote; skip chart push" >&2
-  exit 0
-fi
-echo "${TOKEN}" | helm registry login ghcr.io -u ${ORG} --password-stdin
-helm package helm/aether -d /tmp
-tgz=\$(ls -1 /tmp/aether-*.tgz | tail -1)
-helm push "\$tgz" oci://ghcr.io/${ORG}/charts
+# Package from this checkout, so the chart matches the sources being published.
+CHART_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/helm/aether"
+CHART_OUT="$(mktemp -d)"
+trap 'rm -rf "$CHART_OUT"' EXIT
+printf '%s' "${TOKEN}" | helm registry login ghcr.io -u "${ORG}" --password-stdin
+helm package "$CHART_DIR" --version "${VERSION}" --app-version "${VERSION}" -d "$CHART_OUT"
+helm push "$CHART_OUT/aether-${VERSION}.tgz" "oci://ghcr.io/${ORG}/charts"
 echo "Charts pushed to oci://ghcr.io/${ORG}/charts"
-ENDSSH
 
 echo ""
 echo "Done."

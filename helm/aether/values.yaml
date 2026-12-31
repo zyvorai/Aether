@@ -240,7 +240,7 @@ ingress:
 
 # Gateway API alternative to the Ingress above, served by Setura
 # (https://github.com/zyvorai/zyvor-setura-gateway). Off by default. Install the controller once per cluster:
-#   setura gateway install --image ghcr.io/zyvorai/zyvor-setura-gateway:0.7.0 --namespace setura-system | kubectl apply -f -
+#   setura gateway install --image ghcr.io/zyvorai/zyvor-setura-gateway:0.10.0 --namespace setura-system | kubectl apply -f -
 # Enable this instead of ingress.enabled, not as well. Hosts and paths come from ingress.hosts.
 gateway:
   enabled: false

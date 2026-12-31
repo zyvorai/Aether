@@ -10,12 +10,12 @@ This directory contains packaging specifications for distributing Aether across 
 
 ## Quick Install
 
+No `.deb` or `.rpm` files are published with the releases. Build the package
+first (see [Building Packages](#building-packages)), then install the file it produced.
+
 ### Debian/Ubuntu
 
 ```bash
-# Download DEB package
-wget https://github.com/zyvorai/Aether/releases/download/v0.5.0/aether_0.5.0-1_amd64.deb
-
 # Install
 sudo dpkg -i aether_0.5.0-1_amd64.deb
 
@@ -26,9 +26,6 @@ sudo apt install ./aether_0.5.0-1_amd64.deb
 ### Fedora/RHEL/CentOS
 
 ```bash
-# Download RPM package
-wget https://github.com/zyvorai/Aether/releases/download/v0.5.0/aether-0.5.0-1.fc44.x86_64.rpm
-
 # Install
 sudo rpm -ivh aether-0.5.0-1.fc44.x86_64.rpm
 
@@ -39,9 +36,6 @@ sudo dnf install aether-0.5.0-1.fc44.x86_64.rpm
 ### openSUSE
 
 ```bash
-# Download RPM package
-wget https://github.com/zyvorai/Aether/releases/download/v0.5.0/aether-0.5.0-1.fc44.x86_64.rpm
-
 # Install
 sudo zypper install aether-0.5.0-1.fc44.x86_64.rpm
 ```
