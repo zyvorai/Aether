@@ -975,7 +975,7 @@ Helm: set `gateway.enabled=true` (instead of `ingress.enabled`; hosts and paths 
 Install the controller once per cluster:
 
 ```bash
-setura gateway install --image ghcr.io/zyvorai/zyvor-setura-gateway:0.7.0 --namespace setura-system | kubectl apply -f -
+setura gateway install --image ghcr.io/zyvorai/zyvor-setura-gateway:0.10.0 --namespace setura-system | kubectl apply -f -
 ```
 
 This is optional and off by default; the Ingress is unchanged. Use it instead of the Ingress, not as well.

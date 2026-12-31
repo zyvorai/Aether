@@ -588,7 +588,7 @@ EOF
 
   if [ "${SETURA_GATEWAY:-}" = "1" ] && { [ "${expose}" = "ingress" ] || [ "${expose}" = "both" ]; } && [ -n "${ingress_host}" ]; then
     # Opt-in: Gateway API (Setura) instead of the Ingress. The controller must already be installed:
-    #   setura gateway install --image ghcr.io/zyvorai/zyvor-setura-gateway:0.7.0 --namespace setura-system | kubectl apply -f -
+    #   setura gateway install --image ghcr.io/zyvorai/zyvor-setura-gateway:0.10.0 --namespace setura-system | kubectl apply -f -
     local https_listener=""
     if [ -n "${tls_secret}" ]; then
       https_listener="
