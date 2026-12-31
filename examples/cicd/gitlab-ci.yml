@@ -1,3 +1,5 @@
+# No release binaries are published: host your own build and set AETHER_BINARY_URL
+# (see docs/getting-started/01-Installation.md).
 # GitLab CI/CD Pipeline for Aether
 # Demonstrates multi-stage deployment with cost analysis and automated rollback
 
@@ -17,7 +19,7 @@ stages:
 
 # Reusable configuration
 .install_aether: &install_aether
-  - curl -LO https://github.com/zyvorai/Aether/releases/download/v${AETHER_VERSION}/aether-linux-amd64
+  - curl -fL "${AETHER_BINARY_URL:?set it to your own aether build}" -o aether-linux-amd64
   - chmod +x aether-linux-amd64
   - mv aether-linux-amd64 /usr/local/bin/aether
   - aether --version

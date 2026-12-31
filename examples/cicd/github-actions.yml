@@ -1,3 +1,5 @@
+# No release binaries are published: host your own build and set AETHER_BINARY_URL
+# (see docs/getting-started/01-Installation.md).
 # GitHub Actions CI/CD Pipeline for Aether
 # Demonstrates build, test, deploy, and cost estimation workflows
 
@@ -34,7 +36,7 @@ jobs:
 
       - name: Install Aether
         run: |
-          curl -LO https://github.com/zyvorai/Aether/releases/download/v${AETHER_VERSION}/aether-linux-amd64
+          curl -fL "${AETHER_BINARY_URL:?set it to your own aether build}" -o aether-linux-amd64
           chmod +x aether-linux-amd64
           sudo mv aether-linux-amd64 /usr/local/bin/aether
 
@@ -58,7 +60,7 @@ jobs:
 
       - name: Install Aether
         run: |
-          curl -LO https://github.com/zyvorai/Aether/releases/download/v${AETHER_VERSION}/aether-linux-amd64
+          curl -fL "${AETHER_BINARY_URL:?set it to your own aether build}" -o aether-linux-amd64
           chmod +x aether-linux-amd64
           sudo mv aether-linux-amd64 /usr/local/bin/aether
 
@@ -146,7 +148,7 @@ jobs:
     steps:
       - name: Install Aether
         run: |
-          curl -LO https://github.com/zyvorai/Aether/releases/download/v${AETHER_VERSION}/aether-linux-amd64
+          curl -fL "${AETHER_BINARY_URL:?set it to your own aether build}" -o aether-linux-amd64
           chmod +x aether-linux-amd64
           sudo mv aether-linux-amd64 /usr/local/bin/aether
 
@@ -175,7 +177,7 @@ jobs:
 
       - name: Install Aether
         run: |
-          curl -LO https://github.com/zyvorai/Aether/releases/download/v${AETHER_VERSION}/aether-linux-amd64
+          curl -fL "${AETHER_BINARY_URL:?set it to your own aether build}" -o aether-linux-amd64
           chmod +x aether-linux-amd64
           sudo mv aether-linux-amd64 /usr/local/bin/aether
 
@@ -243,7 +245,7 @@ jobs:
 
       - name: Install Aether
         run: |
-          curl -LO https://github.com/zyvorai/Aether/releases/download/v${AETHER_VERSION}/aether-linux-amd64
+          curl -fL "${AETHER_BINARY_URL:?set it to your own aether build}" -o aether-linux-amd64
           chmod +x aether-linux-amd64
           sudo mv aether-linux-amd64 /usr/local/bin/aether
 
@@ -292,7 +294,7 @@ jobs:
     steps:
       - name: Install Aether
         run: |
-          curl -LO https://github.com/zyvorai/Aether/releases/download/v${AETHER_VERSION}/aether-linux-amd64
+          curl -fL "${AETHER_BINARY_URL:?set it to your own aether build}" -o aether-linux-amd64
           chmod +x aether-linux-amd64
           sudo mv aether-linux-amd64 /usr/local/bin/aether
 
@@ -323,7 +325,7 @@ jobs:
     steps:
       - name: Install Aether
         run: |
-          curl -LO https://github.com/zyvorai/Aether/releases/download/v${AETHER_VERSION}/aether-linux-amd64
+          curl -fL "${AETHER_BINARY_URL:?set it to your own aether build}" -o aether-linux-amd64
           chmod +x aether-linux-amd64
           sudo mv aether-linux-amd64 /usr/local/bin/aether
 
