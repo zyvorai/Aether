@@ -27,8 +27,17 @@ tls:
   enabled: false
 
 auth:
+  # API key clients send as "Authorization: Bearer <key>". Left empty, a random
+  # key is generated on the first install and kept on upgrades. Set it if you
+  # deploy with `helm template` or a GitOps tool that cannot read the cluster.
   apiKey: ""
   secretName: "aether-api-key"
+  # Name of a Secret you manage, with the key "api-key". No Secret is created.
+  existingSecret: ""
+  # The server's built-in username/password login uses a published default, so
+  # the chart turns it off (sign in to the dashboard with the API key). If you
+  # turn it on, also set AETHER_DEMO_USER and AETHER_DEMO_PASSWORD.
+  demoLogin: false
 
 license:
   key: ""           # licence key received from sales@zyvor.dev

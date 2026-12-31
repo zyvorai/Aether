@@ -182,6 +182,10 @@ ldap:
   tlsSkipVerify: false
 
 auth:
+  # The server's built-in username/password login uses a published default, so
+  # the chart turns it off (sign in to the dashboard with the API key). If you
+  # turn it on, also set AETHER_DEMO_USER and AETHER_DEMO_PASSWORD.
+  demoLogin: false
   configMap:
     enabled: false
     extra: {}
