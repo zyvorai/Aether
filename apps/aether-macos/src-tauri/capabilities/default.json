@@ -1,11 +1,17 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Default capability for Aether macOS shell",
-  "windows": ["main"],
+  "description": "Native commands the bundled dashboard may call. The connected server is granted the same list at run time.",
+  "windows": [
+    "main"
+  ],
   "permissions": [
-    "core:default",
-    "shell:allow-open",
-    "global-shortcut:default"
+    "allow-tray-health-update",
+    "allow-tray-sparkline-update",
+    "allow-tray-critical-alert",
+    "allow-dock-badge-update",
+    "allow-native-notification-show",
+    "allow-live-activity-update",
+    "allow-confirm-action"
   ]
 }

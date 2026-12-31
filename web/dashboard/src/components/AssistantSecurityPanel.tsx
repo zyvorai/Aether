@@ -8,6 +8,7 @@ import { copyToClipboard } from '../utils/clipboard';
 import Badge, { SeverityBadge } from './Badge';
 import type { SecurityCopilotReport, SecurityRemediateReport } from '../types/api';
 import GlassSection from './GlassSection';
+import { askConfirm } from '../utils/macosBridge';
 
 export default function SecurityCopilotPanel() {
   const [report, setReport] = useState<SecurityCopilotReport | null>(null);
@@ -39,7 +40,7 @@ export default function SecurityCopilotPanel() {
   }
 
   async function remediate(dryRun: boolean) {
-    const confirm = dryRun ? false : window.confirm('Apply security remediation policies? High-severity items need confirm.');
+    const confirm = dryRun ? false : await askConfirm('Apply security remediation policies? High-severity items need confirm.');
     if (!dryRun && !confirm) return;
     setRemediating(true);
     const res = await apiPost<SecurityRemediateReport>('/intelligence/security/remediate', {

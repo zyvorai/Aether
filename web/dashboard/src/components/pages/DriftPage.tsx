@@ -16,6 +16,7 @@ import { WorkloadContextBanner, WorkloadScopedCrossLinks } from '../QueryContext
 import Badge, { SeverityBadge } from '../Badge';
 import StatRibbon from '../StatRibbon';
 import type { WorkloadResponse, DriftReport, DriftReconcileResult, FleetDriftSummary } from '../../types/api';
+import { askConfirm } from '../../utils/macosBridge';
 
 function toast(message: string, type: 'success' | 'error') {
   window.dispatchEvent(new CustomEvent('aether-toast', { detail: { message, type } }));
@@ -121,7 +122,7 @@ function DriftPage({ refreshKey }: { refreshKey?: number } = {}) {
 
   async function handleReconcileAll() {
     if (!bulkScan?.drifted.length) return;
-    if (!window.confirm(`Reconcile drift for ${bulkScan.drifted.length} workload(s)?`)) return;
+    if (!await askConfirm(`Reconcile drift for ${bulkScan.drifted.length} workload(s)?`)) return;
     setReconcileLoading(true);
     let reconciled = 0;
     for (const name of bulkScan.drifted) {

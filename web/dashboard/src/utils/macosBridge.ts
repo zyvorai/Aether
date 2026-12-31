@@ -17,14 +17,12 @@ export async function syncMacOSTray(
 ): Promise<void> {
   const invoke = tauriInvoke();
   if (!invoke) return;
+  // The health update carries the sparkline; a second call would reset the issue count.
   await invoke('tray_health_update', {
     fleet_health_pct: fleetHealthPct,
     issues,
     sparkline: sparkline ?? null,
   }).catch(() => {});
-  if (sparkline) {
-    await invoke('tray_sparkline_update', { sparkline, health: fleetHealthPct }).catch(() => {});
-  }
 }
 
 /** Only the macOS app reads the offline cache; a browser must not write it by looking at a page. */
@@ -57,6 +55,19 @@ export async function syncMacOSLiveActivity(
     progress_pct: progressPct,
     detail,
   }).catch(() => {});
+}
+
+/**
+ * Yes/no question. The macOS app's web view shows nothing for `window.confirm` and
+ * answers "no", so the shell draws the dialog there. Any failure counts as "no".
+ */
+export async function askConfirm(message: string): Promise<boolean> {
+  const invoke = tauriInvoke();
+  if (!invoke) return window.confirm(message);
+  return invoke('confirm_action', { message }).then(
+    (answer) => answer === true,
+    () => false,
+  );
 }
 
 export function isMacOSShell(): boolean {

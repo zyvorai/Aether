@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { refreshMacOSOfflineCache } from './macosBridge';
+import { askConfirm, refreshMacOSOfflineCache, syncMacOSTray } from './macosBridge';
 
 describe('macOS offline cache', () => {
   afterEach(() => vi.unstubAllGlobals());
@@ -26,5 +26,37 @@ describe('macOS offline cache', () => {
     const posted = browser(true);
     await refreshMacOSOfflineCache();
     expect(posted).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('macOS confirmations', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  const shell = (invoke: (cmd: string, args?: object) => Promise<unknown>) =>
+    vi.stubGlobal('window', { __TAURI__: { core: { invoke } }, confirm: () => true });
+
+  it('uses the browser dialog outside the app', async () => {
+    vi.stubGlobal('window', { confirm: () => false });
+    expect(await askConfirm('Delete?')).toBe(false);
+  });
+
+  it('proceeds only on an explicit yes from the shell', async () => {
+    shell(async () => true);
+    expect(await askConfirm('Delete?')).toBe(true);
+    shell(async () => undefined);
+    expect(await askConfirm('Delete?')).toBe(false);
+    shell(async () => {
+      throw new Error('not allowed');
+    });
+    expect(await askConfirm('Delete?')).toBe(false);
+  });
+
+  it('sends the tray one update that keeps the issue count', async () => {
+    const invoke = vi.fn(async () => undefined);
+    shell(invoke);
+    await syncMacOSTray(90, 3, '▁▂');
+    expect(invoke.mock.calls).toEqual([
+      ['tray_health_update', { fleet_health_pct: 90, issues: 3, sparkline: '▁▂' }],
+    ]);
   });
 });

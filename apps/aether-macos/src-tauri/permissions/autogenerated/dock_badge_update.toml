@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-dock-badge-update"
+description = "Enables the dock_badge_update command without any pre-configured scope."
+commands.allow = ["dock_badge_update"]
+
+[[permission]]
+identifier = "deny-dock-badge-update"
+description = "Denies the dock_badge_update command without any pre-configured scope."
+commands.deny = ["dock_badge_update"]
