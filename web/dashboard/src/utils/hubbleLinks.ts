@@ -1,4 +1,4 @@
-// Copyright 2026 ZyvorAI Labs Private Limited
+// Copyright 2027 ZyvorAI Labs Private Limited
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 /** Build a Hubble UI deep link for a pod (matches backend hubble_workload_url). */

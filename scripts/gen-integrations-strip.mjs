@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Copyright 2026 ZyvorAI Labs Private Limited
+// Copyright 2027 ZyvorAI Labs Private Limited
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 // Writes docs/assets/readme/integrations-{light,dark}.svg: the "Works with" strip for the README.

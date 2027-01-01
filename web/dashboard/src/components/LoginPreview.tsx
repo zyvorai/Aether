@@ -1,4 +1,4 @@
-// Copyright 2026 ZyvorAI Labs Private Limited
+// Copyright 2027 ZyvorAI Labs Private Limited
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 // A stylised, non-interactive mini console for the sign-in hero. The figures are

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# Copyright 2026 Zyvor AI Labs · https://zyvor.dev
+# Copyright 2027 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
-# Copyright (c) 2026 ZyvorAI Labs Private Limited. All rights reserved.
+# Copyright (c) 2027 ZyvorAI Labs Private Limited. All rights reserved.
 # Proprietary software — see LICENSE in the repository root.
 # https://zyvor.dev · info@zyvor.dev
 
@@ -88,37 +88,37 @@ CONTACT_MARK = "info@zyvor.dev"
 
 HEADERS = {
     ".rs": (
-        "// Copyright (c) 2026 ZyvorAI Labs Private Limited. All rights reserved.\n"
+        "// Copyright (c) 2027 ZyvorAI Labs Private Limited. All rights reserved.\n"
         "// Proprietary software — see LICENSE in the repository root.\n"
         "// https://zyvor.dev · info@zyvor.dev\n\n"
     ),
     ".go": (
-        "// Copyright (c) 2026 ZyvorAI Labs Private Limited. All rights reserved.\n"
+        "// Copyright (c) 2027 ZyvorAI Labs Private Limited. All rights reserved.\n"
         "// Proprietary software — see LICENSE in the repository root.\n"
         "// https://zyvor.dev · info@zyvor.dev\n\n"
     ),
     ".py": (
-        "# Copyright (c) 2026 ZyvorAI Labs Private Limited. All rights reserved.\n"
+        "# Copyright (c) 2027 ZyvorAI Labs Private Limited. All rights reserved.\n"
         "# Proprietary software — see LICENSE in the repository root.\n"
         "# https://zyvor.dev · info@zyvor.dev\n\n"
     ),
     ".ts": (
-        "// Copyright (c) 2026 ZyvorAI Labs Private Limited. All rights reserved.\n"
+        "// Copyright (c) 2027 ZyvorAI Labs Private Limited. All rights reserved.\n"
         "// Proprietary software — see LICENSE in the repository root.\n"
         "// https://zyvor.dev · info@zyvor.dev\n\n"
     ),
     ".tsx": (
-        "// Copyright (c) 2026 ZyvorAI Labs Private Limited. All rights reserved.\n"
+        "// Copyright (c) 2027 ZyvorAI Labs Private Limited. All rights reserved.\n"
         "// Proprietary software — see LICENSE in the repository root.\n"
         "// https://zyvor.dev · info@zyvor.dev\n\n"
     ),
     ".js": (
-        "// Copyright (c) 2026 ZyvorAI Labs Private Limited. All rights reserved.\n"
+        "// Copyright (c) 2027 ZyvorAI Labs Private Limited. All rights reserved.\n"
         "// Proprietary software — see LICENSE in the repository root.\n"
         "// https://zyvor.dev · info@zyvor.dev\n\n"
     ),
     ".jsx": (
-        "// Copyright (c) 2026 ZyvorAI Labs Private Limited. All rights reserved.\n"
+        "// Copyright (c) 2027 ZyvorAI Labs Private Limited. All rights reserved.\n"
         "// Proprietary software — see LICENSE in the repository root.\n"
         "// https://zyvor.dev · info@zyvor.dev\n\n"
     ),

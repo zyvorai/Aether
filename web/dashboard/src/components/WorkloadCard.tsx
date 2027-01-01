@@ -1,4 +1,4 @@
-// Copyright 2026 ZyvorAI Labs Private Limited
+// Copyright 2027 ZyvorAI Labs Private Limited
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import { Box, Container, Cpu, FileText, HardDrive, Info, Server, Star, Terminal } from 'lucide-react';

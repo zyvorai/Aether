@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copyright 2026 Zyvor AI Labs · https://zyvor.dev
+# Copyright 2027 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 # package-binary-remote.sh — Build Aether client bundle on remote Linux host
@@ -134,7 +134,7 @@ cat > "\${STAGE}/QUICKSTART.txt" <<'Q'
 4. https://<host>:5090/web/dashboard/
 5. ./test-package.sh
 
-Packaged by Zyvor — zyvor.dev · HyperSDK · © 2026
+Packaged by Zyvor — zyvor.dev · HyperSDK · © 2027
 Q
 
 mkdir -p "\${STAGE}/scripts" "\${STAGE}/charts" "\${STAGE}/deploy"
