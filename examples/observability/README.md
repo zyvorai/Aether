@@ -449,7 +449,7 @@ groups:
     annotations:
       summary: "Workload deployment failed"
       description: "Workload {{ $labels.workload }} failed to deploy"
-      runbook_url: "https://github.com/zyvorai/Aether/blob/main/docs/RUNBOOK.md#workload-deployment-failure"
+      runbook_url: "https://github.com/zyvorai/Aether/blob/main/docs/guides/operations/RUNBOOK.md#workload-deployment-failure"
 
   - alert: WorkloadCrashLoop
     expr: |
