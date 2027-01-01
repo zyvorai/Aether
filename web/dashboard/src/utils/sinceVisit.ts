@@ -1,4 +1,4 @@
-// Copyright 2026 ZyvorAI Labs Private Limited
+// Copyright 2027 ZyvorAI Labs Private Limited
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 /** What happened since the reader last opened the Overview, counted only from records that carry a time. */

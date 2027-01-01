@@ -10,7 +10,7 @@ exclude_docs: |
   /README.md
   /overrides/
   /OVERVIEW.md
-copyright: Aether is a Zyvor product. &copy; 2026 Zyvor AI Labs Private Limited.
+copyright: Aether is a Zyvor product. &copy; 2027 Zyvor AI Labs Private Limited.
 theme:
   name: material
   # The product home page (docs/index.md) is a template of its own here.
