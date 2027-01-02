@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2027-01-02
+
+**Upgrade notes (breaking):** the Helm charts require an API key (generated if unset; clients send it as a bearer token) and turn off the built-in demo login. `/api/zyra/*` is now `/api/assistant/*` and the `/zyra` page is `/assistant`.
+
 ### Security
 
 - `charts/aether` now sets an API key. It did not pass `auth.apiKey` to the server, so the API it exposed on a NodePort accepted unauthenticated requests. Upgrading generates a key (or set `auth.apiKey` / `auth.existingSecret`); clients must then send it as a bearer token.
@@ -701,7 +705,8 @@ Guide: `docs/guides/operations/OPERATIONS-DESK.md`. Dashboard page `/operations`
 - Memory usage: 5-15MB
 - TUI refresh: 450ms for 10 workloads
 
-[Unreleased]: https://github.com/zyvorai/Aether/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/zyvorai/Aether/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/zyvorai/Aether/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/zyvorai/Aether/releases/tag/v0.5.0
 [0.4.0]: https://github.com/zyvorai/Aether/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/zyvorai/Aether/compare/v0.2.1...v0.3.0
