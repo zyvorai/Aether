@@ -1,3 +1,9 @@
+aether (0.6.0-1) unstable; urgency=medium
+
+  * Release 0.6.0; see CHANGELOG.md.
+
+ -- ZyvorAI Labs Private Limited <ssahani@gmail.com>  Sat, 02 Jan 2027 00:00:00 +0000
+
 aether (0.5.0-1) unstable; urgency=medium
 
   * Release 0.5.0; see CHANGELOG.md.

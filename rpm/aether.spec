@@ -2,7 +2,7 @@
 %global debug_package %{nil}
 
 Name:           aether
-Version:        0.5.0
+Version:        0.6.0
 Release:        1%{?dist}
 Summary:        Universal runtime control plane
 
@@ -79,6 +79,9 @@ cargo test --all
 %{_datadir}/fish/vendor_completions.d/aether.fish
 
 %changelog
+* Sat Jan 02 2027 ZyvorAI Labs Private Limited <ssahani@gmail.com> - 0.6.0-1
+- Release 0.6.0; see CHANGELOG.md.
+
 * Thu Dec 03 2026 ZyvorAI Labs Private Limited <ssahani@gmail.com> - 0.5.0-1
 - Release 0.5.0; see CHANGELOG.md.
 
